@@ -39,3 +39,18 @@ Packager/tools/
 # signing key to a public repo is worse than losing it. Back this folder up
 # somewhere safe - an APK signed with a lost key can never be updated.
 Packager/android/
+
+# Legacy backup left behind when BoneEditor used to link into this directory.
+# The link direction has been reversed (see ../BoneEditor_Modulation/relink-game.bat):
+# Game/ is now a real directory tracked by this repository, so no local copy is needed.
+Game.orig/
+
+# Wave exports from BoneEditor used for local debugging. These are editor test
+# fixtures, not template content, so they stay out of the repository. Commit a
+# real wave by deleting its line here.
+/Game/Waves/project_test.lua
+/Game/Waves/bone_layout.lua
+
+# Snapshot backups written every 60 seconds by the localization editor
+# (Tools/l10n_editor.py). Local recovery data only - never committed.
+LocalizationBackups/

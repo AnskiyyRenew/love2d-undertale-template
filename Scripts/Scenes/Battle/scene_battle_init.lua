@@ -51,7 +51,7 @@ local function HandleFlee()
     Player.sprite.y = Player.sprite.y - 6
     Player.sprite.velocity.x = -1
     Battle.FullDialogue({
-        "* 我跑路了."
+        Localize.localizeText("Battle.FleeText")
     }, function ()
         Battle._end = true
     end)
@@ -76,7 +76,7 @@ local function OnHit(bullet)
     local color = (bullet["HurtMode"] or "normal")
     color = color:lower()
 
-    if (color == "normal") then
+    if (color == "normal" or color == "red") then
         Player.Hurt(damage)
     elseif (color == "blue" or color == "cyan") then
         if (Controller.GetState("arrows") > 0) then
@@ -86,6 +86,11 @@ local function OnHit(bullet)
         if (Controller.GetState("arrows") <= 0) then
             Player.Hurt(damage)
         end
+    end
+
+    -- Bullets flagged "destroy on hit" in the editor disappear as soon as they touch the soul
+    if (bullet and bullet.destroyOnHit and bullet.Destroy) then
+        bullet:Destroy()
     end
 end
 

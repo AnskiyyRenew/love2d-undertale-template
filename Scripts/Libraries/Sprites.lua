@@ -1329,7 +1329,7 @@ local sprite_methods = {}
 
 --- Whether this sprite is currently driven by an animation. Returns the
 --- frame list, not a path (despite the name).
----@return boolean
+---@return boolean|nil
     function sprite_methods:GetAnimationPath()
         local anim = self.animation
         if (anim and anim.textures and #anim.textures > 0) then

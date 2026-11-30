@@ -52,6 +52,7 @@ local d_pressing = false
 local char_prevX, char_prevY = 0, 0
 local body_lastX, body_lastY = nil, nil
 local DANCE_STILL_EPS = 0.5
+local SPRITE_Y_OFFSET = 20
 
 ---Replace the whole sprite table.
 ---@param tab table
@@ -107,6 +108,25 @@ function char.Destroy()
     if (char.currentSprite) then
         char.currentSprite:Destroy()
         char.currentSprite = nil
+    end
+end
+
+--- Move the player so that the sprite centre lands on the given world point and
+--- stop horizontal and vertical motion. The physics body is kept
+--- `SPRITE_Y_OFFSET` below the sprite, the same relation `char.Update` restores
+--- every frame, so the camera ends up centred exactly on that point.
+---@param x number
+---@param y number
+function char.Teleport(x, y)
+    local body = char.collision.body
+    if (body and not body:isDestroyed()) then
+        body:setLinearVelocity(0, 0)
+        body:setPosition(x, y + SPRITE_Y_OFFSET)
+        body_lastX, body_lastY = x, y + SPRITE_Y_OFFSET
+    end
+
+    if (char.currentSprite) then
+        char.currentSprite:MoveTo(x, y)
     end
 end
 
@@ -189,7 +209,7 @@ function char.Update(dt)
 
     char.currentSprite:MoveTo(
         char.collision.body:getX(),
-        char.collision.body:getY() - 20
+        char.collision.body:getY() - SPRITE_Y_OFFSET
     )
     char.collision.body:setLinearVelocity(velbodyx * 100, velbodyy * 100)
 

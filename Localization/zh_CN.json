@@ -3,6 +3,7 @@
 
   "Battle.Spare": "饶恕",
   "Battle.Flee": "逃跑",
+  "Battle.FleeText": "* 我跑路了。",
   "Battle.HP.NotFull": "* 你回复了%sHP!",
   "Battle.HP.Full": "* 你的HP已满。",
   "Battle.Items.Page": "第 %s 页",

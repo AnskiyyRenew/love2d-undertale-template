@@ -35,6 +35,18 @@ local debug_attris = {
 local obj_sprites = {}
 local sti = ImportFile("STI")
 
+--- Rotate a point around the origin by the given angle.
+---@param px number
+---@param py number
+---@param angle number Radians.
+---@return number
+---@return number
+local function rotatePoint(px, py, angle)
+    local ca = math.cos(angle)
+    local sa = math.sin(angle)
+    return px * ca - py * sa, px * sa + py * ca
+end
+
 local layerHandlers = {}
 
 function layerHandlers.triggers(layer)
@@ -157,12 +169,6 @@ function layerHandlers.walls(layer)
     local scale = 2
     local wall_friction = 0.01
 
-    local function rotatePoint(px, py, angle)
-        local ca = math.cos(angle)
-        local sa = math.sin(angle)
-        return px * ca - py * sa, px * sa + py * ca
-    end
-
     for _, obj in ipairs(layer.objects) do
         local rotDeg = obj.rotation or 0
         local angle = math.rad(rotDeg)
@@ -170,18 +176,25 @@ function layerHandlers.walls(layer)
         local bodyX_world, bodyY_world
         local shape
 
-        if obj.polygon and #obj.polygon >= 3 then
+        if (obj.polygon and #obj.polygon >= 3) then
+            -- STI's setObjectCoordinates already moved these vertices into map
+            -- space (layer offset plus rotation), so the body only needs to be
+            -- pinned to the first vertex and must not be rotated again.
             local first = obj.polygon[1]
-            local body = SE.physics.newBody(world.physics_world, (obj.x) * scale, (obj.y) * scale, "static")
-            body:setAngle(angle)
+            local body = SE.physics.newBody(
+                world.physics_world,
+                first.x * scale,
+                first.y * scale,
+                "static"
+            )
 
             local verts = {}
-            for i, p in ipairs(obj.polygon) do
+            for _, p in ipairs(obj.polygon) do
                 table.insert(verts, (p.x - first.x) * scale)
                 table.insert(verts, (p.y - first.y) * scale)
             end
 
-            local shape = SE.physics.newPolygonShape(body, verts)
+            shape = SE.physics.newPolygonShape(body, verts)
             shape:setDensity(1)
             shape:setFriction(wall_friction)
             shape:setUserData({ type = "wall", object = obj })
@@ -355,25 +368,65 @@ local function scan_layers(_map)
     end
 end
 
+--- Flatten a Tiled vertex list into the array `love.graphics` expects.
+---@param vertices table[] Entries with `x` / `y` fields.
+---@return number[]
+local function flatten_vertices(vertices)
+    local points = {}
+    for _, p in ipairs(vertices) do
+        table.insert(points, p.x)
+        table.insert(points, p.y)
+    end
+    return points
+end
+
+--- Draw one raw Tiled object the way `layerHandlers` turns it into a fixture.
+--- STI bakes the layer offset and the rotation into `polygon` / `polyline` while
+--- loading, so those arrive in map space; rectangles and ellipses keep their
+--- origin and get placed on their rotated bounding-box centre.
+---@param obj table Raw Tiled object.
+---@param color number[] RGB, 0-1.
+---@param base_angle number Extra degrees added to the object rotation.
 local function draw_object_debug(obj, color, base_angle)
     local x, y = obj.x or 0, obj.y or 0
-    local w, h = obj.width or 0, obj.height or 0
-    local angle = (base_angle or 0) + (obj.rotation or 0)
+    local w = obj.width or ((obj.radius and obj.radius * 2) or 0)
+    local h = obj.height or ((obj.radius and obj.radius * 2) or 0)
+    local angle = math.rad((base_angle or 0) + (obj.rotation or 0))
+    local r, g, b = color[1], color[2], color[3]
 
     SE.graphics.push()
-    SE.graphics.translate(x, y)
-    SE.graphics.rotate(math.rad(angle))
 
-    if (obj.shape == "point" or (w <= 0 and h <= 0)) then
+    if (obj.polygon and #obj.polygon >= 3) then
+        local points = flatten_vertices(obj.polygon)
+        SE.graphics.setColor(r, g, b, 0.25)
+        SE.graphics.polygon("fill", points)
+        SE.graphics.setColor(r, g, b, 1)
+        SE.graphics.polygon("line", points)
+    elseif (obj.polyline and #obj.polyline >= 2) then
+        SE.graphics.setColor(r, g, b, 1)
+        SE.graphics.line(flatten_vertices(obj.polyline))
+    elseif (obj.ellipse or obj.circle) then
+        local cx, cy = rotatePoint(w * 0.5, h * 0.5, angle)
+        local radius = math.min(w, h) * 0.5
+        SE.graphics.translate(x + cx, y + cy)
+        SE.graphics.setColor(r, g, b, 0.25)
+        SE.graphics.circle("fill", 0, 0, radius)
+        SE.graphics.setColor(r, g, b, 1)
+        SE.graphics.circle("line", 0, 0, radius)
+    elseif (obj.shape == "point" or (w <= 0 and h <= 0)) then
         local s = 4
-        SE.graphics.setColor(color[1], color[2], color[3])
+        SE.graphics.translate(x, y)
+        SE.graphics.setColor(r, g, b, 1)
         SE.graphics.line(-s, 0, s, 0)
         SE.graphics.line(0, -s, 0, s)
     else
-        SE.graphics.setColor(color[1], color[2], color[3], 0.25)
-        SE.graphics.rectangle("fill", 0, 0, w, h)
-        SE.graphics.setColor(color[1], color[2], color[3], 1)
-        SE.graphics.rectangle("line", 0, 0, w, h)
+        local cx, cy = rotatePoint(w * 0.5, h * 0.5, angle)
+        SE.graphics.translate(x + cx, y + cy)
+        SE.graphics.rotate(angle)
+        SE.graphics.setColor(r, g, b, 0.25)
+        SE.graphics.rectangle("fill", -w * 0.5, -h * 0.5, w, h)
+        SE.graphics.setColor(r, g, b, 1)
+        SE.graphics.rectangle("line", -w * 0.5, -h * 0.5, w, h)
     end
 
     SE.graphics.pop()
@@ -396,25 +449,28 @@ local function debug_drawer()
 
             SE.graphics.pop()
 
-            SE.graphics.origin()
             local mx, my = Keyboard.GetMousePosition()
-            SE.graphics.rectangle("line", mx - 320, my - 240, mx + 320, my + 240)
+            SE.graphics.setColor(1, 1, 1, 0.5)
+            SE.graphics.rectangle(
+                "line",
+                mx - CANVAS_WIDTH * 0.5,
+                my - CANVAS_HEIGHT * 0.5,
+                CANVAS_WIDTH,
+                CANVAS_HEIGHT
+            )
         end, "DEBUG")
         map._debug_drawed = true
     end
 end
 
-local function debug_keyboards(dt)
-    if (Keyboard.GetState("space") == 1) then
-        local mx, my = SE.mouse.getPosition()
-        local canvas_x = (mx - DrawX) / ScreenScale
-        local canvas_y = (my - DrawY) / ScreenScale
+local function debug_keyboards()
+    if (Keyboard.GetState("space") ~= 1) then return end
 
-        local wx = (canvas_x - 320 + Camera.x) / 2
-        local wy = (canvas_y - 240 + Camera.y) / 2
+    local wx, wy = Keyboard.GetMousePosition()
+    char.Teleport(wx, wy)
 
-        Camera.x = wx * 2
-        Camera.y = wy * 2
+    if (char.currentSprite) then
+        Camera:setPosition(char.currentSprite.x, char.currentSprite.y)
     end
 end
 
@@ -511,7 +567,7 @@ function map.Update(dt)
 
     map._debug = Overworld.debug
     if (not map._debug) then return end
-    debug_keyboards(dt)
+    debug_keyboards()
     debug_drawer()
 end
 

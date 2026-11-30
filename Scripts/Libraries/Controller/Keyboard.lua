@@ -310,6 +310,7 @@ function Keyboard.GetMousePosition()
     local ScreenScale = ScreenScale
     local x, y = SE.mouse.getPosition()
     x = x - DrawX
+    y = y - DrawY
 
     x = x / ScreenScale + Camera.x - 320
     y = y / ScreenScale + Camera.y - 240

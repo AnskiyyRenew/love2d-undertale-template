@@ -3,6 +3,7 @@
 
   "Battle.Spare": "Spare",
   "Battle.Flee": "Flee",
+  "Battle.FleeText": "* I ran away.",
   "Battle.HP.NotFull": "* You recovered %s hp!",
   "Battle.HP.Full": "* Your HP was maxed out!",
   "Battle.Items.Page": "PAGE %s",

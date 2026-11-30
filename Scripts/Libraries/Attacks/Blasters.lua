@@ -551,6 +551,7 @@ function blasters.Update(dt)
                     "Blaster/" .. b._path .. "/spr_gasterblaster_4.png"
                 }, 3 / 60)
             elseif (time == wait) then
+                b.image.rotation = b.final_angle
                 b.image:SetAnimation({
                     "Blaster/" .. b._path .. "/spr_gasterblaster_5.png",
                     "Blaster/" .. b._path .. "/spr_gasterblaster_4.png",
