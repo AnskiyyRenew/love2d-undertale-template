@@ -19,11 +19,11 @@ import zipfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 # Directory *names* never packaged: VCS/tooling (as in build_tool.py) plus the
-# packager itself, its output, and the separately maintained docs dump.
+# packager itself, its output, and the bundled offline docs site.
 EXCLUDE_DIRS = {
     ".git", ".svn", ".hg", ".idea", ".vscode", "__pycache__", "node_modules",
     ".cache", ".gradle", ".workbuddy",
-    "documentation", "packager", "export", "soulengine-doc3",
+    "documentation", "packager", "export",
 }
 EXCLUDE_EXTS = {".love", ".pyc", ".pyo", ".tmp", ".bak"}
 

@@ -294,7 +294,7 @@ at any time from the "Language / 语言" menu.
 
 - 工具自身脚本文件（`build_tool.py`）：始终排除
 - 输出目录（默认 `<项目>/Export`）：始终排除
-- `Packager/` / `Export/` / `soulengine-doc3/`：游戏包（`.love`、`.exe`、Android、Web）**始终排除**；源码备份按“排除打包工具文件夹”复选框决定
+- `Packager/` / `Export/` / `Documentation/`：游戏包（`.love`、`.exe`、Android、Web）**始终排除**；源码备份按“排除打包工具文件夹”复选框决定
 - 已有的 `*.love` 文件（可在“排除设置”中关闭）
 - `.git` / `.vscode` / `__pycache__` / `.workbuddy` 等目录（可在“排除设置”中关闭）
 
@@ -303,7 +303,7 @@ at any time from the "Language / 语言" menu.
 To avoid recursive packaging ("memory bomb"), the tool applies these rules:
 
 - Its own script (`build_tool.py`) and the output directory are always excluded.
-- `Packager/`, `Export/` and `soulengine-doc3/` are always excluded from the
+- `Packager/`, `Export/` and `Documentation/` are always excluded from the
   game payload (`.love`, `.exe`, Android and Web exports). The source backup
   still follows the "Exclude the packager tool folder" checkbox.
 - Existing `*.love` files and VCS/tooling directories such as `.git`,

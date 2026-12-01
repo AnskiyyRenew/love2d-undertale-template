@@ -61,7 +61,7 @@ DEFAULT_EXCLUDED_EXTS = ".love, .pyc, .pyo, .tmp, .bak"
 # These folders are tooling/docs, never game content. They are hard-excluded
 # from the .love payload even if the "exclude tool folder" checkbox is off;
 # the source backup still follows the checkbox and can include them.
-GAME_PAYLOAD_EXCLUDED_DIRS = {"Export", "Packager", "soulengine-doc3"}
+GAME_PAYLOAD_EXCLUDED_DIRS = {"Export", "Packager", "Documentation"}
 # love-android: the "embed" flavour bakes game.love into the APK. Use the
 # "...Record..." variants instead when the game records microphone audio.
 DEFAULT_ANDROID_TASK = "assembleEmbedNoRecordRelease"
@@ -171,7 +171,7 @@ STRINGS = {
             "     否则用 Android Studio 打开该目录构建。\n"
             "   - love-js: 装到 Packager/tools/love-js 后命令会自动填好；\n"
             "     需带 -m（默认 16 MB 不够），建议 -c 兼容模式。\n"
-            "4. 游戏包始终排除 Packager/、Export/、soulengine-doc3/；\n"
+            "4. 游戏包始终排除 Packager/、Export/、Documentation/；\n"
             "   排除设置还可控制 *.love、.git 等，防止循环打包（内存炸弹）。\n"
             "5. 点击“开始打包”。"
         ),
@@ -280,7 +280,7 @@ STRINGS = {
             "   - love-js: install into Packager/tools/love-js to fill the command\n"
             "     automatically. Add -m (16 MB default is too small); -c is safest.\n"
             "4. The game payload always skips Packager/, Export/ and\n"
-            "   soulengine-doc3/. Exclusion settings also control *.love, .git etc.\n"
+            "   Documentation/. Exclusion settings also control *.love, .git etc.\n"
             "5. Click Build."
         ),
     },

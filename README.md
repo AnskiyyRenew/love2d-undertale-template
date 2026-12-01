@@ -43,12 +43,12 @@ Souls, animations, waves, encounters, maps, sprites, music, text and hacks all t
 
 ### Documentation
 
-The docs live in a separate repository, published as a site, and aren't shipped with this repo.
+The docs are authored in a separate repository and published as a site. A static offline copy ships with this repo.
 
 - **Online:** https://anskiyyrenew.github.io/SoulEngine-Documentation/
-- **Local:** if a `soulengine-doc3/` folder sits next to the project, that's the MkDocs source for the site. It's listed in `.gitignore`, so a fresh `git clone` won't have it. Use the online site instead.
+- **Offline:** open `Documentation/index.html` (English) or `Documentation/zh_CN/index.html` (简体中文) in a browser. No server or network needed.
 
-> `soulengine-doc3/` is a local working copy only. This repository has no `Documentation/` directory.
+> `Documentation/` is a generated copy of the offline build — don't edit it by hand. Source lives in the docs repository; re-export and replace the whole folder when the docs change.
 
 ### Getting started
 
@@ -123,12 +123,12 @@ Libraries this template uses:
 
 ### 文档
 
-文档单独一个仓库维护，以站点形式发布，不随这个游戏仓库一起分发。
+文档在单独的仓库里编写，以站点形式发布；本仓库自带一份静态离线副本。
 
 - **在线：** https://anskiyyrenew.github.io/SoulEngine-Documentation/
-- **本地：** 如果项目旁边有 `soulengine-doc3/` 文件夹，那就是站点的 MkDocs 源。它在 `.gitignore` 里，全新 `git clone` 下来的仓库不会有它，直接用在线站即可。
+- **离线：** 用浏览器打开 `Documentation/index.html`（英文）或 `Documentation/zh_CN/index.html`（简体中文），不需要起服务或联网。
 
-> `soulengine-doc3/` 只是本地工作副本。本仓库里没有 `Documentation/` 目录。
+> `Documentation/` 是离线构建的产物副本，不要手改。源在文档仓库里，文档更新后重新导出、整目录替换即可。
 
 ### 快速开始
 

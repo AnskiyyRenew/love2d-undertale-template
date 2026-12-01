@@ -1,1067 +1,1067 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
     <url>
-        <loc>./</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>index.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href=""/>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="index.html"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/index.html"/>
     </url>
     <url>
-        <loc>000_before/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>000_before/index.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="000_before/"/>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/000_before/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="000_before/index.html"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/000_before/index.html"/>
     </url>
     <url>
-        <loc>000_before/000_download/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>000_before/000_download.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="000_before/000_download/"/>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/000_before/000_download/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="000_before/000_download.html"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/000_before/000_download.html"/>
     </url>
     <url>
-        <loc>000_before/010_getready/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>000_before/010_getready.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="000_before/010_getready/"/>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/000_before/010_getready/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="000_before/010_getready.html"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/000_before/010_getready.html"/>
     </url>
     <url>
-        <loc>000_before/020_lua/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>000_before/020_lua.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="000_before/020_lua/"/>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/000_before/020_lua/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="000_before/020_lua.html"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/000_before/020_lua.html"/>
     </url>
     <url>
-        <loc>010_quick_start/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>010_quick_start/index.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="010_quick_start/"/>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/010_quick_start/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="010_quick_start/index.html"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/010_quick_start/index.html"/>
     </url>
     <url>
-        <loc>010_quick_start/000_conf/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>010_quick_start/000_conf.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="010_quick_start/000_conf/"/>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/010_quick_start/000_conf/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="010_quick_start/000_conf.html"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/010_quick_start/000_conf.html"/>
     </url>
     <url>
-        <loc>010_quick_start/010_scene/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>010_quick_start/010_scene.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="010_quick_start/010_scene/"/>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/010_quick_start/010_scene/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="010_quick_start/010_scene.html"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/010_quick_start/010_scene.html"/>
     </url>
     <url>
-        <loc>010_quick_start/020_sprites/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>010_quick_start/020_sprites.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="010_quick_start/020_sprites/"/>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/010_quick_start/020_sprites/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="010_quick_start/020_sprites.html"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/010_quick_start/020_sprites.html"/>
     </url>
     <url>
-        <loc>010_quick_start/030_typers/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>010_quick_start/030_typers.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="010_quick_start/030_typers/"/>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/010_quick_start/030_typers/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="010_quick_start/030_typers.html"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/010_quick_start/030_typers.html"/>
     </url>
     <url>
-        <loc>010_quick_start/040_first_battle/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>010_quick_start/040_first_battle.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="010_quick_start/040_first_battle/"/>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/010_quick_start/040_first_battle/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="010_quick_start/040_first_battle.html"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/010_quick_start/040_first_battle.html"/>
     </url>
     <url>
-        <loc>010_quick_start/050_first_map/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>010_quick_start/050_first_map.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="010_quick_start/050_first_map/"/>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/010_quick_start/050_first_map/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="010_quick_start/050_first_map.html"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/010_quick_start/050_first_map.html"/>
     </url>
     <url>
-        <loc>010_quick_start/060_next/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>010_quick_start/060_next.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="010_quick_start/060_next/"/>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/010_quick_start/060_next/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="010_quick_start/060_next.html"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/010_quick_start/060_next.html"/>
     </url>
     <url>
-        <loc>020_basic/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>020_basic/index.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="020_basic/"/>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/020_basic/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="020_basic/index.html"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/020_basic/index.html"/>
     </url>
     <url>
-        <loc>020_basic/000_conf/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>020_basic/000_conf.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="020_basic/000_conf/"/>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/020_basic/000_conf/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="020_basic/000_conf.html"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/020_basic/000_conf.html"/>
     </url>
     <url>
-        <loc>020_basic/010_scene/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>020_basic/010_scene.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="020_basic/010_scene/"/>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/020_basic/010_scene/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="020_basic/010_scene.html"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/020_basic/010_scene.html"/>
     </url>
     <url>
-        <loc>020_basic/020_sprites/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>020_basic/020_sprites.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="020_basic/020_sprites/"/>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/020_basic/020_sprites/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="020_basic/020_sprites.html"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/020_basic/020_sprites.html"/>
     </url>
     <url>
-        <loc>020_basic/030_typers/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>020_basic/030_typers.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="020_basic/030_typers/"/>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/020_basic/030_typers/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="020_basic/030_typers.html"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/020_basic/030_typers.html"/>
     </url>
     <url>
-        <loc>020_basic/040_layers/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>020_basic/040_layers.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="020_basic/040_layers/"/>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/020_basic/040_layers/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="020_basic/040_layers.html"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/020_basic/040_layers.html"/>
     </url>
     <url>
-        <loc>020_basic/050_audio/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>020_basic/050_audio.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="020_basic/050_audio/"/>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/020_basic/050_audio/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="020_basic/050_audio.html"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/020_basic/050_audio.html"/>
     </url>
     <url>
-        <loc>020_basic/060_global/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>020_basic/060_global.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="020_basic/060_global/"/>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/020_basic/060_global/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="020_basic/060_global.html"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/020_basic/060_global.html"/>
     </url>
     <url>
-        <loc>020_basic/070_screen/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>020_basic/070_screen.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="020_basic/070_screen/"/>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/020_basic/070_screen/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="020_basic/070_screen.html"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/020_basic/070_screen.html"/>
     </url>
     <url>
-        <loc>020_basic/080_mask/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>020_basic/080_mask.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="020_basic/080_mask/"/>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/020_basic/080_mask/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="020_basic/080_mask.html"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/020_basic/080_mask.html"/>
     </url>
     <url>
-        <loc>020_basic/090_border/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>020_basic/090_border.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="020_basic/090_border/"/>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/020_basic/090_border/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="020_basic/090_border.html"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/020_basic/090_border.html"/>
     </url>
     <url>
-        <loc>020_basic/100_tween/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>020_basic/100_tween.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="020_basic/100_tween/"/>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/020_basic/100_tween/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="020_basic/100_tween.html"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/020_basic/100_tween.html"/>
     </url>
     <url>
-        <loc>020_basic/110_game_area/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>020_basic/110_game_area.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="020_basic/110_game_area/"/>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/020_basic/110_game_area/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="020_basic/110_game_area.html"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/020_basic/110_game_area.html"/>
     </url>
     <url>
-        <loc>020_basic/120_game_logics/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>020_basic/120_game_logics.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="020_basic/120_game_logics/"/>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/020_basic/120_game_logics/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="020_basic/120_game_logics.html"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/020_basic/120_game_logics.html"/>
     </url>
     <url>
-        <loc>020_basic/130_beat/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>020_basic/130_beat.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="020_basic/130_beat/"/>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/020_basic/130_beat/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="020_basic/130_beat.html"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/020_basic/130_beat.html"/>
     </url>
     <url>
-        <loc>020_basic/140_timer/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>020_basic/140_timer.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="020_basic/140_timer/"/>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/020_basic/140_timer/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="020_basic/140_timer.html"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/020_basic/140_timer.html"/>
     </url>
     <url>
-        <loc>020_basic/150_controller/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>020_basic/150_controller.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="020_basic/150_controller/"/>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/020_basic/150_controller/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="020_basic/150_controller.html"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/020_basic/150_controller.html"/>
     </url>
     <url>
-        <loc>020_basic/160_gui/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>020_basic/160_gui.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="020_basic/160_gui/"/>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/020_basic/160_gui/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="020_basic/160_gui.html"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/020_basic/160_gui.html"/>
     </url>
     <url>
-        <loc>020_basic/170_step/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>020_basic/170_step.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="020_basic/170_step/"/>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/020_basic/170_step/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="020_basic/170_step.html"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/020_basic/170_step.html"/>
     </url>
     <url>
-        <loc>030_battle_system/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>030_battle_system/index.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="030_battle_system/"/>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/030_battle_system/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="030_battle_system/index.html"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/030_battle_system/index.html"/>
     </url>
     <url>
-        <loc>030_battle_system/000_init/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>030_battle_system/000_init.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="030_battle_system/000_init/"/>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/030_battle_system/000_init/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="030_battle_system/000_init.html"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/030_battle_system/000_init.html"/>
     </url>
     <url>
-        <loc>030_battle_system/010_ui/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>030_battle_system/010_ui.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="030_battle_system/010_ui/"/>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/030_battle_system/010_ui/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="030_battle_system/010_ui.html"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/030_battle_system/010_ui.html"/>
     </url>
     <url>
-        <loc>030_battle_system/020_arena/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>030_battle_system/020_arena.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="030_battle_system/020_arena/"/>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/030_battle_system/020_arena/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="030_battle_system/020_arena.html"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/030_battle_system/020_arena.html"/>
     </url>
     <url>
-        <loc>030_battle_system/030_player/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>030_battle_system/030_player.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="030_battle_system/030_player/"/>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/030_battle_system/030_player/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="030_battle_system/030_player.html"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/030_battle_system/030_player.html"/>
     </url>
     <url>
-        <loc>030_battle_system/040_attack/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>030_battle_system/040_attack.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="030_battle_system/040_attack/"/>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/030_battle_system/040_attack/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="030_battle_system/040_attack.html"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/030_battle_system/040_attack.html"/>
     </url>
     <url>
-        <loc>030_battle_system/050_waves/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>030_battle_system/050_waves.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="030_battle_system/050_waves/"/>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/030_battle_system/050_waves/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="030_battle_system/050_waves.html"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/030_battle_system/050_waves.html"/>
     </url>
     <url>
-        <loc>030_battle_system/060_bullets/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>030_battle_system/060_bullets.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="030_battle_system/060_bullets/"/>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/030_battle_system/060_bullets/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="030_battle_system/060_bullets.html"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/030_battle_system/060_bullets.html"/>
     </url>
     <url>
-        <loc>030_battle_system/070_scene/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>030_battle_system/070_scene.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="030_battle_system/070_scene/"/>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/030_battle_system/070_scene/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="030_battle_system/070_scene.html"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/030_battle_system/070_scene.html"/>
     </url>
     <url>
-        <loc>040_overworld/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>040_overworld/index.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="040_overworld/"/>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/040_overworld/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="040_overworld/index.html"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/040_overworld/index.html"/>
     </url>
     <url>
-        <loc>040_overworld/000_init/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>040_overworld/000_init.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="040_overworld/000_init/"/>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/040_overworld/000_init/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="040_overworld/000_init.html"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/040_overworld/000_init.html"/>
     </url>
     <url>
-        <loc>040_overworld/010_map/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>040_overworld/010_map.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="040_overworld/010_map/"/>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/040_overworld/010_map/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="040_overworld/010_map.html"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/040_overworld/010_map.html"/>
     </url>
     <url>
-        <loc>040_overworld/015_sti/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>040_overworld/015_sti.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="040_overworld/015_sti/"/>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/040_overworld/015_sti/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="040_overworld/015_sti.html"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/040_overworld/015_sti.html"/>
     </url>
     <url>
-        <loc>040_overworld/020_char/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>040_overworld/020_char.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="040_overworld/020_char/"/>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/040_overworld/020_char/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="040_overworld/020_char.html"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/040_overworld/020_char.html"/>
     </url>
     <url>
-        <loc>040_overworld/030_interact/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>040_overworld/030_interact.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="040_overworld/030_interact/"/>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/040_overworld/030_interact/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="040_overworld/030_interact.html"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/040_overworld/030_interact.html"/>
     </url>
     <url>
-        <loc>040_overworld/040_menu/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>040_overworld/040_menu.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="040_overworld/040_menu/"/>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/040_overworld/040_menu/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="040_overworld/040_menu.html"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/040_overworld/040_menu.html"/>
     </url>
     <url>
-        <loc>040_overworld/050_encounter/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>040_overworld/050_encounter.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="040_overworld/050_encounter/"/>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/040_overworld/050_encounter/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="040_overworld/050_encounter.html"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/040_overworld/050_encounter.html"/>
     </url>
     <url>
-        <loc>040_overworld/060_shop/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>040_overworld/060_shop.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="040_overworld/060_shop/"/>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/040_overworld/060_shop/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="040_overworld/060_shop.html"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/040_overworld/060_shop.html"/>
     </url>
     <url>
-        <loc>050_intermediate/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>050_intermediate/index.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="050_intermediate/"/>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/050_intermediate/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="050_intermediate/index.html"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/050_intermediate/index.html"/>
     </url>
     <url>
-        <loc>050_intermediate/000_dkjson/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>050_intermediate/000_dkjson.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="050_intermediate/000_dkjson/"/>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/050_intermediate/000_dkjson/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="050_intermediate/000_dkjson.html"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/050_intermediate/000_dkjson.html"/>
     </url>
     <url>
-        <loc>050_intermediate/010_shadertoy/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>050_intermediate/010_shadertoy.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="050_intermediate/010_shadertoy/"/>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/050_intermediate/010_shadertoy/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="050_intermediate/010_shadertoy.html"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/050_intermediate/010_shadertoy.html"/>
     </url>
     <url>
-        <loc>050_intermediate/020_shaders/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>050_intermediate/020_shaders.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="050_intermediate/020_shaders/"/>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/050_intermediate/020_shaders/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="050_intermediate/020_shaders.html"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/050_intermediate/020_shaders.html"/>
     </url>
     <url>
-        <loc>050_intermediate/030_collision/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>050_intermediate/030_collision.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="050_intermediate/030_collision/"/>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/050_intermediate/030_collision/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="050_intermediate/030_collision.html"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/050_intermediate/030_collision.html"/>
     </url>
     <url>
-        <loc>050_intermediate/040_math/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>050_intermediate/040_math.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="050_intermediate/040_math/"/>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/050_intermediate/040_math/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="050_intermediate/040_math.html"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/050_intermediate/040_math.html"/>
     </url>
     <url>
-        <loc>060_with_love/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>060_with_love/index.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="060_with_love/"/>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/060_with_love/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="060_with_love/index.html"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/060_with_love/index.html"/>
     </url>
     <url>
-        <loc>060_with_love/000_graphics/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>060_with_love/000_graphics.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="060_with_love/000_graphics/"/>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/060_with_love/000_graphics/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="060_with_love/000_graphics.html"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/060_with_love/000_graphics.html"/>
     </url>
     <url>
-        <loc>060_with_love/010_audio/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>060_with_love/010_audio.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="060_with_love/010_audio/"/>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/060_with_love/010_audio/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="060_with_love/010_audio.html"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/060_with_love/010_audio.html"/>
     </url>
     <url>
-        <loc>070_develop/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>070_develop/index.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="070_develop/"/>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/070_develop/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="070_develop/index.html"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/070_develop/index.html"/>
     </url>
     <url>
-        <loc>070_develop/000_toolscenes/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>070_develop/000_toolscenes.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="070_develop/000_toolscenes/"/>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/070_develop/000_toolscenes/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="070_develop/000_toolscenes.html"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/070_develop/000_toolscenes.html"/>
     </url>
     <url>
-        <loc>070_develop/010_debugger/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>070_develop/010_debugger.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="070_develop/010_debugger/"/>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/070_develop/010_debugger/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="070_develop/010_debugger.html"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/070_develop/010_debugger.html"/>
     </url>
     <url>
-        <loc>070_develop/015_devmode/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>070_develop/015_devmode.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="070_develop/015_devmode/"/>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/070_develop/015_devmode/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="070_develop/015_devmode.html"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/070_develop/015_devmode.html"/>
     </url>
     <url>
-        <loc>070_develop/020_devtool/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>070_develop/020_devtool.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="070_develop/020_devtool/"/>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/070_develop/020_devtool/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="070_develop/020_devtool.html"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/070_develop/020_devtool.html"/>
     </url>
     <url>
-        <loc>070_develop/030_hotkeys/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>070_develop/030_hotkeys.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="070_develop/030_hotkeys/"/>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/070_develop/030_hotkeys/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="070_develop/030_hotkeys.html"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/070_develop/030_hotkeys.html"/>
     </url>
     <url>
-        <loc>070_develop/040_preload/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>070_develop/040_preload.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="070_develop/040_preload/"/>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/070_develop/040_preload/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="070_develop/040_preload.html"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/070_develop/040_preload.html"/>
     </url>
     <url>
-        <loc>070_develop/050_secrets/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>070_develop/050_secrets.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="070_develop/050_secrets/"/>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/070_develop/050_secrets/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="070_develop/050_secrets.html"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/070_develop/050_secrets.html"/>
     </url>
     <url>
-        <loc>070_develop/060_bundled_assets/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>070_develop/060_bundled_assets.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="070_develop/060_bundled_assets/"/>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/070_develop/060_bundled_assets/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="070_develop/060_bundled_assets.html"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/070_develop/060_bundled_assets.html"/>
     </url>
     <url>
-        <loc>080_l10n/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>080_l10n/index.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="080_l10n/"/>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/080_l10n/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="080_l10n/index.html"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/080_l10n/index.html"/>
     </url>
     <url>
-        <loc>080_l10n/000_files/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>080_l10n/000_files.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="080_l10n/000_files/"/>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/080_l10n/000_files/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="080_l10n/000_files.html"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/080_l10n/000_files.html"/>
     </url>
     <url>
-        <loc>080_l10n/010_usage/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>080_l10n/010_usage.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="080_l10n/010_usage/"/>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/080_l10n/010_usage/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="080_l10n/010_usage.html"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/080_l10n/010_usage.html"/>
     </url>
     <url>
-        <loc>090_network/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>090_network/index.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="090_network/"/>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/090_network/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="090_network/index.html"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/090_network/index.html"/>
     </url>
     <url>
-        <loc>090_network/000_gamejolt/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>090_network/000_gamejolt.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="090_network/000_gamejolt/"/>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/090_network/000_gamejolt/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="090_network/000_gamejolt.html"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/090_network/000_gamejolt.html"/>
     </url>
     <url>
-        <loc>090_network/010_discord/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>090_network/010_discord.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="090_network/010_discord/"/>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/090_network/010_discord/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="090_network/010_discord.html"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/090_network/010_discord.html"/>
     </url>
     <url>
-        <loc>090_network/020_sock/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>090_network/020_sock.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="090_network/020_sock/"/>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/090_network/020_sock/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="090_network/020_sock.html"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/090_network/020_sock.html"/>
     </url>
     <url>
-        <loc>100_export/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>100_export/index.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="100_export/"/>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/100_export/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="100_export/index.html"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/100_export/index.html"/>
     </url>
     <url>
-        <loc>zh_CN/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>zh_CN/index.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/"/>
-        <xhtml:link rel="alternate" hreflang="en" href=""/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/index.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="index.html"/>
     </url>
     <url>
-        <loc>zh_CN/000_before/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>zh_CN/000_before/index.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/000_before/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="000_before/"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/000_before/index.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="000_before/index.html"/>
     </url>
     <url>
-        <loc>zh_CN/000_before/000_download/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>zh_CN/000_before/000_download.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/000_before/000_download/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="000_before/000_download/"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/000_before/000_download.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="000_before/000_download.html"/>
     </url>
     <url>
-        <loc>zh_CN/000_before/010_getready/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>zh_CN/000_before/010_getready.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/000_before/010_getready/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="000_before/010_getready/"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/000_before/010_getready.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="000_before/010_getready.html"/>
     </url>
     <url>
-        <loc>zh_CN/000_before/020_lua/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>zh_CN/000_before/020_lua.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/000_before/020_lua/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="000_before/020_lua/"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/000_before/020_lua.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="000_before/020_lua.html"/>
     </url>
     <url>
-        <loc>zh_CN/010_quick_start/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>zh_CN/010_quick_start/index.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/010_quick_start/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="010_quick_start/"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/010_quick_start/index.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="010_quick_start/index.html"/>
     </url>
     <url>
-        <loc>zh_CN/010_quick_start/000_conf/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>zh_CN/010_quick_start/000_conf.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/010_quick_start/000_conf/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="010_quick_start/000_conf/"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/010_quick_start/000_conf.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="010_quick_start/000_conf.html"/>
     </url>
     <url>
-        <loc>zh_CN/010_quick_start/010_scene/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>zh_CN/010_quick_start/010_scene.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/010_quick_start/010_scene/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="010_quick_start/010_scene/"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/010_quick_start/010_scene.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="010_quick_start/010_scene.html"/>
     </url>
     <url>
-        <loc>zh_CN/010_quick_start/020_sprites/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>zh_CN/010_quick_start/020_sprites.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/010_quick_start/020_sprites/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="010_quick_start/020_sprites/"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/010_quick_start/020_sprites.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="010_quick_start/020_sprites.html"/>
     </url>
     <url>
-        <loc>zh_CN/010_quick_start/030_typers/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>zh_CN/010_quick_start/030_typers.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/010_quick_start/030_typers/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="010_quick_start/030_typers/"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/010_quick_start/030_typers.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="010_quick_start/030_typers.html"/>
     </url>
     <url>
-        <loc>zh_CN/010_quick_start/040_first_battle/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>zh_CN/010_quick_start/040_first_battle.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/010_quick_start/040_first_battle/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="010_quick_start/040_first_battle/"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/010_quick_start/040_first_battle.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="010_quick_start/040_first_battle.html"/>
     </url>
     <url>
-        <loc>zh_CN/010_quick_start/050_first_map/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>zh_CN/010_quick_start/050_first_map.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/010_quick_start/050_first_map/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="010_quick_start/050_first_map/"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/010_quick_start/050_first_map.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="010_quick_start/050_first_map.html"/>
     </url>
     <url>
-        <loc>zh_CN/010_quick_start/060_next/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>zh_CN/010_quick_start/060_next.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/010_quick_start/060_next/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="010_quick_start/060_next/"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/010_quick_start/060_next.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="010_quick_start/060_next.html"/>
     </url>
     <url>
-        <loc>zh_CN/020_basic/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>zh_CN/020_basic/index.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/020_basic/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="020_basic/"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/020_basic/index.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="020_basic/index.html"/>
     </url>
     <url>
-        <loc>zh_CN/020_basic/000_conf/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>zh_CN/020_basic/000_conf.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/020_basic/000_conf/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="020_basic/000_conf/"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/020_basic/000_conf.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="020_basic/000_conf.html"/>
     </url>
     <url>
-        <loc>zh_CN/020_basic/010_scene/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>zh_CN/020_basic/010_scene.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/020_basic/010_scene/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="020_basic/010_scene/"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/020_basic/010_scene.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="020_basic/010_scene.html"/>
     </url>
     <url>
-        <loc>zh_CN/020_basic/020_sprites/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>zh_CN/020_basic/020_sprites.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/020_basic/020_sprites/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="020_basic/020_sprites/"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/020_basic/020_sprites.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="020_basic/020_sprites.html"/>
     </url>
     <url>
-        <loc>zh_CN/020_basic/030_typers/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>zh_CN/020_basic/030_typers.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/020_basic/030_typers/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="020_basic/030_typers/"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/020_basic/030_typers.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="020_basic/030_typers.html"/>
     </url>
     <url>
-        <loc>zh_CN/020_basic/040_layers/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>zh_CN/020_basic/040_layers.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/020_basic/040_layers/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="020_basic/040_layers/"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/020_basic/040_layers.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="020_basic/040_layers.html"/>
     </url>
     <url>
-        <loc>zh_CN/020_basic/050_audio/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>zh_CN/020_basic/050_audio.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/020_basic/050_audio/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="020_basic/050_audio/"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/020_basic/050_audio.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="020_basic/050_audio.html"/>
     </url>
     <url>
-        <loc>zh_CN/020_basic/060_global/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>zh_CN/020_basic/060_global.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/020_basic/060_global/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="020_basic/060_global/"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/020_basic/060_global.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="020_basic/060_global.html"/>
     </url>
     <url>
-        <loc>zh_CN/020_basic/070_screen/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>zh_CN/020_basic/070_screen.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/020_basic/070_screen/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="020_basic/070_screen/"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/020_basic/070_screen.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="020_basic/070_screen.html"/>
     </url>
     <url>
-        <loc>zh_CN/020_basic/080_mask/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>zh_CN/020_basic/080_mask.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/020_basic/080_mask/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="020_basic/080_mask/"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/020_basic/080_mask.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="020_basic/080_mask.html"/>
     </url>
     <url>
-        <loc>zh_CN/020_basic/090_border/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>zh_CN/020_basic/090_border.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/020_basic/090_border/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="020_basic/090_border/"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/020_basic/090_border.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="020_basic/090_border.html"/>
     </url>
     <url>
-        <loc>zh_CN/020_basic/100_tween/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>zh_CN/020_basic/100_tween.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/020_basic/100_tween/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="020_basic/100_tween/"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/020_basic/100_tween.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="020_basic/100_tween.html"/>
     </url>
     <url>
-        <loc>zh_CN/020_basic/110_game_area/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>zh_CN/020_basic/110_game_area.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/020_basic/110_game_area/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="020_basic/110_game_area/"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/020_basic/110_game_area.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="020_basic/110_game_area.html"/>
     </url>
     <url>
-        <loc>zh_CN/020_basic/120_game_logics/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>zh_CN/020_basic/120_game_logics.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/020_basic/120_game_logics/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="020_basic/120_game_logics/"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/020_basic/120_game_logics.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="020_basic/120_game_logics.html"/>
     </url>
     <url>
-        <loc>zh_CN/020_basic/130_beat/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>zh_CN/020_basic/130_beat.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/020_basic/130_beat/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="020_basic/130_beat/"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/020_basic/130_beat.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="020_basic/130_beat.html"/>
     </url>
     <url>
-        <loc>zh_CN/020_basic/140_timer/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>zh_CN/020_basic/140_timer.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/020_basic/140_timer/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="020_basic/140_timer/"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/020_basic/140_timer.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="020_basic/140_timer.html"/>
     </url>
     <url>
-        <loc>zh_CN/020_basic/150_controller/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>zh_CN/020_basic/150_controller.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/020_basic/150_controller/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="020_basic/150_controller/"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/020_basic/150_controller.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="020_basic/150_controller.html"/>
     </url>
     <url>
-        <loc>zh_CN/020_basic/160_gui/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>zh_CN/020_basic/160_gui.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/020_basic/160_gui/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="020_basic/160_gui/"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/020_basic/160_gui.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="020_basic/160_gui.html"/>
     </url>
     <url>
-        <loc>zh_CN/020_basic/170_step/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>zh_CN/020_basic/170_step.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/020_basic/170_step/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="020_basic/170_step/"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/020_basic/170_step.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="020_basic/170_step.html"/>
     </url>
     <url>
-        <loc>zh_CN/030_battle_system/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>zh_CN/030_battle_system/index.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/030_battle_system/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="030_battle_system/"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/030_battle_system/index.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="030_battle_system/index.html"/>
     </url>
     <url>
-        <loc>zh_CN/030_battle_system/000_init/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>zh_CN/030_battle_system/000_init.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/030_battle_system/000_init/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="030_battle_system/000_init/"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/030_battle_system/000_init.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="030_battle_system/000_init.html"/>
     </url>
     <url>
-        <loc>zh_CN/030_battle_system/010_ui/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>zh_CN/030_battle_system/010_ui.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/030_battle_system/010_ui/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="030_battle_system/010_ui/"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/030_battle_system/010_ui.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="030_battle_system/010_ui.html"/>
     </url>
     <url>
-        <loc>zh_CN/030_battle_system/020_arena/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>zh_CN/030_battle_system/020_arena.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/030_battle_system/020_arena/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="030_battle_system/020_arena/"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/030_battle_system/020_arena.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="030_battle_system/020_arena.html"/>
     </url>
     <url>
-        <loc>zh_CN/030_battle_system/030_player/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>zh_CN/030_battle_system/030_player.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/030_battle_system/030_player/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="030_battle_system/030_player/"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/030_battle_system/030_player.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="030_battle_system/030_player.html"/>
     </url>
     <url>
-        <loc>zh_CN/030_battle_system/040_attack/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>zh_CN/030_battle_system/040_attack.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/030_battle_system/040_attack/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="030_battle_system/040_attack/"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/030_battle_system/040_attack.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="030_battle_system/040_attack.html"/>
     </url>
     <url>
-        <loc>zh_CN/030_battle_system/050_waves/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>zh_CN/030_battle_system/050_waves.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/030_battle_system/050_waves/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="030_battle_system/050_waves/"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/030_battle_system/050_waves.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="030_battle_system/050_waves.html"/>
     </url>
     <url>
-        <loc>zh_CN/030_battle_system/060_bullets/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>zh_CN/030_battle_system/060_bullets.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/030_battle_system/060_bullets/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="030_battle_system/060_bullets/"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/030_battle_system/060_bullets.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="030_battle_system/060_bullets.html"/>
     </url>
     <url>
-        <loc>zh_CN/030_battle_system/070_scene/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>zh_CN/030_battle_system/070_scene.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/030_battle_system/070_scene/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="030_battle_system/070_scene/"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/030_battle_system/070_scene.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="030_battle_system/070_scene.html"/>
     </url>
     <url>
-        <loc>zh_CN/040_overworld/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>zh_CN/040_overworld/index.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/040_overworld/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="040_overworld/"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/040_overworld/index.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="040_overworld/index.html"/>
     </url>
     <url>
-        <loc>zh_CN/040_overworld/000_init/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>zh_CN/040_overworld/000_init.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/040_overworld/000_init/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="040_overworld/000_init/"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/040_overworld/000_init.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="040_overworld/000_init.html"/>
     </url>
     <url>
-        <loc>zh_CN/040_overworld/010_map/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>zh_CN/040_overworld/010_map.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/040_overworld/010_map/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="040_overworld/010_map/"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/040_overworld/010_map.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="040_overworld/010_map.html"/>
     </url>
     <url>
-        <loc>zh_CN/040_overworld/015_sti/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>zh_CN/040_overworld/015_sti.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/040_overworld/015_sti/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="040_overworld/015_sti/"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/040_overworld/015_sti.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="040_overworld/015_sti.html"/>
     </url>
     <url>
-        <loc>zh_CN/040_overworld/020_char/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>zh_CN/040_overworld/020_char.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/040_overworld/020_char/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="040_overworld/020_char/"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/040_overworld/020_char.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="040_overworld/020_char.html"/>
     </url>
     <url>
-        <loc>zh_CN/040_overworld/030_interact/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>zh_CN/040_overworld/030_interact.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/040_overworld/030_interact/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="040_overworld/030_interact/"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/040_overworld/030_interact.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="040_overworld/030_interact.html"/>
     </url>
     <url>
-        <loc>zh_CN/040_overworld/040_menu/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>zh_CN/040_overworld/040_menu.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/040_overworld/040_menu/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="040_overworld/040_menu/"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/040_overworld/040_menu.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="040_overworld/040_menu.html"/>
     </url>
     <url>
-        <loc>zh_CN/040_overworld/050_encounter/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>zh_CN/040_overworld/050_encounter.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/040_overworld/050_encounter/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="040_overworld/050_encounter/"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/040_overworld/050_encounter.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="040_overworld/050_encounter.html"/>
     </url>
     <url>
-        <loc>zh_CN/040_overworld/060_shop/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>zh_CN/040_overworld/060_shop.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/040_overworld/060_shop/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="040_overworld/060_shop/"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/040_overworld/060_shop.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="040_overworld/060_shop.html"/>
     </url>
     <url>
-        <loc>zh_CN/050_intermediate/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>zh_CN/050_intermediate/index.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/050_intermediate/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="050_intermediate/"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/050_intermediate/index.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="050_intermediate/index.html"/>
     </url>
     <url>
-        <loc>zh_CN/050_intermediate/000_dkjson/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>zh_CN/050_intermediate/000_dkjson.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/050_intermediate/000_dkjson/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="050_intermediate/000_dkjson/"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/050_intermediate/000_dkjson.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="050_intermediate/000_dkjson.html"/>
     </url>
     <url>
-        <loc>zh_CN/050_intermediate/010_shadertoy/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>zh_CN/050_intermediate/010_shadertoy.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/050_intermediate/010_shadertoy/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="050_intermediate/010_shadertoy/"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/050_intermediate/010_shadertoy.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="050_intermediate/010_shadertoy.html"/>
     </url>
     <url>
-        <loc>zh_CN/050_intermediate/020_shaders/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>zh_CN/050_intermediate/020_shaders.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/050_intermediate/020_shaders/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="050_intermediate/020_shaders/"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/050_intermediate/020_shaders.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="050_intermediate/020_shaders.html"/>
     </url>
     <url>
-        <loc>zh_CN/050_intermediate/030_collision/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>zh_CN/050_intermediate/030_collision.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/050_intermediate/030_collision/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="050_intermediate/030_collision/"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/050_intermediate/030_collision.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="050_intermediate/030_collision.html"/>
     </url>
     <url>
-        <loc>zh_CN/050_intermediate/040_math/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>zh_CN/050_intermediate/040_math.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/050_intermediate/040_math/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="050_intermediate/040_math/"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/050_intermediate/040_math.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="050_intermediate/040_math.html"/>
     </url>
     <url>
-        <loc>zh_CN/060_with_love/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>zh_CN/060_with_love/index.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/060_with_love/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="060_with_love/"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/060_with_love/index.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="060_with_love/index.html"/>
     </url>
     <url>
-        <loc>zh_CN/060_with_love/000_graphics/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>zh_CN/060_with_love/000_graphics.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/060_with_love/000_graphics/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="060_with_love/000_graphics/"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/060_with_love/000_graphics.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="060_with_love/000_graphics.html"/>
     </url>
     <url>
-        <loc>zh_CN/060_with_love/010_audio/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>zh_CN/060_with_love/010_audio.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/060_with_love/010_audio/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="060_with_love/010_audio/"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/060_with_love/010_audio.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="060_with_love/010_audio.html"/>
     </url>
     <url>
-        <loc>zh_CN/070_develop/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>zh_CN/070_develop/index.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/070_develop/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="070_develop/"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/070_develop/index.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="070_develop/index.html"/>
     </url>
     <url>
-        <loc>zh_CN/070_develop/000_toolscenes/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>zh_CN/070_develop/000_toolscenes.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/070_develop/000_toolscenes/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="070_develop/000_toolscenes/"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/070_develop/000_toolscenes.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="070_develop/000_toolscenes.html"/>
     </url>
     <url>
-        <loc>zh_CN/070_develop/010_debugger/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>zh_CN/070_develop/010_debugger.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/070_develop/010_debugger/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="070_develop/010_debugger/"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/070_develop/010_debugger.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="070_develop/010_debugger.html"/>
     </url>
     <url>
-        <loc>zh_CN/070_develop/015_devmode/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>zh_CN/070_develop/015_devmode.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/070_develop/015_devmode/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="070_develop/015_devmode/"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/070_develop/015_devmode.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="070_develop/015_devmode.html"/>
     </url>
     <url>
-        <loc>zh_CN/070_develop/020_devtool/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>zh_CN/070_develop/020_devtool.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/070_develop/020_devtool/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="070_develop/020_devtool/"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/070_develop/020_devtool.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="070_develop/020_devtool.html"/>
     </url>
     <url>
-        <loc>zh_CN/070_develop/030_hotkeys/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>zh_CN/070_develop/030_hotkeys.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/070_develop/030_hotkeys/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="070_develop/030_hotkeys/"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/070_develop/030_hotkeys.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="070_develop/030_hotkeys.html"/>
     </url>
     <url>
-        <loc>zh_CN/070_develop/040_preload/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>zh_CN/070_develop/040_preload.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/070_develop/040_preload/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="070_develop/040_preload/"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/070_develop/040_preload.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="070_develop/040_preload.html"/>
     </url>
     <url>
-        <loc>zh_CN/070_develop/050_secrets/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>zh_CN/070_develop/050_secrets.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/070_develop/050_secrets/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="070_develop/050_secrets/"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/070_develop/050_secrets.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="070_develop/050_secrets.html"/>
     </url>
     <url>
-        <loc>zh_CN/070_develop/060_bundled_assets/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>zh_CN/070_develop/060_bundled_assets.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/070_develop/060_bundled_assets/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="070_develop/060_bundled_assets/"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/070_develop/060_bundled_assets.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="070_develop/060_bundled_assets.html"/>
     </url>
     <url>
-        <loc>zh_CN/080_l10n/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>zh_CN/080_l10n/index.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/080_l10n/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="080_l10n/"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/080_l10n/index.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="080_l10n/index.html"/>
     </url>
     <url>
-        <loc>zh_CN/080_l10n/000_files/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>zh_CN/080_l10n/000_files.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/080_l10n/000_files/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="080_l10n/000_files/"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/080_l10n/000_files.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="080_l10n/000_files.html"/>
     </url>
     <url>
-        <loc>zh_CN/080_l10n/010_usage/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>zh_CN/080_l10n/010_usage.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/080_l10n/010_usage/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="080_l10n/010_usage/"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/080_l10n/010_usage.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="080_l10n/010_usage.html"/>
     </url>
     <url>
-        <loc>zh_CN/090_network/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>zh_CN/090_network/index.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/090_network/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="090_network/"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/090_network/index.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="090_network/index.html"/>
     </url>
     <url>
-        <loc>zh_CN/090_network/000_gamejolt/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>zh_CN/090_network/000_gamejolt.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/090_network/000_gamejolt/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="090_network/000_gamejolt/"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/090_network/000_gamejolt.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="090_network/000_gamejolt.html"/>
     </url>
     <url>
-        <loc>zh_CN/090_network/010_discord/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>zh_CN/090_network/010_discord.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/090_network/010_discord/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="090_network/010_discord/"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/090_network/010_discord.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="090_network/010_discord.html"/>
     </url>
     <url>
-        <loc>zh_CN/090_network/020_sock/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>zh_CN/090_network/020_sock.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/090_network/020_sock/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="090_network/020_sock/"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/090_network/020_sock.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="090_network/020_sock.html"/>
     </url>
     <url>
-        <loc>zh_CN/100_export/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <loc>zh_CN/100_export/index.html</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/100_export/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="100_export/"/>
+        <xhtml:link rel="alternate" hreflang="zh_CN" href="zh_CN/100_export/index.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="100_export/index.html"/>
     </url>
 </urlset>
