@@ -1,17 +1,4 @@
 {
-    "Lua.diagnostics.globals": [
-        "love"
-    ],
-    "Lua.diagnostics.disable": [
-        "deprecated",
-        "undefined-doc-name",
-        "need-check-nil",
-        "param-type-mismatch",
-        "missing-fields",
-        "redundant-parameter"
-    ],
-    "Lua.completion.autoRequire": false,
-    "Lua.runtime.special": {
-        "ImportFile": "require"
-    },
+    // Lua language server settings live in .luarc.json at the repository root.
+    // .luarc.json takes priority over this file, so any Lua.* key written here is ignored.
 }

@@ -1,6 +1,8 @@
 --- EText: types sentences one character at a time, styling inline with [tag]
 local render = require("Scripts.Libraries.Typers.render")
 
+---@class Typers.ETextModule
+---@field insts table Instance list owned by the module.
 local typers = {
     insts = {}
 }
@@ -421,6 +423,12 @@ local function parseTagsAt(typer, sentence, sentence_len, start)
     return counter
 end
 
+---@param text string|table Text with inline effect tags, or a table of lines.
+---@param position number[]|nil {x, y}.
+---@param layer number|nil
+---@param size number[]|nil {width, height} bubble box.
+---@param mode string|nil
+---@return Typers.EText
 function typers.New(text, position, layer, size, mode)
     local typer = {
         letters = {},

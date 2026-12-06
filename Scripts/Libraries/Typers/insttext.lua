@@ -1,6 +1,8 @@
 --- InstText: draws the whole text instantly, no typing animation. Splits ASCII and
 local render = require("Scripts.Libraries.Typers.render")
 
+---@class Typers.InstTextModule
+---@field insts table Instance list owned by the module.
 local typers = {
     insts = {}
 }
@@ -92,6 +94,11 @@ function typers.CreateBondFont(engfont, non_engfont, engfunc, non_engfunc)
     }
 end
 
+---@param text string|table Text, or a table whose first entry is used.
+---@param position number[]|nil {x, y}; defaults to the canvas centre.
+---@param layer number|nil
+---@param size number[]|nil {width, height} wrap box.
+---@return Typers.InstText
 function typers.New(text, position, layer, size)
     local typer = {}
 

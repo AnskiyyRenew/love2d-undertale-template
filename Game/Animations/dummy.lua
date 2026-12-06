@@ -9,8 +9,6 @@ function Dummy.New(pos)
 
     self.running = true
     self.elements = {}
-    self.hurting = false
-    self.intensity = 16
     self.time = 0
 
     Dummy.Init(self, pos)
@@ -32,9 +30,12 @@ function Dummy.Init(self, pos)
 end
 
 function Dummy.Hurt(self)
+    if (not self.sprite) then
+        return
+    end
+
     self.sprite:Set(self.hurt_image)
-    self.hurting = true
-    self.intensity = 16
+    Sprites.HitShake(self.sprite, 1, 0, 10, 0.45)
 end
 
 function Dummy.Spare(self)
@@ -56,19 +57,6 @@ function Dummy.Update(self, dt)
             "Characters/Ruins/spr_migosp_1.png"
         }, 0.25)
         self.time = 0
-    end
-
-    if (self.hurting) then
-        local p = self.sprite
-        p.x = self.cpos[1] + self.intensity
-        if (self.intensity > 0) then
-            self.intensity = self.intensity - 1
-            self.intensity = -self.intensity
-        elseif (self.intensity < 0) then
-            self.intensity = -self.intensity
-        else
-            self.hurting = false
-        end
     end
 end
 

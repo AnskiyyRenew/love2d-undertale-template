@@ -1,3 +1,4 @@
+---@class AudioModule
 local audio = {
     _path_sound = "Resources/Sounds/",
     _path_music = "Resources/Music/",
@@ -442,6 +443,58 @@ function audio.PlayMusic(music, volume, loop)
     inst.name = resolved_path
 
     inst.loop = loop ~= false
+    inst.paused = false
+    inst.stopped = false
+
+    attachInstMethods(inst)
+
+    table.insert(audio.insts, inst)
+    return inst.source, inst
+end
+
+--- Play an audio file with an explicit load mode, bypassing the sound/music split.
+--- "stream" reads from disk while playing and looks in the music folder first,
+--- "static" decodes once into memory and looks in the sound folder first; a file
+--- that only exists in the other folder is still found. Volume and looping are
+--- applied in the same call, so no separate newSource/play is needed.
+---@param path string Audio name or path, extension included.
+---@param mode "stream"|"static"|nil Load mode; anything but "stream" means "static".
+---@param volume number|nil Volume; defaults to the engine volume of the matching channel.
+---@param loop boolean|nil Whether the source loops; defaults to false.
+---@return any, table
+function audio.Play(path, mode, volume, loop)
+    local inst = {}
+    local source_type = (mode == "stream") and "stream" or "static"
+    local kind = (source_type == "stream") and "music" or "sound"
+    local resolved_path = audio.ResolvePath(kind, path)
+
+    if (not fileExists(resolved_path)) then
+        local other_kind = (kind == "music") and "sound" or "music"
+        local other_path = audio.ResolvePath(other_kind, path)
+        if (fileExists(other_path)) then resolved_path = other_path end
+    end
+
+    local source
+    local template = audio.cache[resolved_path] or audio.cache[path]
+    if (template) then
+        local ok, clone = pcall(function()
+            if (template:getType() ~= source_type) then return nil end
+            return template:clone()
+        end)
+        if (ok and clone) then source = clone end
+    end
+    if (not source) then
+        source = SE.audio.newSource(resolved_path, source_type)
+    end
+
+    local channel = (source_type == "stream") and "Music" or "Sounds"
+    source:setVolume(volume or Global.GetVariable("Volume").Master * Global.GetVariable("Volume")[channel])
+    source:setLooping(loop or false)
+    source:play()
+    inst.source = source
+    inst.name = resolved_path
+
+    inst.loop = loop or false
     inst.paused = false
     inst.stopped = false
 

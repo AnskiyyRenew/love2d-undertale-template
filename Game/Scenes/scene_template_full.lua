@@ -94,11 +94,11 @@ function scene.visible(v)
     end
 end
 
----@param file SE.File The dropped file object.
+---@param file love.DroppedFile The dropped file object.
 function scene.filedropped(file)
 end
 
----@param dir SE.File The dropped directory object (also a SE.File).
+---@param dir love.DroppedFile The dropped directory object.
 function scene.directorydropped(dir)
 end
 

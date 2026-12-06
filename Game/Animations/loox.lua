@@ -9,8 +9,6 @@ function Loox.New(pos)
 
     self.running = true
     self.elements = {}
-    self.hurting = false
-    self.intensity = 16
 
     Loox.Init(self, pos)
 
@@ -46,9 +44,12 @@ function Loox.Init(self, pos)
 end
 
 function Loox.Hurt(self)
+    if (not self.sprite) then
+        return
+    end
+
     self.sprite:Set("Characters/Ruins/spr_looxhurt_0.png")
-    self.hurting = true
-    self.intensity = 16
+    Sprites.HitShake(self.sprite, 1, 0, 10, 0.45)
 end
 
 function Loox.Spare(self)
@@ -59,19 +60,6 @@ end
 function Loox.Update(self, dt)
     if (not self.running) then
         return
-    end
-
-    if (self.hurting) then
-        local p = self.sprite
-        p.x = self.cpos[1] + self.intensity
-        if (self.intensity > 0) then
-            self.intensity = self.intensity - 1
-            self.intensity = -self.intensity
-        elseif (self.intensity < 0) then
-            self.intensity = -self.intensity
-        else
-            self.hurting = false
-        end
     end
 end
 

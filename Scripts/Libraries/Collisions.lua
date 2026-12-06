@@ -1,3 +1,4 @@
+---@class CollisionsModule
 local collisions = {}
 
 function collisions.FollowShape(sprite)

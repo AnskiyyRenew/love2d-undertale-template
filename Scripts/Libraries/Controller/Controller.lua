@@ -1,5 +1,6 @@
 --- Controller.lua - unified multi-device input (Keyboard + Joystick).
 
+---@class ControllerModule
 local Controller = {
     mirror = { "up", "down", "left", "right", "confirm", "cancel", "menu", "shift" },
     mirrorPressed = {},

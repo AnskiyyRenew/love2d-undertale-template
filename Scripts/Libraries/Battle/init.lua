@@ -407,6 +407,13 @@ function battle.SetGame(file)
         print("[Battle System] Loaded '" .. file .. "' as the battle successfully!")
         local game_ = battle.game
         if (not game_) then return end
+
+        if (type(game_.enemies) == "table") then
+            for i = 1, #game_.enemies do
+                game_.enemies[i] = game_apis._normalizeEnemy(game_.enemies[i], true)
+            end
+        end
+
         local player_data = game_.player
 
         if (player_data.name) then Player.name = player_data.name end
@@ -494,7 +501,6 @@ end
 function battle.Defending()
     Player.sprite:MoveTo(320, 320)
     Battle.mainarena.is_active = true
-    Battle.mainarena:Resize(155, 130)
 
     local _wave = battle.LoadWave(Battle.wave)
 

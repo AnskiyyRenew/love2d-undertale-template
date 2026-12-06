@@ -1,9 +1,36 @@
 --- Live overworld data: room, position, player stats and the flag tables that overworld scenes read and write.
-local path = (...):match("(.-)[^%.]+$")
-local logic = {}
+local function is_array(t)
+    local n = #t
+    if (n == 0) then return false end
+    for k in pairs(t) do
+        if (type(k) ~= "number") then return false end
+    end
+    return true
+end
 
-Global.SetVariable("FUN", math.random(0, 100))
-logic = {
+local REPLACE_KEYS = {
+    items = true,
+    cells = true,
+    lv_data = true,
+    chests = true,
+}
+
+--- Fill fields that an older save does not contain. Arrays and collection-like
+--- tables keep the saved value, so cleared inventories or chests do not come back.
+local function merge_missing(base, saved)
+    for k, v in pairs(base) do
+        local current = saved[k]
+        if (current == nil) then
+            saved[k] = v
+        elseif (type(v) == "table" and type(current) == "table") then
+            if (not REPLACE_KEYS[k]) and (not is_array(v)) then
+                merge_missing(v, current)
+            end
+        end
+    end
+end
+
+local logic = {
     time = 0,
     room_name = "--",
     room = "Overworld",
@@ -32,7 +59,7 @@ logic = {
             "ButterscotchPie",
             "PunchCard"
         },
-        getcell = false,
+        getcell = true,
         cells = {
             {id = "Toriel_1", name = "叫妈妈"},
             {id = "Toriel_1", name = "叫妈妈"},
@@ -76,8 +103,12 @@ logic.lv_data = {
     { lv = 20, hp = 99,  at = 48,  df = 14, totalExp = 99999  }
 }
 
-if (Global.GetSaveVariable("Overworld")) then
-    logic = Global.GetSaveVariable("Overworld")
+local saved = Global.GetSaveVariable("Overworld")
+if (saved) then
+    merge_missing(logic, saved)
+    logic = saved
+else
+    Global.SetVariable("FUN", math.random(0, 100))
 end
 
 return logic

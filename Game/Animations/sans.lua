@@ -45,9 +45,6 @@ function Sans.New(pos)
     self.running = true
     self.elements = {}
 
-    self.hurting = false
-    self.intensity = 16
-
     self.bounce = 1
     self.bounce_scale = 1
     self.siner = 0
@@ -107,7 +104,7 @@ function Sans.Init(self, pos)
 
     self.cpos = {_pos[1], _pos[2]}
 
-    Sans.ApplyOffsets(self, 0, 0, 0)
+    Sans.ApplyOffsets(self, 0, 0)
 end
 
 --- Every sprite this instance currently owns (body parts + live overlays).
@@ -210,17 +207,15 @@ function Sans.SetHeadOffset(self, hx, hy)
 end
 
 --- Move the three parts (and overlays) to the current offsets.
----@param xoff    number Horizontal sway, already scaled (legs ignore it).
----@param yoff    number Vertical bob, already scaled (legs ignore it).
----@param shake_x number Hurt knock-back.
-function Sans.ApplyOffsets(self, xoff, yoff, shake_x)
-    local shake = shake_x or 0
-    local ax = self.cpos[1] + xoff + shake
+---@param xoff number Horizontal sway, already scaled (legs ignore it).
+---@param yoff number Vertical bob, already scaled (legs ignore it).
+function Sans.ApplyOffsets(self, xoff, yoff)
+    local ax = self.cpos[1] + xoff
     local ay = self.cpos[2]
 
     local bob = yoff / TORSO_BOB_DAMP
 
-    self.legs:MoveTo(self.cpos[1] + shake, ay + self.legs_dy)
+    self.legs:MoveTo(self.cpos[1], ay + self.legs_dy)
 
     self.body:MoveTo(ax, ay + self.torso_dy + bob)
     self.head:MoveTo(ax + self.headx, ay + yoff + self.heady)
@@ -275,7 +270,10 @@ function Sans.UpdateFace(self, step)
 end
 
 function Sans.Hurt(self)
-    self.intensity = 0
+    local parts = Sans.AllSprites(self)
+    for _, sprite in ipairs(parts) do
+        Sprites.HitShake(sprite, 1, 0, 10, 0.45)
+    end
 end
 
 --- OPTIONAL: called when an attack is launched at this enemy, before the hit lands.
@@ -331,21 +329,6 @@ function Sans.Update(self, dt)
     self.xoff = xoff
     self.yoff = yoff
 
-    local shake_x = 0
-    if (self.hurting) then
-        shake_x = self.intensity
-        if (self.intensity > 0) then
-            self.intensity = -(self.intensity - step)
-        else
-            self.intensity = -self.intensity
-        end
-
-        if (math.abs(self.intensity) <= step) then
-            self.intensity = 0
-            self.hurting = false
-        end
-    end
-
     if (self.head_auto_return) then
         local k = math.min(1, (self.head_return_speed or 6) * dt)
         self.headx = self.headx - self.headx * k
@@ -377,7 +360,7 @@ function Sans.Update(self, dt)
 
     Sans.UpdateFace(self, step)
 
-    Sans.ApplyOffsets(self, xoff, yoff, shake_x)
+    Sans.ApplyOffsets(self, xoff, yoff)
 
     if (self.dead) then
         self.bounce = 0

@@ -1,3 +1,4 @@
+---@class MasksModule
 local masks = {}
 
 ---Generate a new mask.

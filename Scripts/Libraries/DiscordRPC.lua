@@ -1,5 +1,6 @@
 --- Discord Rich Presence over the discord-rpc C library, via LuaJIT FFI.
 
+---@class DiscordModule
 local discord = {}
 
 discord.VERSION = "2.1.0"

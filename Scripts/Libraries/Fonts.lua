@@ -1,4 +1,8 @@
 --- Fonts library: every lookup goes through the Game area first, then falls
+--- back to the engine assets.
+---@class FontsModule
+---@field _path string
+---@field _gpath string
 local fonts = {
     _path  = "Resources/Fonts/",
 
@@ -69,7 +73,7 @@ end
 --- path uses the default font.
 ---@param path? string Font name, already-rooted path, or nil for the default font.
 ---@param ... any
----@return Font
+---@return love.Font
 function fonts.New(path, ...)
     if (path == nil) then
         return SE.graphics.newFont(...)

@@ -73,15 +73,70 @@ FLAG = DATA.flags
 CHEST = DATA.chests
 
 ITEMS = ITEMS or owRequireGameFirst({
-    "Game.Logics.",
-    "Scripts.Logics."
+    "Game.Logics."
 }, "items")
 
 if (not ITEMS) then
-    print("[Overworld] WARNING: items table not found under Game.Logics or Scripts.Logics.")
+    print("[Overworld] WARNING: items table not found under Game.Logics.")
 end
 
 DATA.room = Scenes.name_current
+
+local function clamp(v, max, min)
+    return (math.max(math.min(max, v), min))
+end
+
+function GetRelativePos(x, y)
+    local rx = clamp(Camera.x, (Camera.max_x or math.huge), (Camera.min_x or -math.huge))
+    local ry = clamp(Camera.y, (Camera.max_y or math.huge), (Camera.min_y or -math.huge))
+    return rx - 320 + x, ry - 240 + y
+end
+
+--- Shared bordered panel used by dialogs, the save page, the chest page and the
+--- STAT menu. `white` / `black` are exposed so callers can tint the panel.
+function SpawnBlock(x, y, width, height, thickness)
+    local block = {
+        x = x,
+        y = y,
+        w = width,
+        h = height,
+        t = thickness,
+    }
+
+    local white = Sprites.CreateSprite("px.png", "GUI")
+    white:Scale(block.w + thickness * 2, block.h + thickness * 2)
+    white:MoveTo(block.x, block.y)
+    local black = Sprites.CreateSprite("px.png", "GUI")
+    black.color = {0, 0, 0}
+    black:Scale(block.w, block.h)
+    black:MoveTo(block.x, block.y)
+
+    block.Destroy = function (self)
+        white:Destroy()
+        black:Destroy()
+        block = nil
+    end
+
+    block.Hide = function (self)
+        white.alpha = 0
+        black.alpha = 0
+    end
+
+    block.Show = function (self)
+        white.alpha = 1
+        black.alpha = 1
+    end
+
+    block.UpdatePos = function (self, _x, _y)
+        white:MoveTo(_x, _y)
+        black:MoveTo(_x, _y)
+    end
+
+    block.white = white
+    block.black = black
+
+    return block
+end
 
 local path = (...):match("(.-)[^%.]+$")
 local overworld = {
@@ -106,6 +161,7 @@ local overworld = {
         _game  = ""
     },
     _friskdance = Global.GetVariable("EnableFriskDance"),
+    _encounter_flag = nil,
     target_scene = "",
     _leaving = false,
 
@@ -129,16 +185,6 @@ Stat = overworld.stat
 Save = overworld._pages.save
 Chest = overworld._pages.chest
 Step = require(path .. "Overworld.encounter")
-
-local function clamp(v, max, min)
-    return (math.max(math.min(max, v), min))
-end
-
-function GetRelativePos(x, y)
-    local rx = clamp(Camera.x, (Camera.max_x or math.huge), (Camera.min_x or -math.huge))
-    local ry = clamp(Camera.y, (Camera.max_y or math.huge), (Camera.min_y or -math.huge))
-    return rx - 320 + x, ry - 240 + y
-end
 
 --- Canvas-space Y of the player sprite (0-480), or nil before the map is ready.
 --- Uses the same camera clamping as GetRelativePos.
@@ -168,33 +214,6 @@ function overworld.ResolveUIPosition()
     if (not sy) then return "down" end
 
     return (sy > (overworld.ui_threshold or 320)) and "up" or "down"
-end
-
-function SpawnBlock(x, y, width, height, thickness)
-    local block = {
-        x = x,
-        y = y,
-        w = width,
-        h = height,
-        t = thickness,
-    }
-
-    local white = Sprites.CreateSprite("px.png", "GUI")
-    white:Scale(block.w + thickness * 2, block.h + thickness * 2)
-    white:MoveTo(block.x, block.y)
-    white.color = Global.GetVariable("MainColor")
-    local black = Sprites.CreateSprite("px.png", "GUI")
-    black.color = {0, 0, 0}
-    black:Scale(block.w, block.h)
-    black:MoveTo(block.x, block.y)
-
-    block.Destroy = function (self)
-        white:Destroy()
-        black:Destroy()
-        block = nil
-    end
-
-    return block
 end
 
 --- Restrict the camera to the map's ACTUAL tile coverage. map.width * tilewidth
@@ -316,13 +335,25 @@ function overworld.ResolveMapPath(lua_file)
 end
 
 function overworld.Init(lua_file)
+    overworld.ClearInteracts()
     overworld.map.Init(lua_file)
     overworld.AutoCameraBounds()
 end
 
+--- Register a handler for a custom Tiled object layer before `Init`.
+---@param layer_name string
+---@param handler function
+---@param color table|nil
+---@param angle number|nil
+---@return table bucket
+function overworld.RegisterMapObject(layer_name, handler, color, angle)
+    return overworld.map.RegisterLayerHandler(layer_name, handler, color, angle)
+end
+
 function overworld.CalcNextEXP()
-    local next_total = DATA.lv_data[DATA.player.lv + 1].totalExp
-    return next_total - DATA.player.exp
+    local next_row = DATA.lv_data[DATA.player.lv + 1]
+    if (not next_row) then return 0 end
+    return next_row.totalExp - DATA.player.exp
 end
 
 function overworld.onConfirm(type_name, id, sub_key, func)
@@ -350,9 +381,13 @@ end
 
 function overworld.SetMusic(mpath)
     if (not Audio.FindMusic(mpath)) then
-        local mus
-        mus, overworld.inst = Audio.PlayMusic(mpath)
+        local _, inst = Audio.PlayMusic(mpath)
+        overworld.inst = inst
     end
+end
+
+local function interactionBlocked()
+    return dialog_just_closed or (not Char.controlling)
 end
 
 --- Interaction results for the object the player is touching. `id` nil matches
@@ -364,10 +399,7 @@ end
 ---@param extra_key string | number | nil
 ---@return boolean | any
 function overworld.getInteractResult(obj_type, id, extra_key)
-    if (dialog_just_closed) then
-        return false
-    end
-    if (not Char.controlling) then return end
+    if (interactionBlocked()) then return false end
 
     local interactions = overworld.map.world.interactions
     if (not interactions) then return false end
@@ -398,8 +430,11 @@ end
 ---@param obj_type string
 ---@param id number | string | nil
 ---@param extra_key string | number | nil
+---@param respect_lock boolean|nil Apply the same dialog/controlling gate as getInteractResult.
 ---@return boolean
-function overworld.getTouchResult(obj_type, id, extra_key)
+function overworld.getTouchResult(obj_type, id, extra_key, respect_lock)
+    if (respect_lock and interactionBlocked()) then return false end
+
     local interactions = overworld.map.world.interactions
     if (not interactions) then return false end
 
@@ -425,6 +460,102 @@ function overworld.getTouchResult(obj_type, id, extra_key)
     return false
 end
 
+--- Drop every registered interaction. `Init` calls it so a re-entered scene does
+--- not keep the previous registrations.
+function overworld.ClearInteracts()
+    overworld.interacts = {}
+end
+
+--- Register a scene interaction instead of writing an `if getInteractResult` branch.
+--- Modes: `"confirm"` (default) needs the confirm key, `"touch"` fires on contact,
+--- `"once"` fires on the first contact only, `"confirm_once"` needs one confirm.
+--- The callback receives the registration table.
+---@param type_name string
+---@param id number|string|nil
+---@param sub_key string|number|function|nil
+---@param callback function|string|nil
+---@param mode string|nil
+---@return table
+function overworld.RegisterInteract(type_name, id, sub_key, callback, mode)
+    if (type(callback) ~= "function") then
+        if (type(sub_key) == "function") then
+            mode = (type(callback) == "string") and callback or mode
+            callback = sub_key
+            sub_key = nil
+        else
+            error("overworld.RegisterInteract: callback must be a function")
+        end
+    end
+
+    mode = mode or "confirm"
+    if (mode ~= "confirm" and mode ~= "touch" and mode ~= "once" and mode ~= "confirm_once") then
+        print("[Overworld] WARNING: unknown interaction mode '" .. tostring(mode) ..
+            "'; using 'confirm'.")
+        mode = "confirm"
+    end
+
+    local entry = {
+        type_name = type_name,
+        id = id,
+        key = sub_key,
+        callback = callback,
+        mode = mode,
+        touch = (mode == "touch" or mode == "once"),
+        once = (mode == "once" or mode == "confirm_once"),
+        _fired = false,
+        _removed = false,
+    }
+    table.insert(overworld.interacts, entry)
+    return entry
+end
+
+--- Remove a registration returned by RegisterInteract. Safe to call twice.
+---@param entry table
+---@return boolean
+function overworld.UnregisterInteract(entry)
+    entry._removed = true
+    for i = #overworld.interacts, 1, -1 do
+        if (overworld.interacts[i] == entry) then
+            table.remove(overworld.interacts, i)
+            return true
+        end
+    end
+    return false
+end
+
+--- Run every registration this frame. A callback that opens a dialog flips
+--- `Char.controlling`, which makes the remaining gated checks fail naturally.
+local function processInteracts()
+    if (not Char.controlling) then return end
+
+    local snapshot = {}
+    for i = 1, #overworld.interacts do
+        snapshot[i] = overworld.interacts[i]
+    end
+
+    for i = 1, #snapshot do
+        local entry = snapshot[i]
+        if (not entry._removed) then
+            local hit
+            if (entry.touch) then
+                hit = overworld.getTouchResult(entry.type_name, entry.id, entry.key, true)
+            else
+                hit = overworld.getInteractResult(entry.type_name, entry.id, entry.key)
+            end
+
+            if (hit and (entry.touch or Controller.GetState("confirm") == 1)) then
+                if (not (entry.once and entry._fired)) then
+                    entry._fired = true
+                    local ok, message = pcall(entry.callback, entry)
+                    if (not ok) then
+                        print("[Overworld] ERROR: interaction callback failed: " .. tostring(message))
+                    end
+                end
+            end
+        end
+    end
+end
+
 --- Find a placed object on the current map and return its runtime table.
 --- Searches the global object registry, so the object only has to be placed;
 --- matching works like getInteractResult.
@@ -436,7 +567,7 @@ function overworld.FindObject(obj_type, id, extra_key)
     local objects = overworld.map.objects
     if (not objects) then return nil end
 
-    local list = objects[obj_type .. "s"]
+    local list = objects[obj_type .. "s"] or objects[obj_type]
     if (not list) then return nil end
 
     for _, obj in ipairs(list) do
@@ -475,6 +606,7 @@ function overworld.dialogNew(texts, position)
     local dialog = {
         block = SpawnBlock(_x, _y, 590, 140, 5)
     }
+    dialog.block.white.color = Global.GetVariable("MainColor")
     local _text = Typers.EText.New(texts, {GetRelativePos(50, y - 55)}, "GUI")
     _text._onComplete = function ()
         Char.controlling = true
@@ -488,7 +620,11 @@ function overworld.dialogNew(texts, position)
 end
 
 function overworld.ChangeScene(scene, mark, direction)
-    if (not Char.controlling) then return end
+    if (not Char.controlling) then
+        print("[Overworld] WARNING: ChangeScene('" .. tostring(scene) ..
+            "') ignored while the player is not controllable.")
+        return false
+    end
     Char.controlling = false
 
     overworld._leaving = true
@@ -531,8 +667,17 @@ function overworld.ChestInteract(chest)
 end
 
 function overworld.InitEncounter(flag, start, range, amount)
+    overworld._encounter_flag = flag
+    if (flag) then FLAG[flag] = FLAG[flag] or 0 end
     Step.Init(flag, start, range, amount)
     Global.SetVariable("FLAG_KILLING_COUNTER", flag)
+end
+
+--- Name of the flag that counts kills for the current encounter setup.
+--- Returns nil before InitEncounter.
+---@return string|nil
+function overworld.GetEncounterFlag()
+    return overworld._encounter_flag
 end
 
 function overworld.SetBattleScene(scene, game)
@@ -543,6 +688,21 @@ function overworld.Encounter(type)
     Char.controlling = false
     overworld._enc._init = true
     overworld._enc._type = (type or "default")
+    overworld._enc.time = 0
+
+    if (overworld._enc._type ~= "default") then
+        print("[Overworld] WARNING: encounter type '" .. tostring(overworld._enc._type) ..
+            "' has no built-in sequence; only 'default' is implemented.")
+    end
+
+    if (overworld._enc._sprites) then
+        for i = #overworld._enc._sprites, 1, -1 do
+            local s = overworld._enc._sprites[i]
+            if (s and s.Destroy) then s:Destroy() end
+        end
+        overworld._enc._sprites = nil
+    end
+
     Audio.PlaySound("snd_encounter.wav")
 end
 
@@ -580,6 +740,7 @@ function overworld.Update(dt)
                 local heart = Sprites.CreateSprite("Soul Library Sprites/spr_default_heart.png", "TOP")
                 heart.alpha = 0
                 heart.color = {1, 0, 0}
+                overworld._enc._sprites = {exc, blink_out, heart}
                 heart.Step = function (self)
                     local time = overworld._enc.time
                     if (time >= 60 and time % 5 == 0 and time <= 90) then
@@ -620,6 +781,8 @@ function overworld.Update(dt)
 
         overworld._enc.time = overworld._enc.time + 1
     end
+
+    processInteracts()
 end
 
 local blacktop = Sprites.CreateSprite("px.png", "TOP")
@@ -665,6 +828,7 @@ function overworld.Clear()
 
     Camera:reset()
     dialog_just_closed = false
+    overworld.ClearInteracts()
 end
 
 return overworld

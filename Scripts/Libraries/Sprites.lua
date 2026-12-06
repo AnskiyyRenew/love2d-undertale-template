@@ -1,3 +1,6 @@
+---@class SpritesModule
+---@field images table
+---@field cache table
 local sprites = {
     images = {},
     cache = {}
@@ -738,12 +741,74 @@ function sprites.ShakeSprite(sprite, magnitude, duration, speed)
     if (not shake) then shake = {}; sprite._shake = shake end
 
     shake.use = true
+    shake.mode = "jitter"
     shake.duration = duration or 0.5
     shake.time = shake.duration
     shake.magnitude = {mx, my}
     shake.speed = speed or 1
     shake.dx = 0
     shake.dy = 0
+end
+
+--- Evaluate a `HitShake` spring `t` seconds after the hit, returning the
+--- multiplier for the initial offset. This is the closed form of a damped
+--- oscillator released with zero velocity, so the drawn curve is exactly
+--- `e^(-decay*t) * (cos(wd*t) + swing*sin(wd*t))` at any frame rate.
+---@param shake table
+---@param t     number
+---@return number
+local function springFalloff(shake, t)
+    local env = math.exp(-shake.decay * t)
+    return env * (math.cos(shake.wd * t) + shake.swing * math.sin(shake.wd * t))
+end
+
+--- Shake a sprite the way a body reacts to being hit: displaced at once along
+--- `dirx` / `diry`, then pulled back by a damped spring, overshooting and
+--- settling by the end of `duration`. Draw-time only, like `ShakeSprite`.
+---
+--- The spring is tuned from `duration` and `damping`, so a longer shake keeps
+--- the same number of swings instead of becoming a slower, wider wobble.
+---@param sprite   table
+---@param dirx     number|nil Knock-back direction, default 1 (to the right).
+---@param diry     number|nil Default 0.
+---@param power    number|nil Peak offset in pixels, default 10.
+---@param duration number|nil Seconds until settled, default 0.5.
+---@param damping  number|nil 0..1; lower swings more, default 0.1.
+function sprites.HitShake(sprite, dirx, diry, power, duration, damping)
+    if ((not sprite) or (not sprite.image)) then return end
+
+    local px = power or 10
+    if (px <= 0) then return end
+
+    local dx = dirx or 1
+    local dy = diry or 0
+    local len = math.sqrt(dx * dx + dy * dy)
+    if (len == 0) then
+        dx, dy, len = 1, 0, 1
+    end
+
+    local life = math.max(0.05, duration or 0.5)
+    local zeta = math.max(0.05, math.min(0.95, damping or 0.1))
+
+    local shake = sprite._shake
+    if (not shake) then shake = {}; sprite._shake = shake end
+
+    local omega = 4 / (zeta * life)
+    local root = math.sqrt(1 - zeta * zeta)
+
+    shake.use = true
+    shake.mode = "spring"
+    shake.duration = life
+    shake.time = life
+    shake.zeta = zeta
+    shake.omega = omega
+    shake.decay = zeta * omega
+    shake.wd = omega * root
+    shake.swing = zeta / root
+    shake.x0 = dx / len * px
+    shake.y0 = dy / len * px
+    shake.dx = shake.x0
+    shake.dy = shake.y0
 end
 
 --- Spawn a fading "shadow" copy of a sprite, like Player.AddParticle.
@@ -1152,6 +1217,10 @@ local sprite_methods = {}
                 shake.use = false
                 shake.dx = 0
                 shake.dy = 0
+            elseif (shake.mode == "spring") then
+                local falloff = springFalloff(shake, shake.duration - shake.time)
+                shake.dx = shake.x0 * falloff
+                shake.dy = shake.y0 * falloff
             else
                 local life = math.max(0, shake.time / shake.duration)
                 local amp_x = shake.magnitude[1] * math.min(1, life * shake.speed)
@@ -1725,10 +1794,16 @@ function sprites.CreateSprite(path, layer)
 
     sprite._shake = {
         use = false,
+        mode = "jitter",
         time = 0,
         duration = 0,
         speed = 1,
         magnitude = {0, 0},
+        decay = 0,
+        wd = 0,
+        swing = 0,
+        x0 = 0,
+        y0 = 0,
         dx = 0,
         dy = 0
     }

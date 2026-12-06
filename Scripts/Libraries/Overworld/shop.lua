@@ -955,11 +955,71 @@ function shop.ClearCannotSellTexts()
     refusals = {}
 end
 
+--- Configure one item in a single call: shelf presence plus stock, prices,
+--- opinions, intro and rejection line. Keys may be omitted; omitted keys keep
+--- their current value. `attr.goods = false` configures an item without adding
+--- it to the shelf. `attr.amount = false` restores infinite stock.
+---@param id string
+---@param attr table
+---@return boolean
+function shop.Set(id, attr)
+    if (type(id) ~= "string" or type(attr) ~= "table") then
+        print("[Shop] Set expects (item_id, attr_table).")
+        return false
+    end
+
+    local item = findItem(id)
+    if (not item) then
+        print("[Shop] Unknown item id: " .. tostring(id))
+        return false
+    end
+
+    if (attr.goods ~= false) then
+        local on_shelf = false
+        for i = 1, #goods do
+            if (goods[i].id == item.id) then
+                on_shelf = true
+                break
+            end
+        end
+        if (not on_shelf) then
+            goods[#goods + 1] = {id = item.id, name = item.name}
+        end
+    end
+
+    if (attr.amount == false) then
+        shop.SetAmount(id, nil)
+    elseif (attr.amount ~= nil) then
+        shop.SetAmount(id, attr.amount)
+    elseif (attr.stock ~= nil) then
+        shop.SetAmount(id, attr.stock)
+    end
+
+    local buy = (attr.buy ~= nil) and attr.buy or attr.buy_price
+    if (buy ~= nil) then shop.SetBuyPrice(id, buy) end
+
+    local sell = (attr.sell ~= nil) and attr.sell or attr.sell_price
+    if (sell ~= nil) then shop.SetSellPrice(id, sell) end
+
+    local opinion = (attr.opinion ~= nil) and attr.opinion or attr.buy_opinion
+    if (opinion ~= nil) then shop.SetBuyOpinion(id, opinion) end
+
+    if (attr.sell_opinion ~= nil) then shop.SetSellOpinion(id, attr.sell_opinion) end
+
+    local intro = (attr.intro ~= nil) and attr.intro or attr.introduction
+    if (intro ~= nil) then shop.SetIntroduction(id, intro) end
+
+    local refusal = (attr.refusal ~= nil) and attr.refusal or attr.cannot_sell
+    if (refusal ~= nil) then shop.SetCannotSellText(id, refusal) end
+
+    return true
+end
+
 --- Add a talk topic. The body may be one line or a list, played one line per
 --- confirm press.
 ---@return integer the new topic count
 ---@param topic table
----@param text string
+---@param text string|nil
 function shop.AddTalk(topic, text)
     local entry
     if (type(topic) == "table") then

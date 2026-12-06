@@ -1,3 +1,4 @@
+---@class LuaEXModule
 local luaextended = {}
 
 ---Remove every occurrence of a value from a table, then optionally call func.

@@ -1066,43 +1066,53 @@ local function collectPreloadFiles(dir)
     return files
 end
 
---- Route one file to the matching engine cache. The folder kind wins when it
---- agrees with the extension; when they disagree the extension is trusted (a
---- .wav sitting inside Sprites/ is still a sound). Files with no known
---- extension (README, .md, .txt, ...) are silently skipped.
+--- Decide which loader handles one file. The extension must be one the engine
+--- can decode; the folder kind only breaks ties (a .wav sitting inside
+--- Sprites/ is still a sound). Files with an unknown extension (README, .md,
+--- .txt, ...) return nil and are skipped instead of being handed to a loader
+--- that would reject them.
 ---@param full_path string Full love-fs file path.
 ---@param kind string|nil "image" | "sound" | "music" | "font" hint from the folder.
-local function preloadOneFile(full_path, kind)
+---@return string|nil kind
+local function resolveFileKind(full_path, kind)
     local ext = full_path:match("%.([%w]+)$")
     local ext_kind = ext and PRELOAD_EXTS[ext:lower()] or nil
+    if (not ext_kind) then return nil end
+    if (kind == "music") then return "music" end
+    if (kind and kind ~= ext_kind) then return ext_kind end
+    return kind or ext_kind
+end
 
-    local resolved = kind or ext_kind
-    if (not resolved and not ext_kind) then return end
-    if (kind and ext_kind and kind ~= ext_kind) then
-        resolved = ext_kind
-    end
-
-    if (resolved == "image") then
+--- Find the engine loader that handles one resource kind. Returns nil when the
+--- owning library is not loaded yet or has no preload hook (fonts today), so a
+--- caller can skip the file instead of counting it as work that never happens.
+---@param kind string "image" | "sound" | "music" | "font"
+---@return function|nil loader
+local function loaderFor(kind)
+    if (kind == "image") then
         local Sprites = _G.Sprites
-        if (Sprites and Sprites.PreloadFile) then
-            Sprites.PreloadFile(full_path)
-        end
-    elseif (resolved == "sound") then
-        local Audio = _G.Audio
-        if (Audio and Audio.PreloadFile) then
-            Audio.PreloadFile(full_path, "sound")
-        end
-    elseif (resolved == "music") then
-        local Audio = _G.Audio
-        if (Audio and Audio.PreloadFile) then
-            Audio.PreloadFile(full_path, "music")
-        end
-    elseif (resolved == "font") then
-        local Fonts = _G.Fonts
-        if (Fonts and Fonts.PreloadFile) then
-            Fonts.PreloadFile(full_path)
-        end
+        return Sprites and Sprites.PreloadFile
     end
+    if (kind == "sound" or kind == "music") then
+        local Audio = _G.Audio
+        return Audio and Audio.PreloadFile
+    end
+    if (kind == "font") then
+        local Fonts = _G.Fonts
+        return Fonts and Fonts.PreloadFile
+    end
+    return nil
+end
+
+--- Route one file to the matching engine cache.
+---@param full_path string Full love-fs file path.
+---@param kind string|nil "image" | "sound" | "music" | "font" hint from the folder.
+---@return boolean ok Whether the loader reported success.
+local function preloadOneFile(full_path, kind)
+    if (not kind) then return false end
+    local loader = loaderFor(kind)
+    if (not loader) then return false end
+    return loader(full_path, kind) == true
 end
 
 --- Normalise one caller path into a Game directory to walk + its resource kind.
@@ -1130,49 +1140,173 @@ local function resolvePreloadPath(p)
     return PRELOAD_GAME_ROOT .. p, kind
 end
 
---- Preload every file under one or more Game resource folders.
+--- One preload session. Created by `SE.Preload.Begin`, advanced by
+--- `SE.Preload.Step`; the fields are readable so a loading screen can show
+--- counters alongside the fraction.
+---@class SE.PreloadJob
+---@field entries table[] Work list, each entry `{ path = string, kind = string }`.
+---@field index integer Files already handed to a loader (0 .. total).
+---@field total integer Files this session will hand to a loader.
+---@field loaded integer Files whose loader reported success.
+---@field cancelled boolean
+
+---@return SE.PreloadJob
+local function newPreloadJob()
+    return {
+        entries = {},
+        index = 0,
+        total = 0,
+        loaded = 0,
+        cancelled = false,
+    }
+end
+
+--- Walk one directory and append every routable file to a session.
+---@param job SE.PreloadJob
+---@param dir string love-fs directory to walk.
+---@param kind string|nil Folder kind hint.
+---@param seen table<string, boolean> Directories already walked in this session.
+local function queuePreloadDir(job, dir, kind, seen)
+    if (seen[dir]) then return end
+    seen[dir] = true
+    local files = collectPreloadFiles(dir)
+    for _, full in ipairs(files) do
+        local file_kind = resolveFileKind(full, kind)
+        if (file_kind and loaderFor(file_kind)) then
+            table.insert(job.entries, { path = full, kind = file_kind })
+        end
+    end
+end
+
+--- Start a preload session without blocking. The directories are walked and
+--- the work list is built now; nothing is decoded until `SE.Preload.Step`.
+--- Paths are shaped like `SE.Preload` arguments.
+---@param ... string One or more paths shaped "<Type>[/<Sub>][/]".
+---@return SE.PreloadJob job
+function se.preload.Begin(...)
+    local job = newPreloadJob()
+    local seen = {}
+    for i = 1, select("#", ...) do
+        local dir, kind = resolvePreloadPath((select(i, ...)))
+        if (dir) then
+            queuePreloadDir(job, dir, kind, seen)
+        end
+    end
+    job.total = #job.entries
+    return job
+end
+
+--- Start a session over the whole Game area, without blocking.
+---@return SE.PreloadJob job
+function se.preload.BeginAll()
+    local job = newPreloadJob()
+    queuePreloadDir(job, PRELOAD_GAME_ROOT, nil, {})
+    job.total = #job.entries
+    return job
+end
+
+--- Whether a session has nothing left to do.
+---@param job SE.PreloadJob
+---@return boolean done
+function se.preload.IsDone(job)
+    if (type(job) ~= "table") then return true end
+    if (job.cancelled) then return true end
+    return (job.index or 0) >= #(job.entries or {})
+end
+
+--- Fraction of a session already attempted, 0 to 1. An empty session reports
+--- 1, so a progress bar reaches its end without a special case.
+---@param job SE.PreloadJob
+---@return number progress
+function se.preload.GetProgress(job)
+    if (type(job) ~= "table") then return 1 end
+    local total = job.total or #(job.entries or {})
+    if (total <= 0) then return 1 end
+    local progress = (job.index or 0) / total
+    if (progress > 1) then return 1 end
+    if (progress < 0) then return 0 end
+    return progress
+end
+
+--- Decode the next slice of a session. Intended for one call per frame in a
+--- loading scene: pass a time budget so the frame still renders.
+---@param job SE.PreloadJob
+---@param budget_ms number|nil Milliseconds to spend. nil or <= 0 loads the whole remaining list in this call.
+---@return boolean done True once every file has been attempted or the job was cancelled.
+function se.preload.Step(job, budget_ms)
+    if (type(job) ~= "table") then return true end
+    local entries = job.entries or {}
+    if (job.index == nil) then job.index = 0 end
+    if (job.loaded == nil) then job.loaded = 0 end
+    local gets_time = (SE.timer and SE.timer.getTime)
+    local deadline = nil
+    if (budget_ms and budget_ms > 0 and gets_time) then
+        deadline = SE.timer.getTime() + budget_ms / 1000
+    end
+
+    while (not job.cancelled) and (job.index < #entries) do
+        job.index = job.index + 1
+        local entry = entries[job.index]
+        if (preloadOneFile(entry.path, entry.kind)) then
+            job.loaded = job.loaded + 1
+        end
+        if (deadline and SE.timer.getTime() >= deadline) then
+            break
+        end
+    end
+    return se.preload.IsDone(job)
+end
+
+--- Load everything a session has left, ignoring any frame budget.
+---@param job SE.PreloadJob
+---@return integer total Files the session handed to a loader.
+function se.preload.Finish(job)
+    se.preload.Step(job, nil)
+    if (type(job) ~= "table") then return 0 end
+    return job.total or 0
+end
+
+--- Drop what is left in a session. Files already decoded stay cached.
+---@param job SE.PreloadJob
+function se.preload.Cancel(job)
+    if (type(job) == "table") then
+        job.cancelled = true
+    end
+end
+
+--- Preload every file under one or more Game resource folders, blocking until
+--- everything is decoded.
 ---   SE.Preload("Sprites/Test")        -> Game/Resources/Sprites/Test/**
 ---   SE.Preload("Music", "Sounds/ui")  -> both trees
 ---   SE.Preload("Sprites/")            -> whole Game sprite tree
 --- Only the Game area is walked; the main Resources/ tree is never touched.
+--- Use `SE.Preload.Begin` + `SE.Preload.Step` instead when a loading bar has to
+--- keep rendering between files.
 ---@param ... string One or more paths shaped "<Type>[/<Sub>][/]".
 ---@return integer total_files Number of files handed to a loader.
 function se.preload.Preload(...)
-    local total = 0
-    local seen = {}
-    for i = 1, select("#", ...) do
-        local p = select(i, ...)
-        local dir, kind = resolvePreloadPath(p)
-        if (dir and not seen[dir]) then
-            seen[dir] = true
-            local files = collectPreloadFiles(dir)
-            for _, f in ipairs(files) do
-                preloadOneFile(f, kind)
-                total = total + 1
-            end
-        end
-    end
-    return total
+    return se.preload.Finish(se.preload.Begin(...))
 end
 
---- Preload the entire Game/Resources/ tree. Equivalent to passing every
---- top-level subfolder of it to SE.Preload, but discovered at call time so a
---- game does not have to name them all.
+--- Preload the entire Game/Resources/ tree, blocking until everything is
+--- decoded. Equivalent to passing every top-level subfolder of it to
+--- SE.Preload, but discovered at call time so a game does not have to name them.
 ---@return integer total_files
 function se.preload.PreloadAll()
-    local files = collectPreloadFiles(PRELOAD_GAME_ROOT)
-    for _, f in ipairs(files) do
-        preloadOneFile(f, nil)
-    end
-    return #files
+    return se.preload.Finish(se.preload.BeginAll())
 end
 
---- Top-level convenience aliases so callers can write SE.Preload(...) /
---- SE.PreloadAll() the same way they already write SE.tools.hexColor(...).
----@param ... any
-se.Preload = function(...)
-    return se.preload.Preload(...)
-end
+--- SE.Preload stays callable (blocking, exactly as before) and doubles as the
+--- module holding the stepping helpers, so SE.Preload.GetProgress(job) works.
+setmetatable(se.preload, {
+    __call = function(_, ...)
+        return se.preload.Preload(...)
+    end
+})
+se.Preload = se.preload
+
+--- Top-level alias so callers can write SE.PreloadAll() the same way they
+--- already write SE.tools.hexColor(...).
 se.PreloadAll = function()
     return se.preload.PreloadAll()
 end

@@ -1,5 +1,6 @@
 --- GameConf -- loads the configuration script, Game area first.
 
+---@class GameConfModule
 local Conf = {}
 
 local ROOT_CONF = "conf_pure.lua"

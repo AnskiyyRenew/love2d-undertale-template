@@ -1,3 +1,4 @@
+---@class LocalizeModule
 local localize = {}
 local dkjson = ImportFile("Utils.dkjson")
 localize.currentLanguage = nil

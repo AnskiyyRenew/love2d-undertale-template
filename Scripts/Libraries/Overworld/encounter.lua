@@ -11,13 +11,14 @@ local _run = true
 ---@param range number
 ---@param amount number
 function step.Init(flag, start, range, amount)
-    if (FLAG[flag] >= amount) then
+    local current = FLAG[flag] or 0
+    if (current >= amount) then
         time_target = 60
         _run = false
         return
     end
 
-    local _f = FLAG[flag]
+    local _f = current
     rho = math.min(8, amount / (amount - _f))
     time_target = rho * (start + math.random(range))
     print(time_target, rho, start, range)

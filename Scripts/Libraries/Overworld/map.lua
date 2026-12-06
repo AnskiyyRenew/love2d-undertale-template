@@ -49,6 +49,25 @@ end
 
 local layerHandlers = {}
 
+--- Register a handler for a custom Tiled object layer. The handler receives the
+--- STI layer, exactly like the built-in handlers. Call this before `Overworld.Init`
+--- so the layer is already known when the map is scanned.
+---@param layer_name string
+---@param handler function
+---@param color table|nil Debug color, {r, g, b}.
+---@param angle number|nil Debug rectangle rotation in degrees.
+---@return table bucket Runtime object list for this layer.
+function map.RegisterLayerHandler(layer_name, handler, color, angle)
+    if (type(layer_name) ~= "string" or type(handler) ~= "function") then
+        error("map.RegisterLayerHandler expects (layer_name, handler)")
+    end
+
+    layerHandlers[layer_name] = handler
+    map.objects[layer_name] = map.objects[layer_name] or {}
+    debug_attris[layer_name] = debug_attris[layer_name] or {color or {0.5, 0.5, 0.5}, angle or 0}
+    return map.objects[layer_name]
+end
+
 function layerHandlers.triggers(layer)
     local objects = map.objects.triggers
 

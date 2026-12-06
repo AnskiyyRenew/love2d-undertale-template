@@ -1,4 +1,14 @@
 --- GUI - UNDERTALE-style GUI library
+---@class GUIModule
+---@field primitives table Drawing primitives such as drawWindow and drawRect.
+---@field Window GUI.Window
+---@field Label GUI.Label
+---@field Button GUI.Button
+---@field Slider GUI.Slider
+---@field TextInput GUI.TextInput
+---@field Dropdown GUI.Dropdown
+---@field Input table
+---@field COLORS table
 
 local GUI = {}
 

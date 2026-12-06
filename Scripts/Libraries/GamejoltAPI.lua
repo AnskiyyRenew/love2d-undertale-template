@@ -1,5 +1,6 @@
 --- GameJolt Game API v1.2 client. https://gamejolt.com/game-api/doc
 
+---@class GamejoltModule
 local gamejolt = {}
 
 local md5 = ImportFile("Utils.MD5")

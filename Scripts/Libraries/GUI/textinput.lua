@@ -3,6 +3,18 @@
 local primitives = require((...):match("(.-)[^%.]+$") .. "primitives")
 local Label      = require((...):match("(.-)[^%.]+$") .. "label")
 
+---@class GUI.TextInput
+---@field x number
+---@field y number
+---@field w number
+---@field h number
+---@field thickness number
+---@field placeholder string
+---@field maxLen number
+---@field layer number
+---@field text string
+---@field focused boolean
+---@field onSubmit (fun(text: string): any)|nil
 local TextInput = {}
 TextInput.__index = TextInput
 
@@ -46,6 +58,8 @@ local function dropLastChar(s)
     return s:sub(1, p - 1)
 end
 
+---@param opts table|nil {x,y,w,h,thickness,placeholder,maxLen,layer,onSubmit}
+---@return GUI.TextInput
 function TextInput.New(opts)
     opts = opts or {}
     local self = setmetatable({}, TextInput)

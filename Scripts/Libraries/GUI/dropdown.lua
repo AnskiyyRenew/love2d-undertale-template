@@ -3,6 +3,21 @@
 local primitives = require((...):match("(.-)[^%.]+$") .. "primitives")
 local Label      = require((...):match("(.-)[^%.]+$") .. "label")
 
+---@class GUI.Dropdown
+---@field x number
+---@field y number
+---@field w number
+---@field buttonW number
+---@field buttonH number
+---@field thickness number
+---@field gap number
+---@field itemH number
+---@field expand string "down" or "up"
+---@field items string[]
+---@field layer number
+---@field onSelect (fun(dropdown: GUI.Dropdown, index: number): any)|nil
+---@field expanded boolean
+---@field selected number
 local Dropdown = {}
 Dropdown.__index = Dropdown
 
@@ -15,6 +30,8 @@ local DEFAULT_ITEM_H = 24
 local PREFIX_SEL = "> "
 local PREFIX_PAD = "  "
 
+---@param opts table|nil {x,y,w,buttonW,buttonH,thickness,gap,expand,items,selected,layer,onSelect}
+---@return GUI.Dropdown
 function Dropdown.New(opts)
     opts = opts or {}
     local self = setmetatable({}, Dropdown)

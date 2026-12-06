@@ -3,18 +3,19 @@ local shop = ImportFile("Overworld.shop")
 shop.SetMainText("* 哇咔咔咔。\n* 补牙补牙补牙。")
 shop.SetEndText("* 下次再来哦。")
 
-shop.SetGoods({"CrabApple", "HotCat"})
-shop.SetAmount("CrabApple", 4)
-shop.SetBuyPrice("CrabApple", 7)
-shop.SetBuyPrice("HotCat", 18)
-
-shop.SetBuyOpinion("CrabApple", "I\nmade\nthis.")
-shop.SetBuyOpinion("HotCat", "It's a cat.\nIt's hot.")
-shop.SetIntroduction("CrabApple", "+20 HP")
-shop.SetIntroduction("HotCat", "+12 HP")
-
+shop.Set("CrabApple", {
+    amount = 4,
+    buy = 7,
+    sell = 3,
+    opinion = "I\nmade\nthis.",
+    intro = "+20 HP",
+})
+shop.Set("HotCat", {
+    buy = 18,
+    opinion = "It's a cat.\nIt's hot.",
+    intro = "+12 HP",
+})
 shop.SetSellable(true)
-shop.SetSellPrice("CrabApple", 3)
 
 shop.AddTalk("天气", {"* 今天也一如既往。", "* 明天大概也一样。"})
 shop.AddTalk("时间", "* 地下没有白天和黑夜。\n* 所以时间只是个概念。")

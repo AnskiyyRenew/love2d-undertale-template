@@ -1,6 +1,8 @@
 --- SText: a builder callback (self:addText / setFont / nextSentence / ...) fills a
 local render = require("Scripts.Libraries.Typers.render")
 
+---@class Typers.STextModule
+---@field insts table Instance list owned by the module.
 local typers = {
     insts = {}
 }
@@ -224,6 +226,12 @@ local function removeBubble(bubble)
     bubble.corner_dr:Remove()
 end
 
+---@param fn fun(builder: table) Callback that emits the text through the builder.
+---@param position number[]|nil {x, y}.
+---@param layer number|nil
+---@param size number[]|nil {width, height} bubble box.
+---@param mode string|nil
+---@return Typers.SText
 function typers.New(fn, position, layer, size, mode)
     local typer = {
         letters = {},

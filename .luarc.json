@@ -1,0 +1,30 @@
+{
+    "$schema": "https://raw.githubusercontent.com/sumneko/vscode-lua/master/setting/schema.json",
+    "runtime.version": "LuaJIT",
+    "runtime.special": {
+        "ImportFile": "require",
+        "wave.Import": "require",
+        "Wave.Import": "require"
+    },
+    "workspace.library": [
+        "Packager/Typings/love2d/library"
+    ],
+    "workspace.ignoreDir": [
+        "Packager/Typings",
+        "Documentation",
+        "Export"
+    ],
+    "workspace.checkThirdParty": false,
+    "diagnostics.globals": [
+        "love"
+    ],
+    "diagnostics.disable": [
+        "deprecated",
+        "need-check-nil",
+        "param-type-mismatch",
+        "missing-fields",
+        "redundant-parameter",
+        "undefined-field"
+    ],
+    "completion.autoRequire": false
+}

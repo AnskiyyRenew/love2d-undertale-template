@@ -21,13 +21,13 @@ Seven areas, each wired up with examples you can copy from.
 - **Overworld.** Tiled room maps, player movement with camera follow, collisions and trigger areas, signs, chests, save points, warps, scripted interactions, and random encounters that hand off to the battle scene.
 - **Text, sprites & scenes.** Typewriter dialogue, instant text, bubble boxes, color / font / size / effect tags, multilingual text; scene switching, sprite management, layer sorting, tween and timing helpers.
 - **Shaders, audio & GUI.** Screen shaders, multi-pass rendering, masks and stencils; sound and music with loop points and volume / pitch transitions; buttons, sliders, text inputs, panels, windows, dropdowns.
-- **Tooling & workflow.** Custom error screen for readable crash reports, `_RELEASED` switch separating dev from release mode, fast scene reset / reload shortcuts, bundled Windows packaging tools, and a built-in localization flow with English and Simplified Chinese examples. Example scenes, waves and maps are included too.
-- **API & networking.** GameJolt API (auth, trophies, sessions, datastore, scores and leaderboards), `sock.lua` for multiplayer experiments, and Windows-only helpers for window management, screenshots and system dialogs.
+- **Tooling & workflow.** Custom error screen for readable crash reports, `_RELEASED` switch separating dev from release mode, fast scene reset / reload shortcuts, a bundled packager for `.love` / Windows exe / Android / love.js, a one-click LÖVE runtime installer, and a Tkinter localization editor in `Tools/` for the two-layer JSON flow with English and Simplified Chinese examples. Example scenes, waves and maps are included too.
+- **API & networking.** GameJolt API (auth, trophies, sessions, datastore, scores and leaderboards), Discord Rich Presence over discord-rpc, `sock.lua` for multiplayer experiments, and Windows-only helpers for window management, screenshots and system dialogs.
 - **Engine upgrades.** Everything you write lives in `Game/`, so a new engine version is a copy-and-overwrite rather than a merge.
 
 ### Upgrading the engine
 
-Engine files are `Scripts/`, `Resources/`, the root `Localization/` and the root `conf_pure.lua`. You shouldn't need to touch any of them: content in `Game/` is loaded first, and deeper changes go through `Game/Hacks/` or `Game/Overrides.lua` instead of editing engine files.
+Engine files are `main.lua`, `conf.lua`, `Scripts/`, `Resources/`, the root `Localization/` and `conf_pure.lua`, plus the sample maps in the root `Maps/`. You shouldn't need to touch any of them: content in `Game/` is loaded first, and deeper changes go through `Game/Hacks/` or `Game/Overrides.lua` instead of editing engine files.
 
 `Game/` carries the whole game: `Animations/`, `Attacks/`, `Encounter/`, `Hacks/`, `Localization/`, `Logics/`, `Maps/`, `Resources/`, `Scenes/`, `Souls/`, `Waves/`, plus `Overrides.lua` and `conf_pure.lua`.
 
@@ -39,12 +39,13 @@ Upgrading takes three steps:
 
 Souls, animations, waves, encounters, maps, sprites, music, text and hacks all travel in that one folder, so there's nothing to diff or re-apply.
 
-> This holds only while your changes stay on the Game side. Edits made directly to `Scripts/` or the engine `Resources/` count as engine changes and won't be carried over.
+> This holds only while your changes stay on the Game side. Edits made directly to any file listed above count as engine changes and won't be carried over.
 
 ### Documentation
 
 The docs are authored in a separate repository and published as a site. A static offline copy ships with this repo.
 
+- **Source:** https://github.com/AnskiyyRenew/SoulEngine-Documentation
 - **Online:** https://anskiyyrenew.github.io/SoulEngine-Documentation/
 - **Offline:** open `Documentation/index.html` (English) or `Documentation/zh_CN/index.html` (简体中文) in a browser. No server or network needed.
 
@@ -55,7 +56,7 @@ The docs are authored in a separate repository and published as a site. A static
 **Prerequisites**
 
 - Some familiarity with [UNDERTALE](https://undertale.com/) helps.
-- [LOVE2D](https://love2d.org/) 12.0 or compatible. Newer LOVE versions should keep working.
+- [LOVE2D](https://love2d.org/) 12.0 or compatible. 12.0 has no tagged release yet, so the install scripts download the official CI build; newer builds should keep working.
 
 **Run the project**
 
@@ -78,6 +79,7 @@ Libraries this template uses:
 - [bitser](https://github.com/gvx/bitser) by Robin Wellner — fast Lua binary serializer, one of sock's backends.
 - [binser](https://github.com/CalvinRose/binser) by Calvin Rose — the other serialization backend shipped with sock.
 - [lua-https](https://github.com/love2d/lua-https) — the native `https` module the GameJolt API needs (`Resources/Libs/https.dll`, Windows only).
+- [discord-rpc](https://github.com/discord/discord-rpc) by Discord — the C library behind Discord Rich Presence (`Resources/Libs/DiscordRPC/`), bound through LuaJIT FFI by `Scripts/Libraries/DiscordRPC.lua`. The `DiscordGameSDK/` binaries ship alongside it but are not loaded.
 
 ### Community
 
@@ -101,13 +103,13 @@ Libraries this template uses:
 - **大地图** 基于 Tiled 的房间地图、玩家移动与相机跟随、碰撞与触发区、告示牌、宝箱、存档点、传送门、脚本化交互，以及可交接到战斗场景的随机遇敌。
 - **文本、精灵与场景** 打字机对话、即时文本、气泡框、颜色 / 字体 / 字号 / 效果标签、多语言文本；场景切换、精灵管理、图层排序、补间与时序辅助。
 - **着色器、音频与 GUI** 屏幕着色器、多通道渲染、遮罩与模板；带循环点与音量 / 音调过渡的声音与音乐播放；按钮、滑块、文本输入框、面板、窗口、下拉框。
-- **工具与工作流** 可读崩溃报告的自定义错误屏、区分开发 / 发布模式的 `_RELEASED` 开关、快速场景重置 / 重载快捷键、随附的 Windows 打包工具，以及内置本地化流程（含简体中文与英文示例）。另附示例场景、波次与地图。
-- **API 与网络** GameJolt API（认证、奖杯、会话、数据存储、分数与排行榜）、用于多人联机实验的 `sock.lua`、Windows 专用工具（窗口操作、截图、系统对话框）。
+- **工具与工作流** 可读崩溃报告的自定义错误屏、区分开发 / 发布模式的 `_RELEASED` 开关、快速场景重置 / 重载快捷键、随附的打包工具（`.love` / Windows exe / Android / love.js）、一键安装运行环境的脚本，以及 `Tools/` 下的 Tkinter 本地化编辑器与中英双语示例。另附示例场景、波次与地图。
+- **API 与网络** GameJolt API（认证、奖杯、会话、数据存储、分数与排行榜）、基于 discord-rpc 的 Discord Rich Presence、用于多人联机实验的 `sock.lua`、Windows 专用工具（窗口操作、截图、系统对话框）。
 - **引擎升级** 你写的东西全在一个 `Game/` 文件夹里，换新版本引擎时复制覆盖即可，不用做合并。
 
 ### 引擎升级
 
-引擎侧的文件是 `Scripts/`、`Resources/`、根目录下的 `Localization/` 与 `conf_pure.lua`，一般不需要改。放进 `Game/` 的内容会被优先读取，更深的改动通过 `Game/Hacks/` 或 `Game/Overrides.lua` 处理，不用动引擎文件。
+引擎侧的文件是 `main.lua`、`conf.lua`、`Scripts/`、`Resources/`、根目录下的 `Localization/` 与 `conf_pure.lua`，以及根目录 `Maps/` 里的示例地图，一般不需要改。放进 `Game/` 的内容会被优先读取，更深的改动通过 `Game/Hacks/` 或 `Game/Overrides.lua` 处理，不用动引擎文件。
 
 `Game/` 装着整个游戏：`Animations/`、`Attacks/`、`Encounter/`、`Hacks/`、`Localization/`、`Logics/`、`Maps/`、`Resources/`、`Scenes/`、`Souls/`、`Waves/`，以及 `Overrides.lua` 与 `conf_pure.lua`。
 
@@ -119,12 +121,13 @@ Libraries this template uses:
 
 灵魂、动画、波次、遭遇、地图、贴图、音乐、文本和 hack 全都在这个文件夹里，没有要 diff 的文件，也不用重新挂一遍覆盖。
 
-> 前提是改动都留在 Game 侧。直接改过 `Scripts/` 或引擎 `Resources/` 里的文件属于引擎改动，不会被带走。
+> 前提是改动都留在 Game 侧。直接改过上面列出的文件属于引擎改动，不会被带走。
 
 ### 文档
 
 文档在单独的仓库里编写，以站点形式发布；本仓库自带一份静态离线副本。
 
+- **源仓库：** https://github.com/AnskiyyRenew/SoulEngine-Documentation
 - **在线：** https://anskiyyrenew.github.io/SoulEngine-Documentation/
 - **离线：** 用浏览器打开 `Documentation/index.html`（英文）或 `Documentation/zh_CN/index.html`（简体中文），不需要起服务或联网。
 
@@ -135,7 +138,7 @@ Libraries this template uses:
 **前置条件**
 
 - 建议先熟悉 [UNDERTALE](https://undertale.com/)。
-- [LOVE2D](https://love2d.org/) 12.0 或兼容版本。后续更新会尽量兼容更新的 LOVE 版本。
+- [LOVE2D](https://love2d.org/) 12.0 或兼容版本。12.0 目前没有带 tag 的正式发布，安装脚本下载的是官方 CI 构建；更新的构建应可继续使用。
 
 **运行项目**
 
@@ -158,6 +161,7 @@ Libraries this template uses:
 - [bitser](https://github.com/gvx/bitser) by Robin Wellner —— 快速的 Lua 二进制序列化库，sock 的后端之一。
 - [binser](https://github.com/CalvinRose/binser) by Calvin Rose —— 随 sock 一起附带的另一个序列化后端。
 - [lua-https](https://github.com/love2d/lua-https) —— GameJolt API 需要的原生 `https` 模块（`Resources/Libs/https.dll`，仅 Windows）。
+- [discord-rpc](https://github.com/discord/discord-rpc) by Discord —— Discord Rich Presence 背后的 C 库（`Resources/Libs/DiscordRPC/`），由 `Scripts/Libraries/DiscordRPC.lua` 经 LuaJIT FFI 绑定。`DiscordGameSDK/` 的二进制随附但未被加载。
 
 ### 社区
 

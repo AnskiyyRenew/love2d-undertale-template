@@ -1,3 +1,4 @@
+---@class SceneManagerModule
 local scenes = {}
 scenes.current = nil
 scenes.name_previous = ""
@@ -128,10 +129,9 @@ local function unloadSceneModule(name)
 end
 
 --- Perform the actual switch: unload the current scene and load the new one.
----@private
 ---@param sceneName string
+---@param reset boolean|string? True for a full reset, "hotreload" for a hot reload.
 ---@param ... any
----@param reset boolean
 local function doSwitch(sceneName, reset, ...)
     local persistent = false
     sceneName = sceneNameOf(sceneName)

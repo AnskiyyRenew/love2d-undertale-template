@@ -1,6 +1,8 @@
 --- NText: style is driven by an opts table. Every "&" starts a new operation that
 local render = require("Scripts.Libraries.Typers.render")
 
+---@class Typers.NTextModule
+---@field insts table Instance list owned by the module.
 local typers = {
     insts = {}
 }
@@ -237,6 +239,13 @@ function typers.CreateBondFont(engfont, non_engfont, engfunc, non_engfunc)
     }
 end
 
+---@param text string|table Text, or a table of lines.
+---@param position number[]|nil {x, y}.
+---@param layer number|nil
+---@param size number[]|nil {width, height} bubble box.
+---@param opts table|nil
+---@param mode string|nil
+---@return Typers.NText
 function typers.New(text, position, layer, size, opts, mode)
     local typer = {
         letters = {},

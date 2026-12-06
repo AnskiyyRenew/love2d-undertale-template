@@ -1,3 +1,69 @@
+--- State and methods shared by every typer instance returned by the sub modules.
+--- The methods are attached per instance inside each `New`, so they are declared
+--- here instead of being inferred from the constructor body.
+---@class Typers.Text
+---@field text string
+---@field x number
+---@field y number
+---@field layer number
+---@field size number[] Auto-wrap box as {width, height}; {640, 0} disables wrapping.
+---@field align string
+---@field alpha number
+---@field color number[]
+---@field scale number
+---@field effect table
+---@field auto_wrap boolean
+---@field letters table[]|nil Letter list; nil after Destroy.
+---@field lines table[]|nil
+---@field outline any
+---@field UseBondFont fun(self: Typers.Text, config: table|nil)
+---@field GetWidth fun(self: Typers.Text): number
+---@field GetHeight fun(self: Typers.Text): number
+---@field GetLettersSize fun(self: Typers.Text): number, number
+---@field Destroy fun(self: Typers.Text)
+---@field Remove fun(self: Typers.Text)
+
+--- Plain text block without a bubble or portrait.
+---@class Typers.InstText: Typers.Text
+---@field SetAlign fun(self: Typers.InstText, mode: string|nil)
+---@field SetText fun(self: Typers.InstText, new_text: string)
+---@field SetColor fun(self: Typers.InstText, r: number, g: number, b: number)
+---@field Rebuild fun(self: Typers.InstText)
+
+--- Text typer drawn inside a speech bubble.
+---@class Typers.NText: Typers.Text
+---@field ShowBubble fun(self: Typers.NText, dir: string|nil, pos: number[]|nil)
+---@field HideBubble fun(self: Typers.NText)
+---@field Reset fun(self: Typers.NText, pattern: string|nil)
+---@field MoveTo fun(self: Typers.NText, x: number, y: number)
+---@field SetText fun(self: Typers.NText, texts: string|string[])
+---@field SetupPortrait fun(self: Typers.NText)
+---@field RemovePortrait fun(self: Typers.NText)
+---@field Update fun(self: Typers.NText, dt: number)
+---@field Draw fun(self: Typers.NText)
+
+--- Text typer with inline effect tags such as [shake] or [color].
+---@class Typers.EText: Typers.NText
+---@field SetFontSize fun(self: Typers.EText, size: number)
+---@field SetFunc fun(self: Typers.EText, name: string, fn: function)
+
+--- Text typer fed by a builder callback instead of a plain string.
+---@class Typers.SText: Typers.Text
+---@field ShowBubble fun(self: Typers.SText, dir: string|nil, pos: number[]|nil)
+---@field HideBubble fun(self: Typers.SText)
+---@field Reset fun(self: Typers.SText, pattern: string|nil)
+---@field MoveTo fun(self: Typers.SText, x: number, y: number)
+---@field SetupPortrait fun(self: Typers.SText)
+---@field RemovePortrait fun(self: Typers.SText)
+---@field Update fun(self: Typers.SText, dt: number)
+---@field Draw fun(self: Typers.SText)
+
+---@class TypersModule
+---@field NText Typers.NTextModule
+---@field EText Typers.ETextModule
+---@field SText Typers.STextModule
+---@field InstText Typers.InstTextModule
+---@field _cc table[]
 local Typers = {
     _cc = {}
 }

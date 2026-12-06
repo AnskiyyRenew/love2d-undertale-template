@@ -40,7 +40,6 @@ end
 
 --- Sort in place by `layer`, then by `_id` so the order stays stable.
 ---@param t table The table to sort in-place.
----@return boolean
 local function stable_sort(t)
     table.sort(t, function(a, b)
         local la = to_numeric_layer(a.layer)

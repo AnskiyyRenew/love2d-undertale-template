@@ -9,8 +9,6 @@ function MyMonster.New(pos)
 
     self.running = true
     self.elements = {}
-    self.hurting = false
-    self.intensity = 16
 
     MyMonster.Init(self, pos)
 
@@ -29,8 +27,11 @@ function MyMonster.Init(self, pos)
 end
 
 function MyMonster.Hurt(self)
-    self.hurting = true
-    self.intensity = 16
+    if (not self.sprite) then
+        return
+    end
+
+    Sprites.HitShake(self.sprite, 1, 0, 10, 0.5, 0.1)
 end
 
 --- OPTIONAL: called when an attack is launched at this enemy, before the hit lands.
@@ -47,19 +48,6 @@ end
 function MyMonster.Update(self, dt)
     if (not self.running) then
         return
-    end
-
-    if (self.hurting) then
-        local p = self.sprite
-        p.x = self.cpos[1] + self.intensity
-        if (self.intensity > 0) then
-            self.intensity = self.intensity - 1
-            self.intensity = -self.intensity
-        elseif (self.intensity < 0) then
-            self.intensity = -self.intensity
-        else
-            self.hurting = false
-        end
     end
 end
 

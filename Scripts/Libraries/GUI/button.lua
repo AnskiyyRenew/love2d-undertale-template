@@ -2,12 +2,28 @@
 
 local Label = require((...):match("(.-)[^%.]+$") .. "label")
 
+---@class GUI.Button
+---@field x number
+---@field y number
+---@field w number
+---@field h number
+---@field text string
+---@field selected boolean
+---@field hovered boolean
+---@field onSelect (fun(button: GUI.Button): any)|nil
+---@field layer number
+---@field prefix string
+---@field pad string
+---@field colorNormal number[]
+---@field colorSelected number[]
 local Button = {}
 Button.__index = Button
 
 local SEL_COLOR  = {1, 1, 0}
 local NORM_COLOR = {1, 1, 1}
 
+---@param opts table|nil {x,y,w,h,text,selected,onSelect,layer,prefix,pad,colorNormal,colorSelected}
+---@return GUI.Button
 function Button.New(opts)
     opts = opts or {}
     local self = setmetatable({}, Button)

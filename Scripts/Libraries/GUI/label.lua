@@ -1,5 +1,7 @@
 --- GUI Label - text label (mixed Latin/CJK, wraps Typers.InstText)
 
+---@class GUI.Label
+---@field inst table|nil The wrapped Typers.InstText instance; nil after Destroy.
 local Label = {}
 Label.__index = Label
 
@@ -8,7 +10,7 @@ Label.__index = Label
 ---@param pos table {x, y} origin
 ---@param layer number|nil layer (default 1000)
 ---@param size table|nil {boxWidth, _} auto-wrap box width (default {640,0} = no wrap)
----@return table
+---@return GUI.Label
 function Label.New(text, pos, layer, size)
     local inst = Typers.InstText.New(text, pos, (layer or 1000), size)
     local self = setmetatable({ inst = inst }, Label)

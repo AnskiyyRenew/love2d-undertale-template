@@ -10,7 +10,7 @@ local encounter = {
             name = Localize.localizeText("Battle.EnemiesName.Poseur"),
             animation = require("Game.Animations.Poseur"),
 
-            maxdamage = -400,
+            maxdamage = 20,
             dmg_float = 2,
 
             show_hpbar = true,
@@ -33,8 +33,8 @@ local encounter = {
         },
     },
 
-    state = "DEFENDING",
-    wave = "wave",
+    state = "ACTIONSELECT",
+    wave = "example.wave_chaserorb",
 
     player = {
         name = "end",

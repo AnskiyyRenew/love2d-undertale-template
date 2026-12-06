@@ -1,3 +1,4 @@
+---@class KeyboardModule
 local Keyboard = {
     keys = {},
     binds = {},

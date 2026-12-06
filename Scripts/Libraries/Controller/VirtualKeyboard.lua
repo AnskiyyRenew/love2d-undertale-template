@@ -1,5 +1,6 @@
 --- VirtualKeyboard.lua - mesh-rendered on-screen touch controller (8-way d-pad disc + round buttons, normalized layout). Draws in screen space; presses go through Keyboard/Joystick simulation.
 
+---@class VirtualKeyboardModule
 local VirtualKeyboard = {
     enabled = false,
     visible = true,

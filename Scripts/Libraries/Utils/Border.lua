@@ -1,3 +1,4 @@
+---@class BorderModule
 local Border = {}
 
 local presets = {

@@ -11,8 +11,18 @@ Game:AddItem({id = "STABLE", _color = {0.5, 0, 0}, name = "ImNotFood"})
 Game:InitAnimation(1, {320, 140})
 local enemies = Game.enemies
 
---- Placeholder ending hook for the defense phase; intentionally empty.
+--- Placeholder ending hook for the defense phase
+local waves_example = {
+    "example.wave_chaserorb",
+    "example.wave_bounce",
+    "example.wave_spam",
+    "example.wave_colorful",
+    "example.wave_tween"
+}
 local function DefenseEnding()
+    local current_wave = waves_example[math.random(#waves_example)]
+    Battle.wave = current_wave
+    print(current_wave)
 end
 
 --- Routes the selected ACT entry to its localized dialogue line and reopens ACT.
@@ -50,7 +60,7 @@ local function HandleFlee()
     Player.sprite.y = Player.sprite.y - 6
     Player.sprite.velocity.x = -1
     Battle.FullDialogue({
-        "* 我跑路了."
+        Localize.localizeText("Battle.FleeText")
     }, function ()
         Battle._end = true
     end)

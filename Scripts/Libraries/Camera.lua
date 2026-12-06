@@ -1,5 +1,28 @@
+---@class Camera
+---@field x number
+---@field y number
+---@field w number
+---@field h number
+---@field r number Radians.
+---@field xscale number
+---@field yscale number
+---@field shaker table Active shake state; see camera:shake.
+---@field min_x number|nil
+---@field min_y number|nil
+---@field max_x number|nil
+---@field max_y number|nil
 local camera = {}
 camera.__index = camera
+
+--- Clears the runtime state of a shaker so it contributes no offset.
+---@param shaker table
+local function stop_shake(shaker)
+    shaker.mag = 0
+    shaker._start = 0
+    shaker._time = 0
+    shaker.x = 0
+    shaker.y = 0
+end
 
 --- Creates a camera instance centered on the canvas with optional size and rotation.
 ---@param x number|nil
@@ -7,7 +30,7 @@ camera.__index = camera
 ---@param width number|nil
 ---@param height number|nil
 ---@param angle number|nil
----@return table
+---@return Camera
 function camera:New(x, y, width, height, angle)
     local cam = {}
     setmetatable(cam, camera)
@@ -103,8 +126,13 @@ end
 function camera:shake(mag, duration, decay)
     self.shaker = {
         mag = (mag or 3),
-        duration = (duration or 10),
-        decay = (decay ~= false)
+        duration = math.max(duration or 10, 1),
+        decay = (decay ~= false),
+
+        _start = 0,
+        _time = 0,
+        x = 0,
+        y = 0,
     }
 
     self.shaker._start = self.shaker.mag
@@ -120,15 +148,18 @@ function camera:Update(dt)
     self.y = math.max(self.min_y or -math.huge, math.min(self.y, self.max_y or math.huge))
 
     local _s = self.shaker
-    if (_s._time > 0) then
-        _s._time = _s._time - 1
-        if (_s.decay) then
-            _s.mag = _s.mag - (_s._start / _s.duration)
-        end
-
-        _s.x = _s.mag * math.random(-1, 1)
-        _s.y = _s.mag * math.random(-1, 1)
+    if (_s._time <= 0) then
+        stop_shake(_s)
+        return
     end
+
+    _s._time = _s._time - 1
+    if (_s.decay) then
+        _s.mag = math.max(_s.mag - (_s._start / _s.duration), 0)
+    end
+
+    _s.x = _s.mag * math.random(-1, 1)
+    _s.y = _s.mag * math.random(-1, 1)
 end
 
 --- Pushes the current transform and applies the camera translation, rotation and scale.
@@ -145,7 +176,7 @@ function camera:unload()
     SE.graphics.pop()
 end
 
---- Restores the camera to its default position, size, rotation, scale and bounds.
+--- Restores the camera to its default position, size, rotation, scale and bounds, and stops any running shake.
 function camera:reset()
     self.min_x = nil
     self.min_y = nil
@@ -159,6 +190,8 @@ function camera:reset()
     self.r = 0
     self.xscale = 1
     self.yscale = 1
+
+    stop_shake(self.shaker)
 end
 
 return camera

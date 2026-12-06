@@ -63,7 +63,7 @@ local function HandleFlee()
     Player.sprite.y = Player.sprite.y - 6
     Player.sprite.velocity.x = -1
     Battle.FullDialogue({
-        "* 我跑路了."
+        Localize.localizeText("Battle.FleeText")
     }, function ()
         Battle._end = true
     end)

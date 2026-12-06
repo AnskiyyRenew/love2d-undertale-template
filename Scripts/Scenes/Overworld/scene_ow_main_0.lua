@@ -58,94 +58,88 @@ if (obj) then
 end
 
 local trigger_1 = 0
-local trigger_7 = false
 
---- Updates the overworld and handles all dialog, warp and chest interactions.
+ow.RegisterInteract("trigger", 1, function ()
+    if (trigger_1 == 0) then
+        ow.dialogNew({
+            "* (You notice a piece of paper\n  tucked under the clock.)",
+            "[colorhex:9900ff]* Hey[wait:0.4], Alphys![wait:0.4]\n* Why did you throw your\n  clock here?",
+            "* Wait- [wait:0.4]that's not my clock.",
+            "[colorhex:9900ff]* But this is 'public' lab\n  property.\n* Do you know what public means?",
+            "* Yes[wait:0.4], of course I do...[wait:0.4]\n* But this one is already broken.", "* And the cost of fixing it is\n  more than buying a new one.",
+            "[colorhex:9900ff]* Alright[wait:0.4], suit yourself."
+        })
+    else
+        ow.dialogNew({
+            "* Nothing useful."
+        })
+    end
+    trigger_1 = trigger_1 + 1
+end)
+
+ow.RegisterInteract("trigger", 2, function ()
+    ow.dialogNew({
+        "Entry Number 01: ",
+        "[colorhex:990000]* Hacked by someone."
+    })
+end)
+
+ow.RegisterInteract("trigger", 3, function ()
+    ow.dialogNew({
+        "Entry Number 02: ",
+        "* The leftmost door leads to the\n  shop.",
+        "* Though there's also a working\n  vending machine here.",
+        "* The three doors on the right\n  lead to unknown directions\n  (currently unknown).",
+        "[colorhex:9900ff]* Alphys[wait:0.4], why you write this\n  on the board?",
+    })
+end)
+
+ow.RegisterInteract("trigger", 4, function ()
+    ow.dialogNew({
+        "Entry Number 03: ",
+        "[colorhex:ff0000]* Determination.",
+        "[colorhex:9900ff]* Alphys[wait:0.4], how many times have I\n  warned you[wait:0.4], this board is NOT\n  for writing scary things on.",
+        "* Huh?[wait:0.4] I didn't write that.",
+        "[colorhex:9900ff]* Could it be...?",
+        "[font:Wingdings.ttf]GOT YOU BOTH.\nSTILL DARING TO WRITE\nNONSENSE\nON THE BOARD."
+    })
+end)
+
+ow.RegisterInteract("trigger", 5, function ()
+    ow.dialogNew({
+        "* This might be the vending\n  machine.",
+        "* Oops[wait:0.4], it's not working.",
+        "* It looks like no one has\n  restocked the vending machine\n  for a long time..."
+    })
+end)
+
+ow.RegisterInteract("trigger", 7, function ()
+    poseur._fly = true
+end, "confirm_once")
+
+ow.RegisterInteract("sign", 1, function ()
+    ow.dialogNew({
+        "* SOL, SINCERA and SPYDER"
+    })
+end)
+
+ow.RegisterInteract("warp", 1, function ()
+    ow.ChangeScene("Overworld.Shops.scene_shop_0")
+end, "touch")
+
+ow.RegisterInteract("warp", 2, function ()
+    ow.ChangeScene("Overworld.scene_sol", 1, "up")
+end, "touch")
+
+ow.RegisterInteract("save", 1, function ()
+    local _s = ow.FindObject("save", 1)
+    ow.SaveInteract({"* 测试存档。", "* 看到这是个测试存档点，这\n  使你充满了决心。"}, "真实验室 - 地下1层", {_s.x, _s.y - 20}, "down")
+end)
+
+--- Updates the overworld; registered interactions run inside `ow.Update`.
 ---@param dt number Seconds elapsed since the previous frame.
 function scene.update(dt)
     ow.Update(dt)
-
-    if (ow.getInteractResult("trigger", 1)) then
-        if (Controller.GetState("confirm") == 1) then
-            if (trigger_1 == 0) then
-                ow.dialogNew({
-                    "* (You notice a piece of paper\n  tucked under the clock.)",
-                    "[colorhex:9900ff]* Hey[wait:0.4], Alphys![wait:0.4]\n* Why did you throw your\n  clock here?",
-                    "* Wait- [wait:0.4]that's not my clock.",
-                    "[colorhex:9900ff]* But this is 'public' lab\n  property.\n* Do you know what public means?",
-                    "* Yes[wait:0.4], of course I do...[wait:0.4]\n* But this one is already broken.", "* And the cost of fixing it is\n  more than buying a new one.",
-                    "[colorhex:9900ff]* Alright[wait:0.4], suit yourself."
-                })
-            else
-                ow.dialogNew({
-                    "* Nothing useful."
-                })
-            end
-            trigger_1 = trigger_1 + 1
-        end
-    end
-
-    if (ow.getInteractResult("trigger", 2)) then
-        if (Controller.GetState("confirm") == 1) then
-            ow.dialogNew({
-                "Entry Number 01: ",
-                "[colorhex:990000]* Hacked by someone."
-            })
-        end
-    elseif (ow.getInteractResult("trigger", 3)) then
-        if (Controller.GetState("confirm") == 1) then
-            ow.dialogNew({
-                "Entry Number 02: ",
-                "* The leftmost door leads to the\n  shop.",
-                "* Though there's also a working\n  vending machine here.",
-                "* The three doors on the right\n  lead to unknown directions\n  (currently unknown).",
-                "[colorhex:9900ff]* Alphys[wait:0.4], why you write this\n  on the board?",
-            })
-        end
-    elseif (ow.getInteractResult("trigger", 4)) then
-        if (Controller.GetState("confirm") == 1) then
-            local d = ow.dialogNew({
-                "Entry Number 03: ",
-                "[colorhex:ff0000]* Determination.",
-                "[colorhex:9900ff]* Alphys[wait:0.4], how many times have I\n  warned you[wait:0.4], this board is NOT\n  for writing scary things on.",
-                "* Huh?[wait:0.4] I didn't write that.",
-                "[colorhex:9900ff]* Could it be...?",
-                "[font:Wingdings.ttf]GOT YOU BOTH.\nSTILL DARING TO WRITE\nNONSENSE\nON THE BOARD."
-            })
-        end
-    elseif (ow.getInteractResult("trigger", 5)) then
-        if (Controller.GetState("confirm") == 1) then
-            ow.dialogNew({
-                "* This might be the vending\n  machine.",
-                "* Oops[wait:0.4], it's not working.",
-                "* It looks like no one has\n  restocked the vending machine\n  for a long time..."
-            })
-        end
-    elseif (ow.getInteractResult("trigger", 7) and not trigger_7) then
-        if (Controller.GetState("confirm") == 1) then
-            poseur._fly = true
-            trigger_7 = true
-        end
-    end
-
-    if (ow.getInteractResult("sign", 1)) then
-        if (Controller.GetState("confirm") == 1) then
-            ow.dialogNew({
-                "* SOL, SINCERA and SPYDER"
-            })
-        end
-    end
-
-    if (ow.getInteractResult("warp", 1)) then
-        ow.ChangeScene("Overworld.Shops.scene_shop_0")
-    elseif (ow.getInteractResult("warp", 2)) then
-        ow.ChangeScene("Overworld.scene_sol", 1, "up")
-    end
-
-    ow.onConfirm("save", 1, nil, function ()
-        local _s = ow.FindObject("save", 1)
-        ow.SaveInteract({"* 测试存档。", "* 看到这是个测试存档点，这\n  使你充满了决心。"}, "真实验室 - 地下1层", {_s.x, _s.y - 20}, "down")
-    end)
 
     if (Controller.GetState("i") == 1) then
         ow.ChestInteract("chest")
@@ -160,7 +154,6 @@ end
 --- Releases the overworld module state and clears all layers.
 function scene.clear()
     ow.Clear()
-    package.loaded["Scripts.Libraries.Overworld"] = nil
     Layers.clear()
 end
 

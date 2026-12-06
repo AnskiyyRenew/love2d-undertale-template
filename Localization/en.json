@@ -18,7 +18,10 @@
   "Battle.Actions.Names.Pose": "Pose",
 
   "Battle.Actions.Texts.Poseur.Check": ["* Poseur[wait:0.5] - 0 ATK 0 DEF[wait:0.5]\n* Not what I want.", "* A mascot from CYF."],
-  "Battle.Actions.Texts.Poseur.Pose": ["* "],
+  "Battle.Actions.Texts.Poseur.Pose": [
+    "* You strike a pose with\n  Poseur...",
+    "* Time seems to stand still\n  in this very moment."
+  ],
   
   "Items": {},
 

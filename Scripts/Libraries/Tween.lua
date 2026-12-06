@@ -1,5 +1,6 @@
 --- Tween.lua - CreateTween(...) builds a tween, Update(dt) runs once per frame; durations are counted in ticks.
 
+---@class TweenModule
 local tween = {
     animations = {},
     customEasings = {},

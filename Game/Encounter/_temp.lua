@@ -10,20 +10,8 @@ local encounter = {
             name = "Poseur",
             animation = require("Game.Animations.Poseur"),
 
-            maxdamage = 400,
-            dmg_float = 2,
-
-            show_hpbar = true,
             maxhp = 100,
-            hp = 100,
-            gold = 1,
-            exp = 1,
-
-            defensetext = "MISS",
-            misstext = "MISS",
-
-            canspare = true,
-            killable = true,
+            maxdamage = 400,
 
             position = {320, 140},
             actions = {

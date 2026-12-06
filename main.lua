@@ -23,22 +23,39 @@ print("配置已加载成功，引擎版本:             " .. _VER .. "\n")
 
 -- Engine libraries, exposed as globals so scenes and hacks can use them without
 -- requiring anything. Order matters: later entries depend on earlier ones.
+---@type LuaEXModule
 LuaEX = ImportFile("Utils.LuaExtended")
+---@type GlobalModule
 Global = ImportFile("Global")
+---@type FontsModule
 Fonts = ImportFile("Fonts")
+---@type CollisionsModule
 Collisions = ImportFile("Collisions")
+---@type TweenModule
 Tween = ImportFile("Tween")
+---@type MasksModule
 Masks = ImportFile("Masks")
+---@type Camera
 Camera = ImportFile("Camera"):New()
+---@type AudioModule
 Audio = ImportFile("Audio")
+---@type KeyboardModule
 Keyboard = ImportFile("Controller.Keyboard")
+---@type JoystickModule
 Joystick = ImportFile("Controller.Joystick")
+---@type VirtualKeyboardModule
 VirtualKeyboard = ImportFile("Controller.VirtualKeyboard")
+---@type ControllerModule
 Controller = ImportFile("Controller.Controller")
+---@type SceneManagerModule
 Scenes = ImportFile("SceneManager")
+---@type LayerSystem
 Layers = ImportFile("Layers")
+---@type SpritesModule
 Sprites = ImportFile("Sprites")
+---@type TypersModule
 Typers = ImportFile("Typers")
+---@type GUIModule
 GUI = ImportFile("GUI")
 
 -- Development-only tools; they are dropped to nil in released builds, along with
@@ -52,16 +69,21 @@ else
     DevTool = nil
     DevMode = nil
 end
+---@type GamejoltModule
 Gamejolt = ImportFile("GamejoltAPI")
+---@type DiscordModule
 Discord = ImportFile("DiscordRPC")
 
 -- Runtime setup that needs the libraries above: game config, the 2.0 compat
 -- layer, localization, the window border and the RNG seed.
+---@type GameConfModule
 Conf = ImportFile("Engine.GameConf")
 Conf.Load()
 ImportFile("Engine.2_0")
+---@type LocalizeModule
 Localize = ImportFile("Localize")
 Localize.setFile(Global.GetVariable("Language"))
+---@type BorderModule
 Border = ImportFile("Utils.Border")
 Border.SetEnabled(true)
 Border.FadeIn(0)

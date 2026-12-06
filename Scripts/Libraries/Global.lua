@@ -1,3 +1,4 @@
+---@class GlobalModule
 local global = {}
 local json = ImportFile("Utils.dkjson")
 

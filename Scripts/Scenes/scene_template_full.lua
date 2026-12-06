@@ -110,12 +110,12 @@ function scene.visible(v)
 end
 
 --- Called when one or more files are dragged and dropped onto the window.
----@param file SE.File The dropped file object.
+---@param file love.DroppedFile The dropped file object.
 function scene.filedropped(file)
 end
 
 --- Called when a directory is dragged and dropped onto the window.
----@param dir SE.File The dropped directory object (also a SE.File).
+---@param dir love.DroppedFile The dropped directory object.
 function scene.directorydropped(dir)
 end
 

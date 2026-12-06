@@ -2,6 +2,20 @@
 
 local primitives = require((...):match("(.-)[^%.]+$") .. "primitives")
 
+---@class GUI.Window
+---@field x number
+---@field y number
+---@field w number
+---@field h number
+---@field thickness number
+---@field outer number[]|nil
+---@field inner number[]
+---@field outerAlpha number|nil
+---@field innerAlpha number|nil
+---@field layer number
+---@field visible boolean
+---@field target {x:number, y:number, w:number, h:number, thickness:number}
+---@field speeds table<string, number>
 local Window = {}
 Window.__index = Window
 
@@ -22,8 +36,8 @@ end
 local DEFAULT_SPEEDS = { x = 7.5, y = 7.5, w = 15, h = 15, t = 15 }
 
 --- Create a window instance
----@param opts table {x,y,w,h,thickness,outer,inner,layer,visible,...}
----@return table
+---@param opts table|nil {x,y,w,h,thickness,outer,inner,layer,visible,...}
+---@return GUI.Window
 function Window.New(opts)
     opts = opts or {}
     local self = setmetatable({}, Window)

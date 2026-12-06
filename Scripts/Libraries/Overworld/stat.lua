@@ -3,7 +3,6 @@ local stat = {
     _page = "idle",
     _menus = 2
 }
-DATA.player.getcell = true
 --- Camera-relative positioning goes through the single shared GetRelativePos
 --- in init.lua, so the stat menu and the overworld dialogs never drift apart.
 ---@param x number
@@ -25,27 +24,7 @@ end
 local elements = {}
 local temp_elements = {}
 local function spawn_block(x, y, width, height, thickness, targettable)
-    local block = {
-        x = x,
-        y = y,
-        w = width,
-        h = height,
-        t = thickness,
-    }
-
-    local white = Sprites.CreateSprite("px.png", "GUI")
-    white:Scale(block.w + thickness * 2, block.h + thickness * 2)
-    white:MoveTo(block.x, block.y)
-    local black = Sprites.CreateSprite("px.png", "GUI")
-    black.color = {0, 0, 0}
-    black:Scale(block.w, block.h)
-    black:MoveTo(block.x, block.y)
-
-    block.Destroy = function (self)
-        white:Destroy()
-        black:Destroy()
-        block = nil
-    end
+    local block = SpawnBlock(x, y, width, height, thickness)
 
     if (not targettable) then
         table.insert(elements, block)
@@ -162,13 +141,11 @@ function stat.Update(dt)
                     do
                         local _x, _y = get_relative_pos(230, 70 + (i - 1) * 32)
                         local _item = DATA.player.items[i]
-                        local t = Typers.InstText.New((_item and ITEMS.FindItemByID(DATA.player.items[i]).name or ""), {_x, _y}, "GUI")
+                        local def = _item and ITEMS.FindItemByID(_item)
+                        local t = Typers.InstText.New((def and def.name) or "", {_x, _y}, "GUI")
                         table.insert(temp_elements, t)
-                        if (_item) then
-                            local _it = ITEMS.FindItemByID(_item)
-                            if (_it._color) then
-                                t.color = _it._color
-                            end
+                        if (def and def._color) then
+                            t.color = def._color
                         end
                     end
 

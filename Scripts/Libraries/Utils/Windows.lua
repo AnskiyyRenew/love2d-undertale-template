@@ -950,11 +950,11 @@ end
 
 ---Draw the contents of a LÖVE Canvas into the SDL native window.
 ---Canvas -> ImageData(RGBA8) -> SDL texture -> SDL_RenderTexture.
+---Every-frame calls cost a GPU->CPU readback; reduce the rate for large frames.
+---LÖVE 12 canvases are not readable by default: create with { readable = true }.
 ---@param win userdata The SDL_Window* handle
 ---@param canvas userdata A readable LÖVE Canvas; the SDL texture is rebuilt on size change.
 ---@return boolean ok true on success
----@note Every-frame calls cost a GPU->CPU readback; reduce the rate for large frames.
----@note LÖVE 12 canvases are not readable by default: create with { readable = true }.
 function window.SDLPresentCanvas(win, canvas)
     local info = window._sdlWindows and window._sdlWindows[win]
     if not info or not info.renderer then return false end
@@ -1294,11 +1294,11 @@ function window.setTransparency(handle, alpha)
 end
 
 ---Set the background transparent, or use a colour key on Windows.
+---The colour key is Win32-only; elsewhere the call degrades to alpha.
 ---@param handle userdata The window handle (SDL_Window* from this module, or an HWND on Windows)
 ---@param alpha number
 ---@param colorKey? integer Color key (RGB) or nil for alpha-based transparency
 ---@return boolean ok true on success
----@note The colour key is Win32-only; elsewhere the call degrades to alpha.
 function window.setBackgroundTransparent(handle, colorKey, alpha)
     if not handle then return false end
 

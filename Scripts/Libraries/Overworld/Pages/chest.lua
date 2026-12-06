@@ -1,83 +1,6 @@
 local page = {_active = false}
 local elements = {}
 
---- Clamps a value between the given bounds.
----@param v number
----@param max number
----@param min number
----@return number
-local function clamp(v, max, min)
-    return (math.max(math.min(max, v), min))
-end
-
---- Converts world coordinates into camera-relative screen coordinates.
----@param x number
----@param y number
----@return number
----@return number
-local function GetRelativePos(x, y)
-    local rx = clamp(Camera.x, (Camera.max_x or math.huge), (Camera.min_x or -math.huge))
-    local ry = clamp(Camera.y, (Camera.max_y or math.huge), (Camera.min_y or -math.huge))
-    return rx - 320 + x, ry - 240 + y
-end
-
---- Creates a bordered rectangle with show, hide and move helpers.
----@param x number
----@param y number
----@param width number
----@param height number
----@param thickness number
----@return table
-local function SpawnBlock(x, y, width, height, thickness)
-    local block = {
-        x = x,
-        y = y,
-        w = width,
-        h = height,
-        t = thickness,
-    }
-
-    local white = Sprites.CreateSprite("px.png", "GUI")
-    white:Scale(block.w + thickness * 2, block.h + thickness * 2)
-    white:MoveTo(block.x, block.y)
-    local black = Sprites.CreateSprite("px.png", "GUI")
-    black.color = {0, 0, 0}
-    black:Scale(block.w, block.h)
-    black:MoveTo(block.x, block.y)
-
-    --- Destroys both sprites owned by this block.
-    block.Destroy = function (self)
-        white:Destroy()
-        black:Destroy()
-        block = nil
-    end
-
-    --- Makes both block sprites fully transparent.
-    block.Hide = function (self)
-        white.alpha = 0
-        black.alpha = 0
-    end
-
-    --- Makes both block sprites fully opaque.
-    block.Show = function (self)
-        white.alpha = 1
-        black.alpha = 1
-    end
-
-    --- Moves both block sprites to the given position.
-    ---@param _x number
-    ---@param _y number
-    block.UpdatePos = function (self, _x, _y)
-        white:MoveTo(_x, _y)
-        black:MoveTo(_x, _y)
-    end
-
-    block.white = white
-    block.black = black
-
-    return block
-end
-
 local _x, _y = GetRelativePos(320, 240)
 local block = SpawnBlock(_x, _y, 600, 440, 5)
 block:Hide()
@@ -102,6 +25,11 @@ local total_sect = 1
 --- Opens the chest page and builds the item transfer UI.
 ---@param chest string
 function page.Show(chest)
+    if (not CHEST[chest]) then
+        print("[Overworld] WARNING: chest '" .. tostring(chest) ..
+            "' has no item list; using an empty one.")
+        CHEST[chest] = {}
+    end
     in_section = 1
     in_channel = 1
     left_max = #DATA.player.items
@@ -131,27 +59,25 @@ function page.Show(chest)
     for i = 1, 8
     do
         local _item = DATA.player.items[i]
+        local def = _item and ITEMS.FindItemByID(_item)
         local _x, _y = GetRelativePos(70, 80 + (i - 1) * 30)
-        local t = Typers.InstText.New((_item and ITEMS.FindItemByID(_item).name or ""), {_x, _y}, "GUI")
+        local t = Typers.InstText.New((def and def.name) or "", {_x, _y}, "GUI")
         table.insert(elements, t)
 
-        if (_item) then
-            if (ITEMS.FindItemByID(_item)._color) then
-                t.color = ITEMS.FindItemByID(_item)._color
-            end
+        if (def and def._color) then
+            t.color = def._color
         end
     end
     for i = 1, 10
     do
         local _item = CHEST[chest][i]
+        local def = _item and ITEMS.FindItemByID(_item)
         local _x, _y = GetRelativePos(370, 80 + (i - 1) * 30)
-        local t = Typers.InstText.New((_item and ITEMS.FindItemByID(_item).name or ""), {_x, _y}, "GUI")
+        local t = Typers.InstText.New((def and def.name) or "", {_x, _y}, "GUI")
         table.insert(elements, t)
 
-        if (_item) then
-            if (ITEMS.FindItemByID(_item)._color) then
-                t.color = ITEMS.FindItemByID(_item)._color
-            end
+        if (def and def._color) then
+            t.color = def._color
         end
     end
 end
@@ -167,8 +93,9 @@ local function refreshItems()
         end
 
         local t = elements[i + 2]
-        t:SetText((item and ITEMS.FindItemByID(item).name or ""))
-        t.color = (item and ITEMS.FindItemByID(item)._color) or {1, 1, 1}
+        local def = item and ITEMS.FindItemByID(item)
+        t:SetText((def and def.name) or "")
+        t.color = (def and def._color) or {1, 1, 1}
     end
 end
 

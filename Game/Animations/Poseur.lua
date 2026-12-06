@@ -10,9 +10,6 @@ function PoseurAnim.New(pos)
     self.running = true
     self.elements = {}
 
-    self.hurting = false
-    self.intensity = 16
-
     PoseurAnim.Init(self, pos)
 
     Battle.BindAnimation(self, PoseurAnim)
@@ -41,8 +38,7 @@ function PoseurAnim.Hurt(self)
         return
     end
 
-    self.hurting = true
-    self.intensity = 16
+    Sprites.HitShake(self.poseur, 1, 0, 10, 0.5, 0.1)
 end
 
 function PoseurAnim.Spare(self)
@@ -57,13 +53,6 @@ function PoseurAnim.Update(self, dt)
     if (not self.running) then
         return
     end
-
-    if (self.hurting) then
-        local p = self.poseur
-        p.x = self.cpos[1] + self.intensity
-        if (self.intensity > 0) then self.intensity = self.intensity - 1; self.intensity = -self.intensity
-        elseif (self.intensity < 0) then self.intensity = -self.intensity end
-    end
 end
 
 function PoseurAnim.Destroy(self)
@@ -71,9 +60,10 @@ function PoseurAnim.Destroy(self)
         return
     end
 
-    local _flag = Global.GetVariable("FLAG_KILLING_COUNTER")
+    local _flag = (Overworld and Overworld.GetEncounterFlag and Overworld.GetEncounterFlag())
+        or Global.GetVariable("FLAG_KILLING_COUNTER")
     if (_flag) then
-        FLAG[_flag] = FLAG[_flag] + 1
+        FLAG[_flag] = (FLAG[_flag] or 0) + 1
     end
 
     self.poseur:Dust(true, true)

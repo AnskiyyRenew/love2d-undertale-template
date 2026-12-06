@@ -3,6 +3,22 @@
 local primitives = require((...):match("(.-)[^%.]+$") .. "primitives")
 local Label      = require((...):match("(.-)[^%.]+$") .. "label")
 
+---@class GUI.Slider
+---@field x number
+---@field y number
+---@field w number
+---@field min number
+---@field max number
+---@field step number
+---@field knobSize number
+---@field trackH number
+---@field trackColor number[]
+---@field knobColor number[]
+---@field value number
+---@field focused boolean
+---@field showLabel boolean
+---@field focusedColor number[]
+---@field layer number
 local Slider = {}
 Slider.__index = Slider
 
@@ -10,6 +26,8 @@ local function clamp(v, lo, hi)
     return math.max(lo, math.min(v, hi))
 end
 
+---@param opts table|nil {x,y,w,min,max,step,value,knobSize,focusedColor,layer,focused,showLabel}
+---@return GUI.Slider
 function Slider.New(opts)
     opts = opts or {}
     local self = setmetatable({}, Slider)

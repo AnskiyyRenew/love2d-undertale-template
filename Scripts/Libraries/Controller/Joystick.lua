@@ -1,5 +1,6 @@
 --- Joystick.lua - gamepad controller (auto-detect, gamepad mapping with raw fallback, analog sticks/triggers, binds, simulation).
 
+---@class JoystickModule
 local Joystick = {
     joysticks = {},
     enabled = true,

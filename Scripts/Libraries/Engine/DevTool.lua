@@ -113,7 +113,7 @@ end
 
 --- Read a node's "live" value: roots use the getter, leaves read parent[key] (auto-refreshing)
 ---@param node table
----@return boolean
+---@return boolean|nil
 local function nodeValue(node)
     if node.isRoot then
         local ok, v = pcall(node.get)
@@ -128,7 +128,7 @@ end
 
 --- Count table fields with an upper bound (avoid very long scans)
 ---@param t table
----@param cap number
+---@param cap number|nil
 ---@return number
 ---@return boolean
 local function tableCount(t, cap)

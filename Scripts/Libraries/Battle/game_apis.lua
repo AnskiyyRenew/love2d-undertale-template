@@ -29,9 +29,12 @@ local function normalize_item(item)
     return _item
 end
 
---- Internal: validate and set defaults for an enemy definition
+--- Internal: validate and set defaults for an enemy definition.
+--- `fill_encounter_defaults` also fills the fields an encounter table would
+--- otherwise have to repeat by hand (damage, rewards, HP bar, spare/kill flags).
 ---@param enemy_data table
-local function normalize_enemy(enemy_data)
+---@param fill_encounter_defaults boolean|nil
+local function normalize_enemy(enemy_data, fill_encounter_defaults)
     local e = {}
 
     if (enemy_data and type(enemy_data) == "table") then
@@ -73,8 +76,26 @@ local function normalize_enemy(enemy_data)
         e.position = {320, 240}
     end
 
+    if (fill_encounter_defaults) then
+        if (type(e.maxdamage) ~= "number") then
+            print("[Battle - Enemy] WARNING: '" .. tostring(e.id) .. "' has no maxdamage; using 0.")
+            e.maxdamage = 0
+        end
+        if (type(e.dmg_float) ~= "number") then e.dmg_float = 2 end
+        if (type(e.gold) ~= "number") then e.gold = 0 end
+        if (type(e.exp) ~= "number") then e.exp = 0 end
+        if (e.show_hpbar == nil) then e.show_hpbar = true end
+        if (e.canspare == nil) then e.canspare = true end
+        if (e.killable == nil) then e.killable = true end
+    end
+
     return e
 end
+
+--- Internal: normalize an encounter enemy table. Underscore-prefixed so it is
+--- not part of the public encounter API; `Battle.SetGame` uses it to fill the
+--- fields that used to be copied into every `Game/Encounter/*.lua`.
+battle_methods._normalizeEnemy = normalize_enemy
 
 --- Add a validated item to the encounter's item list.
 function battle_methods.AddItem(self, item)
