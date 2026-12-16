@@ -224,8 +224,11 @@ local se = {
         newParticleSystem = function(...)
             return love.graphics.newParticleSystem(...)
         end,
-        newShader = function(...)
-            return love.graphics.newShader(...)
+        newShader = function(code, ...)
+            if (type(code) == "string") then
+                code = ResolveShaderPath(code) or code
+            end
+            return love.graphics.newShader(code, ...)
         end,
         newMesh = function(...)
             return love.graphics.newMesh(...)

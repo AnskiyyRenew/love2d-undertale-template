@@ -1,5 +1,21 @@
 --- NText: style is driven by an opts table. Every "&" starts a new operation that
 local render = require("Scripts.Libraries.Typers.render")
+local wrap = require("Scripts.Libraries.Typers.wrap")
+
+local STOPS = {[" "] = true, ["\n"] = true, ["\t"] = true}
+
+--- `&` and `^` are markers, not glyphs: skip them so a marker sitting between a
+--- space and the next word does not make that word invisible to the wrap check.
+---@param text string
+---@param index number
+---@return number|nil
+local function skip_marker(text, index)
+    local char = text:sub(index, index)
+    if (char == "&" or char == "^") then
+        return index + 1
+    end
+    return nil
+end
 
 ---@class Typers.NTextModule
 ---@field insts table Instance list owned by the module.
@@ -651,34 +667,26 @@ function typers.New(text, position, layer, size, opts, mode)
                     elseif (temp_char == " " or temp_char == "\n" or temp_char == "\t") then
                         local is_star_padding_space = typer.has_star_prefix and counter == 2 and temp_char == " "
                         counter = counter + 1
+                        local row = wrap.line_height(typer, getFont)
+                        local indent = wrap.hanging_indent(typer, getFont)
                         if (temp_char == "\n") then
                             typer.pos.offset[1] = 0
-                            typer.pos.offset[2] = typer.pos.offset[2] + current_font:getHeight() + 4
+                            typer.pos.offset[2] = typer.pos.offset[2] + row + 4
                         elseif (temp_char == "\t") then
                             typer.pos.offset[1] = typer.pos.offset[1] + current_font:getWidth("    ")
                         else
-                            if typer.auto_wrap and not is_star_padding_space then
-                                local max_width = (typer.size and typer.size[1]) or 640
-                                local next_word = ""
-                                local next_index = counter
-                                local wrap_indent = typer.has_star_prefix and current_font:getWidth("  ") or 0
-                                while (next_index <= sentence_len) do
-                                    local next_char = sentence:sub(next_index, next_index)
-                                    if (next_char == " " or next_char == "\n" or next_char == "\t" or next_char == "&" or next_char == "^") then
-                                        break
-                                    end
-                                    next_word = next_word .. next_char
-                                    next_index = next_index + 1
-                                end
+                            local space_width = current_font:getWidth(" ")
+                            local max_width = (typer.size and typer.size[1]) or 640
+                            local word_width = 0
+                            if (typer.auto_wrap and not is_star_padding_space and max_width > 0) then
+                                word_width = wrap.word_width(typer, sentence, counter, getFont, STOPS, skip_marker)
+                            end
 
-                                if (max_width > 0 and next_word ~= "" and typer.pos.offset[1] + wrap_indent + current_font:getWidth(next_word) > max_width) then
-                                    typer.pos.offset[1] = wrap_indent
-                                    typer.pos.offset[2] = typer.pos.offset[2] + current_font:getHeight() * typer.scale
-                                else
-                                    typer.pos.offset[1] = typer.pos.offset[1] + current_font:getWidth(" ")
-                                end
+                            if (word_width > 0 and typer.pos.offset[1] > indent and typer.pos.offset[1] + space_width + word_width > max_width) then
+                                typer.pos.offset[1] = indent
+                                typer.pos.offset[2] = typer.pos.offset[2] + row
                             else
-                                typer.pos.offset[1] = typer.pos.offset[1] + current_font:getWidth(" ")
+                                typer.pos.offset[1] = typer.pos.offset[1] + space_width
                             end
                         end
                     else
@@ -698,6 +706,18 @@ function typers.New(text, position, layer, size, opts, mode)
                         char = temp_char
                     else
                         byte = sentence:sub(counter, counter)
+                        char_length = charlen(byte)
+                        char = sentence:sub(counter, counter + char_length - 1)
+
+                        if (typer.auto_wrap) then
+                            local max_width = (typer.size and typer.size[1]) or 640
+                            local indent = wrap.hanging_indent(typer, getFont)
+                            if (max_width > 0 and typer.pos.offset[1] > indent and typer.pos.offset[1] + wrap.advance(typer, char, getFont) > max_width) then
+                                typer.pos.offset[1] = indent
+                                typer.pos.offset[2] = typer.pos.offset[2] + wrap.line_height(typer, getFont)
+                            end
+                        end
+
                         if (typer.bondfont and typer.use_bondfont) then
                             current_font = typers.BondFont(byte,
                                 typer.bondfont.engfont,
@@ -707,18 +727,6 @@ function typers.New(text, position, layer, size, opts, mode)
                             ) or typer.font
                         else
                             current_font = getFont(typer.font, typer.fontsize)
-                        end
-                        char_length = charlen(byte)
-                        char = sentence:sub(counter, counter + char_length - 1)
-
-                        if typer.auto_wrap then
-                            local max_width = (typer.size and typer.size[1]) or 640
-                            local wrap_indent = typer.has_star_prefix and current_font:getWidth("  ") or 0
-                            local char_width = current_font:getWidth(char)
-                            if max_width > 0 and typer.pos.offset[1] > wrap_indent and typer.pos.offset[1] + char_width > max_width then
-                                typer.pos.offset[1] = wrap_indent
-                                typer.pos.offset[2] = typer.pos.offset[2] + current_font:getHeight()
-                            end
                         end
                     end
 

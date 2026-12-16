@@ -38,6 +38,33 @@ end
 
 sprites.pixel_snap = false
 
+-- Frames per second that the hard-coded per-frame pixel values were authored at.
+local REALTIME_BASE_FPS = 60
+
+-- Resolved once per Sprites.Update so every sprite in the same frame shares it.
+local frame_scale = 1
+
+--- Multiplier converting a per-frame pixel value into this frame's movement.
+--- With RealTime off it returns 1, so the original hard-coded per-frame values
+--- are used verbatim. With it on it returns 60*dt, matching the default 60 fps
+--- baseline: a stored value of v then travels v*60 pixels per second whatever
+--- the actual frame rate is. Animation timing is already in seconds and is not
+--- affected by this scale.
+---@param dt number|nil
+---@return number
+function sprites.FrameScale(dt)
+    if (Global.GetVariable("UseRealTime(dt)")) then
+        return REALTIME_BASE_FPS * (dt or 0)
+    end
+    return 1
+end
+
+--- Whether movement is currently integrated in real time instead of per frame.
+---@return boolean
+function sprites.IsRealTime()
+    return Global.GetVariable("UseRealTime(dt)") == true
+end
+
 --- Snap one coordinate to the nearest whole pixel (half-up).
 ---@param v number
 ---@return number
@@ -1152,9 +1179,9 @@ local sprite_methods = {}
             end
         end
 
-        self.x = self.x + self.velocity.x * self.move_speed
-        self.y = self.y + self.velocity.y * self.move_speed
-        self.rotation = self.rotation + self.velocity.r
+        self.x = self.x + self.velocity.x * self.move_speed * frame_scale
+        self.y = self.y + self.velocity.y * self.move_speed * frame_scale
+        self.rotation = self.rotation + self.velocity.r * frame_scale
 
         if (self.Step) then
             self:Step(dt)
@@ -1896,6 +1923,7 @@ end
 
 function sprites.Update(dt)
     local now = os.time()
+    frame_scale = sprites.FrameScale(dt)
 
     if (Global.GetVariable("OPT_LRU_SPRITES")[1]) then
         if now - last_cache_cleanup >= CACHE_CLEAN_INTERVAL then

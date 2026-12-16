@@ -11,6 +11,7 @@ local Label      = require((...):match("(.-)[^%.]+$") .. "label")
 ---@field thickness number
 ---@field placeholder string
 ---@field maxLen number
+---@field fontSize number
 ---@field layer number
 ---@field text string
 ---@field focused boolean
@@ -58,7 +59,7 @@ local function dropLastChar(s)
     return s:sub(1, p - 1)
 end
 
----@param opts table|nil {x,y,w,h,thickness,placeholder,maxLen,layer,onSubmit}
+---@param opts table|nil {x,y,w,h,thickness,placeholder,maxLen,layer,onSubmit,fontSize}
 ---@return GUI.TextInput
 function TextInput.New(opts)
     opts = opts or {}
@@ -70,6 +71,7 @@ function TextInput.New(opts)
     self.thickness = opts.thickness or 3
     self.placeholder = opts.placeholder or ""
     self.maxLen = opts.maxLen or 16
+    self.fontSize = opts.fontSize or FONT_H
     self.layer = opts.layer or 1000
     self.text = ""
     self.focused = false
@@ -81,9 +83,11 @@ function TextInput.New(opts)
     local textLayer   = self.layer + 1
     local cursorLayer = self.layer + 2
 
-    local textY = self.y + (self.h - FONT_H) / 2 + 2
-    self._label = Label.New(self.placeholder, {self.x + TEXT_PAD, textY}, textLayer)
+    self._label = Label.New(self.placeholder, {self.x + TEXT_PAD, self:_labelY()}, textLayer)
     self._label:SetAlign("left")
+    if (self.fontSize ~= FONT_H) then
+        self._label:SetFontSize(self.fontSize)
+    end
     if (self.placeholder ~= "") then
         self._label:SetColor(PLACEHOLDER_COLOR[1], PLACEHOLDER_COLOR[2], PLACEHOLDER_COLOR[3])
     end
@@ -100,6 +104,12 @@ function TextInput.New(opts)
         end
     end, cursorLayer)
     return self
+end
+
+--- Vertical offset that centres the glyphs inside the box.
+---@return number
+function TextInput:_labelY()
+    return self.y + (self.h - self.fontSize) / 2 + 2
 end
 
 --- Cursor x = box x + pad + total text width (last letter.x + last letter.width).
@@ -247,7 +257,16 @@ end
 function TextInput:SetPosition(x, y)
     self.x = x
     self.y = y
-    self._label:SetPosition(x + TEXT_PAD, y + (self.h - FONT_H) / 2 + 2)
+    self._label:SetPosition(x + TEXT_PAD, self:_labelY())
+end
+
+--- Change the glyph size (13 for compact tool UIs, 27 for full-size fields).
+---@param size number
+function TextInput:SetFontSize(size)
+    if (type(size) ~= "number" or size <= 0) then return end
+    self.fontSize = size
+    self._label:SetFontSize(size)
+    self._label:SetPosition(self.x + TEXT_PAD, self:_labelY())
 end
 
 function TextInput:Destroy()

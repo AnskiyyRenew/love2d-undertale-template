@@ -90,7 +90,10 @@ local function beginContact(a, b)
     local interactionTypes = {"warp", "chest", "sign", "save", "trigger"}
     for _, objType in ipairs(interactionTypes) do
         if (isPlayerCollision(dataA, dataB, objType)) then
-            handleInteraction(dataA, dataB, objType)
+            local obj = dataA.object or dataB.object
+            if (not obj or obj.enabled ~= false) then
+                handleInteraction(dataA, dataB, objType)
+            end
             break
         end
     end

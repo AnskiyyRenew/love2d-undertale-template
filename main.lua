@@ -61,6 +61,7 @@ GUI = ImportFile("GUI")
 -- Development-only tools; they are dropped to nil in released builds, along with
 -- the hotkeys that open them.
 if (not _RELEASED) then
+    ---@type DebuggerModule
     Debugger = ImportFile("Engine.Debugger")
     DevTool = ImportFile("Engine.DevTool")
     DevMode = ImportFile("Engine.DevMode")
@@ -263,7 +264,7 @@ function love.update(dt)
     Sprites.Update(dt)
     Typers.Update(dt)
     Audio.Update(dt)
-    if (Debugger and Debugger.Update) then Debugger.Update() end
+    if (Debugger and Debugger.Update) then Debugger.Update(dt) end
     if (DevTool and DevTool.Update) then DevTool.Update(dt) end
     if (DevMode and DevMode.Update) then DevMode.Update(dt) end
     Gamejolt.update(dt)
@@ -306,6 +307,7 @@ function love.draw()
     end
     Camera:unload()
     if (DevMode and DevMode.Draw) then DevMode.Draw() end
+    if (Debugger and Debugger.Draw) then Debugger.Draw() end
 
     -- Optional post-process chain. Each shader reads one canvas and writes the
     -- other; source and target swap so the final image ends up in source.
@@ -349,8 +351,6 @@ function love.draw()
     SE.graphics.pop()
 
     -- Debug overlays draw in window space, outside the scaled transform.
-    if (Debugger and Debugger.Draw) then Debugger.Draw() end
-
     if (DevTool and DevTool.Draw) then DevTool.Draw() end
 
     VirtualKeyboard.Draw()
@@ -415,6 +415,10 @@ function love.keypressed(key, scancode, isrepeat)
         return
     end
 
+    if (Debugger and Debugger.HandleKey and Debugger.HandleKey(key, isrepeat)) then
+        return
+    end
+
     if (not _RELEASED) and DevTool and DevTool.HandleKey and DevTool.WantsKeys then
         local _devShift = love.keyboard.isDown("lshift") or love.keyboard.isDown("rshift")
         DevTool.HandleKey(key, isrepeat, _devShift)
@@ -432,11 +436,16 @@ function love.keyreleased(key, scancode)
 end
 
 function love.textinput(text)
+    if (Debugger and Debugger.TextInput and Debugger.TextInput(text)) then return end
     if (scene_.textinput and not scene_.pausing) then scene_.textinput(text) end
 end
 
 function love.mousepressed(x, y, button, istouch, presses)
     if (DevMode and DevMode.MousePressed and DevMode.MousePressed(x, y, button)) then
+        return
+    end
+
+    if (Debugger and Debugger.MousePressed and Debugger.MousePressed(x, y, button)) then
         return
     end
 
@@ -452,6 +461,10 @@ function love.mousereleased(x, y, button, istouch, presses)
         return
     end
 
+    if (Debugger and Debugger.MouseReleased and Debugger.MouseReleased(x, y, button)) then
+        return
+    end
+
     local consumed = false
     if (button == 1 and not istouch) then
         consumed = VirtualKeyboard.MouseReleased(x, y)
@@ -461,6 +474,9 @@ end
 
 function love.mousemoved(x, y, dx, dy, istouch)
     if (DevMode and DevMode.MouseMoved) then DevMode.MouseMoved(x, y) end
+    if (Debugger and Debugger.MouseMoved) then
+        if (Debugger.MouseMoved(x, y)) then return end
+    end
     VirtualKeyboard.MouseMoved(x, y)
     if (scene_.mousemoved and not scene_.pausing) then scene_.mousemoved(x, y, dx, dy, istouch) end
 end
@@ -499,6 +515,9 @@ end
 
 function love.wheelmoved(x, y)
     if (DevMode and DevMode.WheelMoved and DevMode.WheelMoved(x, y)) then
+        return
+    end
+    if (Debugger and Debugger.WheelMoved and Debugger.WheelMoved(x, y)) then
         return
     end
     if (scene_.wheelmoved and not scene_.pausing) then scene_.wheelmoved(x, y) end

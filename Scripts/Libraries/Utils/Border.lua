@@ -11,7 +11,54 @@ local presets = {
     truelab = "truelab.png",
 }
 
+local BORDER_ROOT = "Resources/Sprites/Border/"
+local GAME_BORDER_ROOT = "Game/Resources/Sprites/Border/"
+
 local cache = {}
+
+--- Test whether a file exists on the LÖVE filesystem. LÖVE 11 returns a table
+--- from getInfo, LÖVE 12 returns the info directly, so only truthiness is
+--- trusted; a one-byte read is the last resort.
+---@param path string
+---@return boolean
+local function fileExists(path)
+    if (not path) or (path == "") then return false end
+
+    local ok, info = pcall(function()
+        return SE.filesystem.getInfo and SE.filesystem.getInfo(path)
+    end)
+    if (ok and info) then return true end
+
+    local readable, data = pcall(function()
+        return love.filesystem.read(path, 1)
+    end)
+    return (readable and data ~= nil)
+end
+
+--- Resolve a border art path to the file that should actually be loaded.
+--- Absolute and already-rooted paths are used as-is; a path relative to the
+--- border folder resolves Game first, then the main Resources/Sprites/ copy.
+---@param path string
+---@return string|nil
+local function resolveBorderPath(path)
+    if (not path) or (path == "") then return nil end
+
+    path = path:gsub("\\", "/")
+
+    if (path:sub(1, 1) == "/") then return path end
+    if (path:sub(1, #GAME_BORDER_ROOT) == GAME_BORDER_ROOT) then return path end
+
+    if (path:sub(1, #BORDER_ROOT) == BORDER_ROOT) then
+        local game_path = GAME_BORDER_ROOT .. path:sub(#BORDER_ROOT + 1)
+        if (fileExists(game_path)) then return game_path end
+        return path
+    end
+
+    local game_path = GAME_BORDER_ROOT .. path
+    if (fileExists(game_path)) then return game_path end
+
+    return BORDER_ROOT .. path
+end
 
 local currentKey = nil
 local currentImg = nil
@@ -21,22 +68,26 @@ Border.enabled = true
 Border.alpha   = 0
 
 ---@param name string
----@param path string
+---@param path string Path relative to Resources/Sprites/Border/; a
+---                    Game/Resources/Sprites/Border/ copy wins when it exists.
 function Border.RegisterImage(name, path)
     if (name and path) then
         presets[name] = path
     end
 end
 
----@param img string
+---@param img string A registered name, or a path relative to
+---                  Resources/Sprites/Border/ (Game copy wins when it exists).
 function Border.SetImage(img)
     if (not img or img == "") then return end
     if (img == currentKey and currentImg) then return end
 
-    local path = presets[img] or img
+    local path = resolveBorderPath(presets[img] or img)
+    if (not path) then return end
+
     local image = cache[path]
     if (not image) then
-        image = SE.graphics.newImage("Resources/Sprites/Border/" .. path)
+        image = SE.graphics.newImage(path)
         image:setFilter("linear", "linear")
         cache[path] = image
     end

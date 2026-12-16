@@ -1,5 +1,6 @@
 --- SText: a builder callback (self:addText / setFont / nextSentence / ...) fills a
 local render = require("Scripts.Libraries.Typers.render")
+local wrap = require("Scripts.Libraries.Typers.wrap")
 
 ---@class Typers.STextModule
 ---@field insts table Instance list owned by the module.
@@ -224,6 +225,26 @@ local function removeBubble(bubble)
     bubble.corner_ur:Remove()
     bubble.corner_dl:Remove()
     bubble.corner_dr:Remove()
+end
+
+--- Width of the word queued from `from` onward, in pen pixels. Stops at the
+--- first break character or at the first item that is not a letter, so a wait,
+--- a speed change or a sentence break keeps its own place in the queue.
+---@param typer table
+---@param from number
+---@return number
+local function queued_word_width(typer, from)
+    local total = 0
+
+    for i = from, #typer.queue do
+        local item = typer.queue[i]
+        if (item.type ~= "letter") then break end
+        if (item.char == " " or item.char == "\n" or item.char == "\t") then break end
+
+        total = total + wrap.advance(typer, item.char, getFont, getFont(item.font, item.fontsize))
+    end
+
+    return total
 end
 
 ---@param fn fun(builder: table) Callback that emits the text through the builder.
@@ -706,16 +727,28 @@ function typers.New(fn, position, layer, size, mode)
 
                 if (item.type == "letter") then
                     local char = item.char
+                    local row = wrap.line_height(typer, getFont)
 
                     if (char == " " or char == "\n" or char == "\t") then
                         local space_font = getFont(item.font, item.fontsize)
                         if (char == "\n") then
                             typer.pos.offset[1] = 0
-                            typer.pos.offset[2] = typer.pos.offset[2] + space_font:getHeight() + 4
+                            typer.pos.offset[2] = typer.pos.offset[2] + row + 4
                         elseif (char == "\t") then
                             typer.pos.offset[1] = typer.pos.offset[1] + space_font:getWidth("    ")
                         else
-                            typer.pos.offset[1] = typer.pos.offset[1] + space_font:getWidth(" ")
+                            local max_width = (typer.size and typer.size[1]) or 640
+                            local word_width = 0
+                            if (typer.auto_wrap and max_width > 0) then
+                                word_width = queued_word_width(typer, typer.queue_index + 1)
+                            end
+
+                            if (word_width > 0 and typer.pos.offset[1] > 0 and typer.pos.offset[1] + space_font:getWidth(" ") + word_width > max_width) then
+                                typer.pos.offset[1] = 0
+                                typer.pos.offset[2] = typer.pos.offset[2] + row
+                            else
+                                typer.pos.offset[1] = typer.pos.offset[1] + space_font:getWidth(" ")
+                            end
                         end
                         typer.queue_index = typer.queue_index + 1
 
@@ -725,6 +758,16 @@ function typers.New(fn, position, layer, size, mode)
                         end
 
                         local letter_font = getFont(item.font, item.fontsize)
+
+                        if (typer.auto_wrap) then
+                            local max_width = (typer.size and typer.size[1]) or 640
+                            local advance = wrap.advance(typer, char, getFont, letter_font)
+                            if (max_width > 0 and typer.pos.offset[1] > 0 and typer.pos.offset[1] + advance > max_width) then
+                                typer.pos.offset[1] = 0
+                                typer.pos.offset[2] = typer.pos.offset[2] + row
+                            end
+                        end
+
                         if (typer.bondfont and typer.use_bondfont) then
                             local byte = char:sub(1, 1)
                             letter_font = typers.BondFont(byte,

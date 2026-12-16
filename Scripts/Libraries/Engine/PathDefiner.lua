@@ -1,3 +1,8 @@
+local GAME_SHADER_ROOT = "Game/Shaders/"
+local MAIN_SHADER_ROOT = "Scripts/Shaders/"
+local SHADER_ROOTS = { GAME_SHADER_ROOT, MAIN_SHADER_ROOT, "Shaders/" }
+local SHADER_EXTENSIONS = { ".glsl", ".vs", ".fs", ".vert", ".frag", ".lua" }
+
 local function findkeys(t)
     local keys = {}
     for k, _ in pairs(t) do
@@ -53,9 +58,88 @@ local function normalize_path(path)
     return path:gsub("[/\\]", ".")
 end
 
+local function file_exists(path)
+    if (not path) or (path == "") then
+        return false
+    end
+
+    local ok, info = pcall(function()
+        return love.filesystem.getInfo(path)
+    end)
+    if (ok and info) then
+        return true
+    end
+
+    local readable, data = pcall(function()
+        return love.filesystem.read(path, 1)
+    end)
+    return (readable and data ~= nil)
+end
+
+---@param path string
+---@return boolean
+local function looks_like_shader_file(path)
+    if (#path == 0 or #path > 260) then return false end
+    if (path:find("[%s\r\n]")) then return false end
+
+    local lower = path:lower()
+    for _, extension in ipairs(SHADER_EXTENSIONS) do
+        if (lower:sub(-#extension) == extension) then return true end
+    end
+    return false
+end
+
+---@param path string
+---@return string
+local function strip_shader_extension(path)
+    local lower = path:lower()
+    for _, extension in ipairs(SHADER_EXTENSIONS) do
+        if (lower:sub(-#extension) == extension) then
+            return path:sub(1, #path - #extension)
+        end
+    end
+    return path
+end
+
+---Resolve a shader file against both shader roots: `Game/Shaders/` wins over
+---`Scripts/Shaders/`, so a project can ship its own copy without touching the
+---engine folder. Accepts the prefix or not (`Game/Shaders/X.glsl`,
+---`Scripts/Shaders/X.glsl`, `X.glsl`). Returns nil for anything that is not a
+---shader file path, inline GLSL included, so callers can pass source through.
+---@param path any
+---@return string|nil resolved Existing path to hand to LÖVE, or nil.
+function ResolveShaderPath(path)
+    if (type(path) ~= "string") then return nil end
+
+    local cleaned = path:gsub("\\", "/")
+    if (not looks_like_shader_file(cleaned)) then return nil end
+
+    local relative = cleaned
+    local rooted = false
+    for _, prefix in ipairs(SHADER_ROOTS) do
+        if (relative:sub(1, #prefix) == prefix) then
+            relative = relative:sub(#prefix + 1)
+            rooted = true
+            break
+        end
+    end
+
+    if (relative ~= "") then
+        local game_path = GAME_SHADER_ROOT .. relative
+        if (file_exists(game_path)) then return game_path end
+
+        local main_path = MAIN_SHADER_ROOT .. relative
+        if (file_exists(main_path)) then return main_path end
+    end
+
+    if (not rooted and file_exists(cleaned)) then return cleaned end
+
+    return nil
+end
+
 ---Import file from the specified path: Lua scripts, shaders, or dynamic libraries.
 ---@param path string Dot-notation path relative to the project root.
----@param type? string "default"/"lua" -> Scripts.Libraries.*, "shader" -> Scripts.Shaders.*, "dll" -> Resources.Libs.*
+---@param type? string "default"/"lua" -> Scripts.Libraries.*, "shader" -> Game/Shaders/, then Scripts/Shaders/, "dll" -> Resources.Libs.*
 ---@return any The loaded module, shader, or dynamic library.
 function ImportFile(path, type)
     if (not path) then
@@ -95,25 +179,25 @@ function ImportFile(path, type)
     end
 
     if (type and type:lower() == "shader") then
-        local normalized_path = path:gsub("%.", "/")
-        local shader_paths = {
-            normalized_path .. ".glsl",
-            "Scripts/Shaders/" .. normalized_path .. ".glsl",
-            "Scripts/Shaders/" .. normalized_path .. ".lua",
-        }
+        local normalized_path = strip_shader_extension(path):gsub("%.", "/")
+        local shader_path, shader_code = nil, nil
 
-        local shader_code = nil
-        for _, shader_path in ipairs(shader_paths) do
-            local file = love.filesystem.read(shader_path)
-            if (file) then
-                shader_code = file
-                break
-            end
+        for _, extension in ipairs({ ".glsl", ".lua" }) do
+            shader_path = ResolveShaderPath(normalized_path .. extension)
+            if (shader_path) then break end
+        end
+        if (shader_path) then
+            shader_code = love.filesystem.read(shader_path)
         end
 
         if (not shader_code) then
             error(string.format("ImportFile: shader file not found for '%s'\nTried: %s",
-                path, table.concat(shader_paths, ", ")), 2)
+                path, table.concat({
+                    GAME_SHADER_ROOT .. normalized_path .. ".glsl",
+                    MAIN_SHADER_ROOT .. normalized_path .. ".glsl",
+                    GAME_SHADER_ROOT .. normalized_path .. ".lua",
+                    MAIN_SHADER_ROOT .. normalized_path .. ".lua",
+                }, ", ")), 2)
         end
 
         local success, result = pcall(love.graphics.newShader, shader_code)

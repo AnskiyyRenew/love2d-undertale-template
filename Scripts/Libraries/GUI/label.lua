@@ -29,6 +29,15 @@ function Label:SetColor(r, g, b)
     self.inst:SetColor(r, g, b)
 end
 
+--- Change the glyph size. Only 27 and 13 stay crisp; the bondfont sizes both
+--- faces, so CJK runs keep their 2x scale and end up at 2 * size.
+---@param size number
+function Label:SetFontSize(size)
+    if (self.inst and type(size) == "number" and size > 0) then
+        self.inst.fontsize = size
+    end
+end
+
 function Label:SetPosition(x, y)
     self.inst.x = x
     self.inst.y = y

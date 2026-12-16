@@ -1,7 +1,7 @@
 local scene = {}
 
-local shadertoy = ImportFile("ShaderToy")
-local s = shadertoy.convert([[
+local shader = ImportFile("ShaderConverter")
+local s = shader.convert([[
 void mainImage( out vec4 fragColor, in vec2 fragCoord )
 {
     // Normalized pixel coordinates (from 0 to 1)

@@ -86,14 +86,14 @@ local function OnHit(bullet)
     color = color:lower()
 
     if (color == "normal") then
-        Player.Hurt(damage)
+        Player.Hurt(damage, 60, true)
     elseif (color == "blue" or color == "cyan") then
         if (Controller.GetState("arrows") > 0) then
-            Player.Hurt(damage)
+            Player.Hurt(damage, 60, true)
         end
     elseif (color == "orange") then
         if (Controller.GetState("arrows") <= 0) then
-            Player.Hurt(damage)
+            Player.Hurt(damage, 60, true)
         end
     end
 end

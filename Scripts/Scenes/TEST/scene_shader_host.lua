@@ -1,7 +1,7 @@
 --- Test scene for hostChannel. px.png is a white 1x1 texture, so src.r is 1
 local scene = {}
 
-local shadertoy = ImportFile("ShaderToy")
+local shader = ImportFile("ShaderConverter")
 
 local code = [[
 void mainImage( out vec4 fragColor, in vec2 fragCoord )
@@ -12,7 +12,7 @@ void mainImage( out vec4 fragColor, in vec2 fragCoord )
 }
 ]]
 
-local s = shadertoy.convert(code, { hostChannel = 0 })
+local s = shader.convert(code, { hostChannel = 0 })
 
 local bg = Sprites.CreateSprite("px.png", 0)
 bg:Scale(640, 480)

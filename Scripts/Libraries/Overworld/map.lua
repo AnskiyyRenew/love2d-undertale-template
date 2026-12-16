@@ -140,9 +140,8 @@ function layerHandlers.chests(layer)
 
         local shape = SE.physics.newRectangleShape(body, sprite.width * 2, sprite.height / 2 * 2)
         shape:setDensity(1)
-        shape:setUserData({type = "chest", object = obj, id = id})
 
-        table.insert(objects, {
+        local entry = {
             x = (obj.x + obj.width/2) * 2,
             y = (obj.y + obj.height/2) * 2,
             width = obj.width * 2,
@@ -153,7 +152,10 @@ function layerHandlers.chests(layer)
             body = body,
             fixture = shape,
             sprite = sprite,
-        })
+        }
+
+        shape:setUserData({type = "chest", object = entry, id = id})
+        table.insert(objects, entry)
     end
 end
 
@@ -168,9 +170,8 @@ function layerHandlers.warps(layer)
         local shape = SE.physics.newRectangleShape(body, obj.width * 2, obj.height * 2)
         shape:setDensity(1)
         shape:setSensor(true)
-        shape:setUserData({type = "warp", object = obj, id = obj.properties.id})
 
-        table.insert(objects, {
+        local entry = {
             x = (obj.x) * 2,
             y = (obj.y) * 2,
             width = obj.width * 2,
@@ -179,7 +180,10 @@ function layerHandlers.warps(layer)
             properties = obj.properties,
             body = body,
             fixture = shape,
-        })
+        }
+
+        shape:setUserData({type = "warp", object = entry, id = entry.id})
+        table.insert(objects, entry)
     end
 end
 
@@ -307,9 +311,8 @@ function layerHandlers.signs(layer)
 
         local shape = SE.physics.newRectangleShape(body, sprite.width * 2, sprite.height / 2 * 2)
         shape:setDensity(1)
-        shape:setUserData({type = "sign", object = obj, id = id})
 
-        table.insert(objects, {
+        local entry = {
             x = (obj.x + obj.width/2) * 2,
             y = (obj.y + obj.height/2) * 2,
             width = obj.width * 2,
@@ -320,7 +323,10 @@ function layerHandlers.signs(layer)
             body = body,
             fixture = shape,
             sprite = sprite,
-        })
+        }
+
+        shape:setUserData({type = "sign", object = entry, id = id})
+        table.insert(objects, entry)
     end
 end
 
@@ -348,9 +354,8 @@ function layerHandlers.saves(layer)
 
         local shape = SE.physics.newRectangleShape(body, sprite.width * 2, sprite.height / 2 * 2)
         shape:setDensity(1)
-        shape:setUserData({type = "save", object = obj, id = id})
 
-        table.insert(objects, {
+        local entry = {
             x = (obj.x + obj.width/2) * 2,
             y = (obj.y + obj.height/2) * 2,
             width = obj.width * 2,
@@ -363,7 +368,23 @@ function layerHandlers.saves(layer)
             body = body,
             fixture = shape,
             sprite = sprite,
-        })
+        }
+
+        shape:setUserData({type = "save", object = entry, id = id})
+        table.insert(objects, entry)
+    end
+end
+
+--- Stamp the layer name, the default enabled state and the object methods onto
+--- the entries a handler produced. Custom handlers get this for free as long as
+--- they push into the bucket `RegisterLayerHandler` returned.
+---@param bucket table|nil
+---@param layer_name string
+local function tag_layer_entries(bucket, layer_name)
+    if (not bucket) then return end
+
+    for _, entry in ipairs(bucket) do
+        map.PrepareObject(entry, layer_name)
     end
 end
 
@@ -382,6 +403,7 @@ local function scan_layers(_map)
             local handler = layerHandlers[layer.name]
             if (handler) then
                 handler(layer)
+                tag_layer_entries(map.objects[layer.name], layer.name)
             end
         end
     end
@@ -507,6 +529,75 @@ local function resetObjects(objects)
             end
         end
     end
+end
+
+local object_methods = {}
+local object_meta = {__index = object_methods}
+
+--- Apply an enabled state to one runtime object: the body leaves or rejoins the
+--- simulation and the sprite is hidden or shown. Both are kept, so the state can
+--- be flipped back at any time. Safe to call repeatedly.
+---@param entry table
+---@param enabled boolean
+local function applyEnabled(entry, enabled)
+    enabled = (enabled ~= false)
+    entry.enabled = enabled
+
+    local body = entry.body
+    if (body and not body:isDestroyed()) then
+        body:setActive(enabled)
+    end
+
+    local sprite = entry.sprite
+    if (sprite) then
+        sprite.visible = enabled
+    end
+end
+
+--- Turn the object on or off. A disabled wall stops blocking, a disabled
+--- trigger / warp / sign / save / chest stops firing interactions, and a
+--- sprite-backed object hides. Nothing is destroyed, so the same object can be
+--- switched back any number of times.
+---@param enabled boolean
+---@return table self
+function object_methods:SetEnabled(enabled)
+    applyEnabled(self, enabled)
+    return self
+end
+
+---@return boolean
+function object_methods:IsEnabled()
+    return (self.enabled ~= false)
+end
+
+---@return table self
+function object_methods:Enable()
+    return self:SetEnabled(true)
+end
+
+---@return table self
+function object_methods:Disable()
+    return self:SetEnabled(false)
+end
+
+--- Give one runtime object its type name, its default state and the object
+--- methods. Every entry a layer handler produces goes through here; a custom
+--- handler that builds entries outside the usual bucket can call it itself.
+---@param entry table
+---@param layer_name string
+---@return table entry
+function map.PrepareObject(entry, layer_name)
+    if (entry.obj_type == nil) then
+        entry.obj_type = layer_name
+    end
+    if (entry.enabled == nil) then
+        entry.enabled = true
+    end
+    if (getmetatable(entry) == nil) then
+        setmetatable(entry, object_meta)
+    end
+
+    return entry
 end
 
 ---Load a map: place every object's physics body and place the player.

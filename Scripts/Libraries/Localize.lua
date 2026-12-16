@@ -6,6 +6,8 @@ localize.currentLanguage = nil
 local ROOT_LOCALIZATION = "Localization/"
 local GAME_LOCALIZATION = "Game/Localization/"
 local LAYER_PATHS = { GAME_LOCALIZATION, ROOT_LOCALIZATION }
+local LAYER_KEYS = { "game", "root" }
+local LANGUAGE_EXTENSION = ".json"
 
 local function languageFileName(language)
     return tostring(language) .. ".json"
@@ -20,6 +22,39 @@ local function readFileOrNil(path)
         return nil
     end
     return content
+end
+
+--- A layer path without its trailing slash, the form filesystem calls expect.
+---@param path string
+---@return string
+local function directoryOf(path)
+    return (path:gsub("/+$", ""))
+end
+
+--- Language codes available in one layer directory, file names without the extension.
+---@param path string Layer path, trailing slash optional.
+---@return table codes Sorted; empty when the directory is missing or unreadable.
+local function scanLayer(path)
+    local directory = directoryOf(path)
+    local ok, items = pcall(love.filesystem.getDirectoryItems, directory)
+    if (not ok) or (type(items) ~= "table") then
+        return {}
+    end
+
+    local codes = {}
+    for i = 1, #items do
+        local name = items[i]
+        if (type(name) == "string") and (#name > #LANGUAGE_EXTENSION) and
+            (name:lower():sub(-#LANGUAGE_EXTENSION) == LANGUAGE_EXTENSION) then
+            local info = love.filesystem.getInfo(directory .. "/" .. name)
+            if (info) and (info.type == "file") then
+                codes[#codes + 1] = name:sub(1, #name - #LANGUAGE_EXTENSION)
+            end
+        end
+    end
+
+    table.sort(codes)
+    return codes
 end
 
 --- True for tables merged key-by-key instead of overwritten: anything holding
@@ -105,6 +140,34 @@ end
 ---@return table paths Possibly empty when nothing is loaded.
 function localize.GetSources()
     return localize.sources or {}
+end
+
+--- Every language shipped by either localization layer, each counted once even when
+--- both layers hold a file for it. Reads the folders only; nothing is loaded.
+---@return number count How many distinct languages exist.
+---@return table languages Sorted language codes, file names without the extension.
+---@return table layers Per code: `{ game = true, root = true }` marks the layers holding it.
+function localize.GetLanguages()
+    local languages, seen, layers = {}, {}, {}
+
+    for i = 1, #LAYER_PATHS do
+        local layerKey = LAYER_KEYS[i]
+        local codes = scanLayer(LAYER_PATHS[i])
+        for j = 1, #codes do
+            local code = codes[j]
+            if (not seen[code]) then
+                seen[code] = true
+                languages[#languages + 1] = code
+            end
+            if (not layers[code]) then
+                layers[code] = {}
+            end
+            layers[code][layerKey] = true
+        end
+    end
+
+    table.sort(languages)
+    return #languages, languages, layers
 end
 
 --- Merge every layer of `language` into `localize.file`.

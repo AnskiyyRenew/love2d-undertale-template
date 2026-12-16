@@ -16,13 +16,14 @@ local Label = require((...):match("(.-)[^%.]+$") .. "label")
 ---@field pad string
 ---@field colorNormal number[]
 ---@field colorSelected number[]
+---@field fontSize number|nil
 local Button = {}
 Button.__index = Button
 
 local SEL_COLOR  = {1, 1, 0}
 local NORM_COLOR = {1, 1, 1}
 
----@param opts table|nil {x,y,w,h,text,selected,onSelect,layer,prefix,pad,colorNormal,colorSelected}
+---@param opts table|nil {x,y,w,h,text,selected,onSelect,layer,prefix,pad,colorNormal,colorSelected,fontSize}
 ---@return GUI.Button
 function Button.New(opts)
     opts = opts or {}
@@ -38,9 +39,11 @@ function Button.New(opts)
     self.layer = opts.layer or 1000
     self.prefix = opts.prefix or ">"
     self.pad = opts.pad or "  "
+    self.fontSize = opts.fontSize
     self.colorNormal = opts.colorNormal or NORM_COLOR
     self.colorSelected = opts.colorSelected or SEL_COLOR
     self._label = Label.New(self:_displayText(), {self.x, self.y}, self.layer)
+    if (self.fontSize) then self._label:SetFontSize(self.fontSize) end
     self:_applyStyle()
     return self
 end
