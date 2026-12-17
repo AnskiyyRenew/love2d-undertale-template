@@ -34,6 +34,7 @@ local char = {
     animationTime = 0,
     isMoving = false,
     controlling = true,
+    cutscene = false,
     friskdance = (Global and Global.GetVariable and Global.GetVariable("EnableFriskDance")) or false,
     frisk_dancing = false,
     friskDanceTime = 0,
@@ -78,6 +79,7 @@ function char.Init()
     world.Init()
 
     char.Destroy()
+    char.cutscene = false
 
     char.currentSprite = Sprites.CreateSprite(char.sprites[char.direction][1], "Player")
     char.currentSprite:Scale(2, 2)
@@ -145,7 +147,7 @@ function char.Update(dt)
     local moved_y = (prevY == nil) or (math.abs(by - prevY) > DANCE_STILL_EPS)
     local blocked = (not moved_x and not moved_y)
 
-    if (char.controlling) then
+    if (char.controlling and not char.cutscene) then
         if (Controller.GetState(first_direction) <= 0) then
             first_direction = ""
         end

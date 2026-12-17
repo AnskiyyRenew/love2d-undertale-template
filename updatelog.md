@@ -4,6 +4,7 @@
 
 ## New Features
 
+- Added `Char.cutscene`, a scripted-cutscene lock separate from `Char.controlling`. While it is `true` the player does not move, the STAT menu does not open, `getInteractResult` / `onConfirm` return `false` and `RegisterInteract` callbacks do not fire, but `Overworld.dialogNew` still opens because it only checks `Char.controlling`; finishing a dialog restores `Char.controlling` while `Char.cutscene` stays `true` until the scene clears it. The flag is reset by `Char.Init()` on every map load, and `Overworld.ChangeScene` keeps checking only `Char.controlling` so cutscenes can still switch scenes programmatically.
 - Overworld objects can be switched on and off at runtime. Every entry in `Map.objects` now carries `SetEnabled` / `IsEnabled` / `Enable` / `Disable` and an `enabled` field, so the object `Overworld.FindObject` returns is switched directly: the body leaves and rejoins the physics world and a sprite-backed object hides, nothing is destroyed, so a wall, trigger, sign, save or chest toggles any number of times. Setting the same state repeatedly is free — Box2D skips `setActive` when the flag already matches — so a scene can just write `wall:SetEnabled(not FLAG.door_open)` every frame and keep the condition where it belongs.
 - Fixed `World.interactions.current_obj` pointing at the raw Tiled object for warps, chests, signs and saves: `beginContact` now stores the runtime object for every type, the same one `Map.objects` holds.
 

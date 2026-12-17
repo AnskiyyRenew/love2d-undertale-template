@@ -51,7 +51,7 @@ local BUTTONS_Y, BUTTONS_H = 240, 138
 local STATUS_LINE = { -46, -4, 14, 31 }
 
 function stat.Update(dt)
-    if (Char.controlling) then
+    if (Char.controlling and not Char.cutscene) then
         if (Controller.GetState("menu") == 1 and not stat._created) then
             stat._created = true
             Char.controlling = false

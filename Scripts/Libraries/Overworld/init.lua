@@ -387,7 +387,7 @@ function overworld.SetMusic(mpath)
 end
 
 local function interactionBlocked()
-    return dialog_just_closed or (not Char.controlling)
+    return dialog_just_closed or (not Char.controlling) or (Char.cutscene == true)
 end
 
 --- Interaction results for the object the player is touching. `id` nil matches
@@ -526,7 +526,7 @@ end
 --- Run every registration this frame. A callback that opens a dialog flips
 --- `Char.controlling`, which makes the remaining gated checks fail naturally.
 local function processInteracts()
-    if (not Char.controlling) then return end
+    if (not Char.controlling or Char.cutscene == true) then return end
 
     local snapshot = {}
     for i = 1, #overworld.interacts do
