@@ -20,6 +20,18 @@ local function find_layer_obj(name)
     return nil
 end
 
+--- Find a layer definition by its numeric layer value.
+---@param value number The numeric layer value to look for.
+---@return table|nil The first matching layer object, or nil.
+local function find_layer_by_value(value)
+    for _, layer in ipairs(layers.layers) do
+        if layer.layer == value then
+            return layer
+        end
+    end
+    return nil
+end
+
 --- Resolve a numeric layer, looking string names up via `find_layer_obj`.
 --- Unknown names warn and fall back to 0.
 ---@param v any The layer value (number or string).
@@ -198,6 +210,35 @@ local function wrap_layer(layer_obj)
 ---@return boolean
         is_active = function(self)
             return layer_obj._active
+        end,
+
+--- Replace this layer's draw step. `func` receives a `default_draw`
+--- callback and may call it, wrap it, or skip it to hide the layer.
+---@param func function|nil The wrapper, or nil to restore the default draw.
+        set_draw = function(self, func)
+            if (func ~= nil and type(func) ~= "function") then
+                error("Layers layer:set_draw expects a function or nil")
+            end
+            layer_obj._draw_hook = func
+        end,
+
+--- Return the draw wrapper installed with `set_draw`, or nil.
+---@return function|nil
+        get_draw = function(self)
+            return layer_obj._draw_hook
+        end,
+
+--- Set a shader applied while this layer draws; the previous shader is
+--- restored afterwards. Pass nil to clear it.
+---@param shader love.Shader|nil
+        set_shader = function(self, shader)
+            layer_obj._shader = shader
+        end,
+
+--- Return the shader applied to this layer, or nil.
+---@return love.Shader|nil
+        get_shader = function(self)
+            return layer_obj._shader
         end
     }
 end
@@ -231,6 +272,27 @@ function layers.get_layer(name)
     local layer_obj = find_layer_obj(name)
     if not layer_obj then return nil end
     return wrap_layer(layer_obj)
+end
+
+--- Return every registered layer as an interface sorted by layer value.
+---@return table[]
+function layers.get_layers()
+    local sorted = {}
+    for i, layer_obj in ipairs(layers.layers) do
+        sorted[i] = layer_obj
+    end
+    table.sort(sorted, function(a, b)
+        if a.layer ~= b.layer then
+            return a.layer < b.layer
+        end
+        return a._id < b._id
+    end)
+
+    local out = {}
+    for i, layer_obj in ipairs(sorted) do
+        out[i] = wrap_layer(layer_obj)
+    end
+    return out
 end
 
 --- Remove a layer by its name, destroying all its objects.
@@ -435,7 +497,7 @@ function layers.draw()
         layers.dirty = false
     end
 
-    for _, item in ipairs(layers.all_draws) do
+    local function draw_item(item)
         if item.type == "object" then
             if item.obj.Draw then
                 item.obj:Draw()
@@ -443,6 +505,50 @@ function layers.draw()
         else
             item.func()
         end
+    end
+
+    local function draw_range(first_index, last_index, layer_obj)
+        local shader = layer_obj and layer_obj._shader
+        local prev_shader = nil
+        if (shader) then
+            prev_shader = love.graphics.getShader()
+            love.graphics.setShader(shader)
+        end
+
+        for index = first_index, last_index do
+            draw_item(layers.all_draws[index])
+        end
+
+        if (shader) then
+            if (prev_shader) then
+                love.graphics.setShader(prev_shader)
+            else
+                love.graphics.setShader()
+            end
+        end
+    end
+
+    local all = layers.all_draws
+    local index = 1
+    while (index <= #all) do
+        local layer_value = all[index].layer
+        local last_index = index
+        while (last_index < #all and all[last_index + 1].layer == layer_value) do
+            last_index = last_index + 1
+        end
+
+        local layer_obj = find_layer_by_value(layer_value)
+        local function draw_this_layer()
+            draw_range(index, last_index, layer_obj)
+        end
+
+        local hook = layer_obj and layer_obj._draw_hook
+        if (hook) then
+            hook(draw_this_layer)
+        else
+            draw_this_layer()
+        end
+        index = last_index + 1
     end
 end
 

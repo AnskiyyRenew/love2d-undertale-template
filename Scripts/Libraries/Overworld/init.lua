@@ -632,7 +632,7 @@ function overworld.ChangeScene(scene, mark, direction)
 
     DATA.room = Scenes.name_current
     DATA.marker = (mark or 1)
-    DATA.direction = (direction or "down")
+    DATA.direction = direction
     DATA.savedpos = false
     Global.SetVariable("OVERWORLD_NOBODYCAME", false)
 end
@@ -815,6 +815,32 @@ blacktop.Step = function (self)
             Scenes.switchTo(overworld.target_scene)
         end
     end
+end
+
+--- Return one of Overworld's own Layers-system layers by name.
+---@param name string Layer name such as "Player" or "GUI".
+---@return table|nil
+function overworld.GetLayer(name)
+    return Layers.get_layer(name)
+end
+
+--- Return every Overworld Layers-system layer sorted by layer value.
+---@return table[]
+function overworld.GetLayers()
+    return Layers.get_layers()
+end
+
+--- Return one Tiled layer of the current map by name or 1-based index.
+---@param name string|integer Layer name or index from STI.
+---@return table|nil
+function overworld.GetMapLayer(name)
+    return overworld.map.GetTiledLayer(name)
+end
+
+--- Return every Tiled layer of the current map in draw order.
+---@return table[]
+function overworld.GetMapLayers()
+    return overworld.map.GetTiledLayers()
 end
 
 function overworld.Draw()

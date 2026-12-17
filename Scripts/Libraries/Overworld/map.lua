@@ -112,7 +112,7 @@ function layerHandlers.marks(layer)
         table.insert(objects, {
             x = (obj.x) * 2,
             y = (obj.y) * 2,
-            direction = obj.properties.direction or "right",
+            direction = obj.properties.direction,
             id = id,
             properties = obj.properties,
         })
@@ -600,6 +600,35 @@ function map.PrepareObject(entry, layer_name)
     return entry
 end
 
+---Resolve the facing on spawn: code-written `DATA.direction` first, then the
+---mark's Tiled direction, then "down".
+---@param mark table|nil
+---@return string
+local function resolve_direction(mark)
+    return DATA.direction or (mark and mark.direction) or "down"
+end
+
+--- Return one Tiled layer of the current map by name or 1-based index.
+---@param name string|integer Layer name or index from STI.
+---@return table|nil
+function map.GetTiledLayer(name)
+    if (not map._map) or (name == nil) then return nil end
+    if (type(name) ~= "string" and type(name) ~= "number") then return nil end
+    return map._map.layers[name]
+end
+
+--- Return every Tiled layer of the current map in draw order.
+---@return table[]
+function map.GetTiledLayers()
+    local list = {}
+    local current = map._map
+    if (not current) then return list end
+    for i, layer in ipairs(current.layers) do
+        list[i] = layer
+    end
+    return list
+end
+
 ---Load a map: place every object's physics body and place the player.
 ---@param lua_file string
 function map.Init(lua_file)
@@ -635,16 +664,16 @@ function map.Init(lua_file)
 
     local startMark = map.objects.marks[1]
     if (startMark) then
-        char.SetPosition(startMark.x, startMark.y, (startMark.direction or DATA.direction))
+        char.SetPosition(startMark.x, startMark.y, resolve_direction(startMark))
     end
 
     local realMark = Overworld.FindObject("mark", DATA.marker)
     if (realMark) then
-        char.SetPosition(realMark.x, realMark.y, (realMark.direction or DATA.direction))
+        char.SetPosition(realMark.x, realMark.y, resolve_direction(realMark))
     end
 
     if (DATA.savedpos) then
-        char.SetPosition(DATA.position[1], DATA.position[2], DATA.direction)
+        char.SetPosition(DATA.position[1], DATA.position[2], DATA.direction or "down")
         DATA.savedpos = false
     end
 
