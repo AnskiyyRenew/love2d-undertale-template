@@ -1,6 +1,7 @@
 local path = (...):match("(.-)[^%.]+$")
 local world = require(path .. "world")
 local char = require(path .. "char")
+local pushable = require(path .. "pushable")
 
 local map = {
     current = "",
@@ -17,6 +18,7 @@ local map = {
         signs = {},
         warps = {},
         chests = {},
+        push_barriers = {},
 
         unknowns = {}
     },
@@ -30,10 +32,24 @@ local debug_attris = {
     signs = {{0.4, 0, 1}, 0},
     warps = {{1, 0, 1}, 0},
     chests = {{1, 0.5, 0}, 0},
+    push_barriers = {{1, 0.65, 0.1}, 0},
     unknowns = {{0.5, 0, 0}, 0}
 }
 local obj_sprites = {}
 local sti = ImportFile("STI")
+
+pushable.add_sprite = function (sprite)
+    table.insert(obj_sprites, sprite)
+end
+
+pushable.remove_sprite = function (sprite)
+    for i = #obj_sprites, 1, -1 do
+        if (obj_sprites[i] == sprite) then
+            table.remove(obj_sprites, i)
+            return
+        end
+    end
+end
 
 --- Rotate a point around the origin by the given angle.
 ---@param px number
@@ -187,106 +203,123 @@ function layerHandlers.warps(layer)
     end
 end
 
-function layerHandlers.walls(layer)
-    local objects = map.objects.walls
+--- Whether a Tiled object is a bare point rather than a shape.
+---@param obj table Raw Tiled object.
+---@return boolean
+local function is_point_object(obj)
+    if (obj.shape == "point") then return true end
+    if (obj.polygon or obj.ellipse or obj.circle) then return false end
+    return ((obj.width or 0) <= 0) and ((obj.height or 0) <= 0)
+end
+
+--- Build one static solid runtime object (entry, body and fixture) from a Tiled
+--- object. A point expands to the axis-aligned tile cell it falls in.
+---@param obj table Raw Tiled object.
+---@param obj_type string Fixture user data type, "wall" or "push_barrier".
+---@return table entry
+local function build_static_entry(obj, obj_type)
     local scale = 2
     local wall_friction = 0.01
+    local props = obj.properties or {}
+    local id = props.id
+    local angle = math.rad(obj.rotation or 0)
+
+    local entry = {
+        x = (obj.x or 0) * scale,
+        y = (obj.y or 0) * scale,
+        width = (obj.width or 0) * scale,
+        height = (obj.height or 0) * scale,
+        id = id,
+        properties = props,
+        solid_shape = "rect",
+    }
+
+    local body
+    local shape
+
+    if (obj.polygon and #obj.polygon >= 3) then
+        local first = obj.polygon[1]
+        body = SE.physics.newBody(world.physics_world, first.x * scale, first.y * scale, "static")
+        local verts = {}
+        for _, p in ipairs(obj.polygon) do
+            table.insert(verts, (p.x - first.x) * scale)
+            table.insert(verts, (p.y - first.y) * scale)
+        end
+        shape = SE.physics.newPolygonShape(body, verts)
+        shape:setDensity(1)
+        shape:setFriction(wall_friction)
+        entry.solid_shape = "polygon"
+    elseif (obj.ellipse or obj.circle) then
+        local w = obj.width or (obj.radius and obj.radius * 2) or 0
+        local h = obj.height or (obj.radius and obj.radius * 2) or 0
+        local radius = math.min(w, h) / 2
+        local cx, cy = w / 2, h / 2
+        local rcx, rcy = rotatePoint(cx, cy, angle)
+        body = SE.physics.newBody(
+            world.physics_world,
+            ((obj.x or 0) + rcx) * scale,
+            ((obj.y or 0) + rcy) * scale,
+            "static"
+        )
+        body:setAngle(angle)
+        shape = SE.physics.newCircleShape(body, radius * scale)
+        shape:setDensity(1)
+        shape:setFriction(wall_friction)
+        entry.x = (obj.x or 0) * scale
+        entry.y = (obj.y or 0) * scale
+        entry.width = w * scale
+        entry.height = h * scale
+        entry.solid_shape = "ellipse"
+    else
+        local px, py = obj.x or 0, obj.y or 0
+        local w, h = obj.width or 0, obj.height or 0
+        local rotation = angle
+        if (is_point_object(obj)) then
+            local tw = (map._map and map._map.tilewidth) or 20
+            local th = (map._map and map._map.tileheight) or 20
+            px = math.floor(px / tw) * tw
+            py = math.floor(py / th) * th
+            w, h = tw, th
+            rotation = 0
+        end
+        local cx, cy = w / 2, h / 2
+        local rcx, rcy = rotatePoint(cx, cy, rotation)
+        body = SE.physics.newBody(world.physics_world, (px + rcx) * scale, (py + rcy) * scale, "static")
+        body:setAngle(rotation)
+        shape = SE.physics.newRectangleShape(body, w * scale, h * scale)
+        shape:setDensity(1)
+        shape:setFriction(wall_friction)
+        entry.x = px * scale
+        entry.y = py * scale
+        entry.width = w * scale
+        entry.height = h * scale
+    end
+
+    entry.body = body
+    entry.fixture = shape
+    shape:setUserData({ type = obj_type, id = id, object = entry })
+    return entry
+end
+
+function layerHandlers.walls(layer)
+    local objects = map.objects.walls
 
     for _, obj in ipairs(layer.objects) do
-        local rotDeg = obj.rotation or 0
-        local angle = math.rad(rotDeg)
+        table.insert(objects, build_static_entry(obj, "wall"))
+    end
+end
 
-        local bodyX_world, bodyY_world
-        local shape
+--- Invisible regions that stop pushable blocks only; the player walks through.
+function layerHandlers.push_barriers(layer)
+    local objects = map.objects.push_barriers
 
-        if (obj.polygon and #obj.polygon >= 3) then
-            -- STI's setObjectCoordinates already moved these vertices into map
-            -- space (layer offset plus rotation), so the body only needs to be
-            -- pinned to the first vertex and must not be rotated again.
-            local first = obj.polygon[1]
-            local body = SE.physics.newBody(
-                world.physics_world,
-                first.x * scale,
-                first.y * scale,
-                "static"
-            )
-
-            local verts = {}
-            for _, p in ipairs(obj.polygon) do
-                table.insert(verts, (p.x - first.x) * scale)
-                table.insert(verts, (p.y - first.y) * scale)
-            end
-
-            shape = SE.physics.newPolygonShape(body, verts)
-            shape:setDensity(1)
-            shape:setFriction(wall_friction)
-            shape:setUserData({ type = "wall", object = obj })
-
-            table.insert(objects, {
-                x = (obj.x) * 2,
-                y = (obj.y) * 2,
-                width = obj.width * 2,
-                height = obj.height * 2,
-                id = obj.properties.id,
-                properties = obj.properties,
-                body = body,
-                fixture = shape,
-            })
-
-        elseif obj.ellipse or obj.circle then
-            local w = obj.width or (obj.radius and obj.radius * 2) or 0
-            local h = obj.height or (obj.radius and obj.radius * 2) or 0
-            local radius = math.min(w, h) / 2
-
-            local cx, cy = w / 2, h / 2
-            local rcx, rcy = rotatePoint(cx, cy, angle)
-            bodyX_world = (obj.x + rcx) * scale
-            bodyY_world = (obj.y + rcy) * scale
-
-            local body = SE.physics.newBody(world.physics_world, bodyX_world, bodyY_world, "static")
-            body:setAngle(angle)
-
-            shape = SE.physics.newCircleShape(body, radius * scale)
-            shape:setDensity(1)
-            shape:setFriction(wall_friction)
-            shape:setUserData({ type = "wall", object = obj })
-
-            table.insert(objects, {
-                x = (obj.x) * 2,
-                y = (obj.y) * 2,
-                width = w * 2,
-                height = h * 2,
-                id = obj.properties.id,
-                properties = obj.properties,
-                body = body,
-                fixture = shape,
-            })
-
+    for _, obj in ipairs(layer.objects) do
+        if (is_point_object(obj)) then
+            print("[Overworld] WARNING: push_barriers ignores point objects; draw a shape instead.")
         else
-            local w, h = obj.width or 0, obj.height or 0
-            local cx, cy = w / 2, h / 2
-            local rcx, rcy = rotatePoint(cx, cy, angle)
-            bodyX_world = (obj.x + rcx) * scale
-            bodyY_world = (obj.y + rcy) * scale
-
-            local body = SE.physics.newBody(world.physics_world, bodyX_world, bodyY_world, "static")
-            body:setAngle(angle)
-
-            shape = SE.physics.newRectangleShape(body, w * scale, h * scale)
-            shape:setDensity(1)
-            shape:setFriction(wall_friction)
-            shape:setUserData({ type = "wall", object = obj })
-
-            table.insert(objects, {
-                x = (obj.x) * 2,
-                y = (obj.y) * 2,
-                width = w * 2,
-                height = h * 2,
-                id = obj.properties.id,
-                properties = obj.properties,
-                body = body,
-                fixture = shape,
-            })
+            local entry = build_static_entry(obj, "push_barrier")
+            entry.fixture:setFilterData(pushable.CATEGORY_BARRIER, pushable.MASK_BARRIER, 0)
+            table.insert(objects, entry)
         end
     end
 end
@@ -580,6 +613,54 @@ function object_methods:Disable()
     return self:SetEnabled(false)
 end
 
+--- Turn a wall into a pushable block, or back into a plain static wall.
+---@param enabled boolean
+---@param opts table|nil `sprite`, `dirs`, `step`, `duration`, `hold`, `can_push`, `can_enter`, `on_push`, `on_arrive`, `on_blocked`, `on_bump`.
+---@return table self
+function object_methods:SetPushable(enabled, opts)
+    if (enabled == false) then
+        pushable.Disable(self)
+    else
+        local unit = ((map._map and map._map.tilewidth) or 20) * 2
+        pushable.Enable(self, opts, unit)
+    end
+    return self
+end
+
+--- Whether this object is currently a pushable block.
+---@return boolean
+function object_methods:IsPushable()
+    return pushable.IsPushable(self)
+end
+
+--- Whether this block is sliding between cells right now.
+---@return boolean
+function object_methods:IsMoving()
+    return pushable.IsMoving(self)
+end
+
+--- Slide a pushable block from script, ignoring `can_push` and `dirs`.
+---@param dir string `"up"`, `"down"`, `"left"` or `"right"`.
+---@param cells integer|nil Cells to slide, one when omitted.
+---@return boolean started
+function object_methods:Push(dir, cells)
+    return pushable.Push(self, dir, cells)
+end
+
+--- Grid cell of the object's top-left corner.
+---@return integer
+---@return integer
+function object_methods:GetCell()
+    return pushable.GetCell(self)
+end
+
+--- Whether the block sits on a trigger rect or covers a mark point.
+---@param target table Runtime object such as a trigger, mark or wall entry.
+---@return boolean
+function object_methods:IsOn(target)
+    return pushable.IsOn(self, target)
+end
+
 --- Give one runtime object its type name, its default state and the object
 --- methods. Every entry a layer handler produces goes through here; a custom
 --- handler that builds entries outside the usual bucket can call it itself.
@@ -687,6 +768,7 @@ function map.Update(dt)
 
     world.Update(dt)
     char.Update(dt)
+    pushable.Update(dt, char)
 
     if (char.currentSprite and Overworld.follow_player) then
         Camera:setPosition(char.currentSprite.x, char.currentSprite.y)
@@ -712,6 +794,7 @@ end
 
 ---Clean up all map objects, physics bodies and external draws.
 function map.Destroy()
+    pushable.Destroy()
     resetObjects(map.objects)
     for _, t in pairs(map.debug_objects) do
         for i = #t, 1, -1 do

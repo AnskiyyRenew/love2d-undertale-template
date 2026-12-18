@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="30" height="20" tilewidth="20" tileheight="20" infinite="1" nextlayerid="6" nextobjectid="23">
+ <editorsettings>
+  <export target="../test_pushable.lua" format="lua"/>
+ </editorsettings>
+ <tileset firstgid="1" name="ruins" tilewidth="20" tileheight="20" tilecount="72" columns="8">
+  <image source="../images/unnamed_3482.png" width="160" height="180"/>
+ </tileset>
+ <layer id="1" name="图块层 1" width="30" height="20">
+  <data encoding="csv">
+   <chunk x="0" y="0" width="16" height="16">
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,17,17,17,17,17,17,17,17,17,17,17,17,17,17,0,
+0,17,17,17,17,17,17,17,17,17,17,17,17,17,17,0,
+0,17,17,17,9,9,9,9,9,9,9,9,9,17,17,0,
+0,17,17,17,17,17,17,17,17,9,9,9,9,17,17,0,
+0,17,17,17,17,17,17,17,17,17,17,17,9,17,17,0,
+0,17,17,17,17,17,17,17,17,17,17,17,9,17,17,0,
+0,17,17,17,17,17,17,17,17,17,17,17,9,17,17,0,
+0,17,17,17,17,17,17,17,17,17,17,17,17,17,17,0,
+0,0,0,0,0,0,0,17,17,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+</chunk>
+  </data>
+ </layer>
+ <objectgroup id="2" name="marks">
+  <object id="1" x="40" y="120">
+   <point/>
+  </object>
+ </objectgroup>
+ <objectgroup color="#55ffff" id="3" name="walls">
+  <object id="13" x="100" y="110.5">
+   <properties>
+    <property name="id" type="int" value="1"/>
+   </properties>
+   <point/>
+  </object>
+  <object id="15" x="20" y="220" width="120" height="20"/>
+  <object id="16" x="180" y="220" width="120" height="20"/>
+  <object id="17" x="140" y="240" width="40" height="20"/>
+  <object id="18" x="0" y="60" width="20" height="160"/>
+  <object id="19" x="20" y="40" width="280" height="20"/>
+  <object id="20" x="300" y="60" width="20" height="160"/>
+ </objectgroup>
+ <objectgroup color="#55ff00" id="5" name="triggers">
+  <object id="14" x="243" y="183" width="14" height="14">
+   <properties>
+    <property name="id" type="int" value="1"/>
+   </properties>
+  </object>
+ </objectgroup>
+ <objectgroup color="#ffaa7f" id="4" name="push_barriers">
+  <object id="7" x="80" y="80" width="180" height="20"/>
+  <object id="9" x="60" y="100" width="20" height="20"/>
+  <object id="10" x="220" y="140" width="20" height="60"/>
+  <object id="11" x="260" y="100" width="20" height="100"/>
+  <object id="12" x="240" y="200" width="20" height="20"/>
+  <object id="21" x="80" y="120" width="100" height="20"/>
+  <object id="22" x="180" y="140" width="40" height="20"/>
+ </objectgroup>
+</map>

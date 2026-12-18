@@ -171,6 +171,21 @@ local overworld = {
 
 local dialog_just_closed = false
 local dialog_lock_pending = false
+
+local ALIGN_X_VALUES = { left = true, center = true, right = true }
+local ALIGN_Y_VALUES = { top = true, center = true, bottom = true }
+local map_align_x = nil
+local map_align_y = nil
+
+--- Pick a valid alignment name, falling back to "center".
+---@param value any
+---@param allowed table<string, boolean>
+---@param fallback string
+---@return string
+local function resolve_align(value, allowed, fallback)
+    if (type(value) == "string" and allowed[value]) then return value end
+    return fallback
+end
 function overworld.JustOnDialog()
     dialog_just_closed = true
     dialog_lock_pending = true
@@ -227,6 +242,9 @@ function overworld.AutoCameraBounds()
 
     local tw = m.tilewidth
     local th = m.tileheight
+    local props = m.properties or {}
+    local align_x = resolve_align(map_align_x or props.align_x, ALIGN_X_VALUES, "center")
+    local align_y = resolve_align(map_align_y or props.align_y, ALIGN_Y_VALUES, "center")
 
     local min_px_x, min_px_y, max_px_x, max_px_y
     local function union(x0, y0, x1, y1)
@@ -240,39 +258,51 @@ function overworld.AutoCameraBounds()
         end
     end
 
+    local function union_image_layer(layer)
+        local image = layer.image
+        if (type(image) == "string" or not image or not image.getDimensions) then return end
+        local iw, ih = image:getDimensions()
+        local lx, ly = layer.x or 0, layer.y or 0
+        union(lx, ly, lx + iw, ly + ih)
+    end
+
     for _, layer in ipairs(m.layers) do
-        if (layer.type == "tilelayer" and layer.visible ~= false) then
-            if (layer.chunks) then
-                for _, chunk in ipairs(layer.chunks) do
-                    if (chunk.data) then
-                        for cy = 1, chunk.height do
-                            for cx = 1, chunk.width do
-                                local tile = chunk.data[cy] and chunk.data[cy][cx]
-                                if (tile) then
-                                    union(
-                                        (chunk.x + cx - 1) * tw,
-                                        (chunk.y + cy - 1) * th,
-                                        (chunk.x + cx)     * tw,
-                                        (chunk.y + cy)     * th
-                                    )
+        if (layer.visible ~= false) then
+            if (layer.type == "imagelayer") then
+                union_image_layer(layer)
+            elseif (layer.type == "tilelayer") then
+                if (layer.chunks) then
+                    for _, chunk in ipairs(layer.chunks) do
+                        if (chunk.data) then
+                            for cy = 1, chunk.height do
+                                for cx = 1, chunk.width do
+                                    local tile = chunk.data[cy] and chunk.data[cy][cx]
+                                    if (tile) then
+                                        union(
+                                            (chunk.x + cx - 1) * tw,
+                                            (chunk.y + cy - 1) * th,
+                                            (chunk.x + cx)     * tw,
+                                            (chunk.y + cy)     * th
+                                        )
+                                    end
                                 end
                             end
                         end
                     end
-                end
-            else
-                local ox = layer.x or 0
-                local oy = layer.y or 0
-                for ly = 1, layer.height do
-                    for lx = 1, layer.width do
-                        local tile = layer.data and layer.data[ly] and layer.data[ly][lx]
-                        if (tile) then
-                            union(
-                                ox + (lx - 1) * tw,
-                                oy + (ly - 1) * th,
-                                ox + lx * tw,
-                                oy + ly * th
-                            )
+                else
+                    local ox = layer.x or 0
+                    local oy = layer.y or 0
+                    for ly = 1, layer.height do
+                        for lx = 1, layer.width do
+                            local tile = layer.data and layer.data[ly] and layer.data[ly][lx]
+                            if (tile) then
+                                union(
+                                    ox + (lx - 1) * tw,
+                                    oy + (ly - 1) * th,
+                                    ox + lx * tw,
+                                    oy + ly * th
+                                )
+                            end
                         end
                     end
                 end
@@ -296,6 +326,12 @@ function overworld.AutoCameraBounds()
     if ((sx_r - sx_l) >= view_w) then
         min_x = sx_l + hw
         max_x = sx_r - hw
+    elseif (align_x == "left") then
+        min_x = sx_l + hw
+        max_x = min_x
+    elseif (align_x == "right") then
+        max_x = sx_r - hw
+        min_x = max_x
     else
         min_x = (sx_l + sx_r) * 0.5
         max_x = min_x
@@ -305,12 +341,36 @@ function overworld.AutoCameraBounds()
     if ((sy_b - sy_t) >= view_h) then
         min_y = sy_t + hh
         max_y = sy_b - hh
+    elseif (align_y == "top") then
+        min_y = sy_t + hh
+        max_y = min_y
+    elseif (align_y == "bottom") then
+        max_y = sy_b - hh
+        min_y = max_y
     else
         min_y = (sy_t + sy_b) * 0.5
         max_y = min_y
     end
 
     Camera:setBounds(min_x, min_y, max_x, max_y)
+end
+
+--- Pin where a map smaller than the 16x12 viewport sits on screen. Only the
+--- axes the map is smaller on use the setting; larger axes still scroll.
+---@param horizontal string|nil `"left"`, `"center"` (default) or `"right"`.
+---@param vertical string|nil `"top"`, `"center"` (default) or `"bottom"`.
+function overworld.SetMapAlign(horizontal, vertical)
+    if (horizontal ~= nil and not ALIGN_X_VALUES[horizontal]) then
+        print("[Overworld] WARNING: invalid map align_x '" .. tostring(horizontal) .. "'; using center.")
+    end
+    if (vertical ~= nil and not ALIGN_Y_VALUES[vertical]) then
+        print("[Overworld] WARNING: invalid map align_y '" .. tostring(vertical) .. "'; using center.")
+    end
+    map_align_x = resolve_align(horizontal or "center", ALIGN_X_VALUES, "center")
+    map_align_y = resolve_align(vertical or "center", ALIGN_Y_VALUES, "center")
+    if (overworld.map and overworld.map._map) then
+        overworld.AutoCameraBounds()
+    end
 end
 
 --- Resolve a map path, Game area first: a copy at "Game/<path>" wins.
@@ -336,6 +396,8 @@ end
 
 function overworld.Init(lua_file)
     overworld.ClearInteracts()
+    map_align_x = nil
+    map_align_y = nil
     overworld.map.Init(lua_file)
     overworld.AutoCameraBounds()
 end
