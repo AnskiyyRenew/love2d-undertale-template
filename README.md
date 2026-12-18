@@ -37,8 +37,6 @@ Upgrading takes three steps:
 2. Copy your `Game/` folder over the `Game/` folder of the fresh copy.
 3. Run it.
 
-Souls, animations, waves, encounters, maps, sprites, music, text and hacks all travel in that one folder, so there's nothing to diff or re-apply.
-
 > This holds only while your changes stay on the Game side. Edits made directly to any file listed above count as engine changes and won't be carried over.
 
 ### Documentation
@@ -49,7 +47,7 @@ The docs are authored in a separate repository and published as a site. A static
 - **Online:** https://anskiyyrenew.github.io/SoulEngine-Documentation/
 - **Offline:** open `Documentation/index.html` (English) or `Documentation/zh_CN/index.html` (简体中文) in a browser. No server or network needed.
 
-> `Documentation/` is a generated copy of the offline build — don't edit it by hand. Source lives in the docs repository; re-export and replace the whole folder when the docs change.
+> `Documentation/` is a generated copy of the offline build. Source lives in the docs repository; re-export and replace the whole folder when the docs change.
 
 ### Getting started
 
@@ -93,11 +91,11 @@ Libraries this template uses:
 
 `SoulEngine` 是一个基于 LOVE2D 的模板与框架，用来开发受 [UNDERTALE](https://undertale.com/) 启发的游戏。除了战斗画面，它还覆盖了同人游戏需要的其他部分：大地图、对话、Tiled 房间、本地化、调试与打包。
 
-[Create Your Frisk](https://github.com/RhenaudTheLukark/CreateYourFrisk) 是主要的影响来源，本项目的目录结构与工作流都参照了它。
+[Create Your Frisk](https://github.com/RhenaudTheLukark/CreateYourFrisk) 是主要的影响来源，本项目的目录结构与工作流都参照了这个项目。
 
 ### 包含内容
 
-七个方面，每块都接好了线并附带可运行的示例。
+七个方面，附带可运行的示例：
 
 - **战斗系统** FIGHT / ACT / ITEM / MERCY 流程、敌人与玩家定义、攻击时机、命中 / 未命中 / 逃跑逻辑、自定义波次与波次模板，内置骨头与 Gaster Blaster。
 - **大地图** 基于 Tiled 的房间地图、玩家移动与相机跟随、碰撞与触发区、告示牌、宝箱、存档点、传送门、脚本化交互，以及可交接到战斗场景的随机遇敌。
@@ -105,23 +103,21 @@ Libraries this template uses:
 - **着色器、音频与 GUI** 屏幕着色器、多通道渲染、遮罩与模板；带循环点与音量 / 音调过渡的声音与音乐播放；按钮、滑块、文本输入框、面板、窗口、下拉框。
 - **工具与工作流** 可读崩溃报告的自定义错误屏、区分开发 / 发布模式的 `_RELEASED` 开关、快速场景重置 / 重载快捷键、随附的打包工具（`.love` / Windows exe / Android / love.js）、一键安装运行环境的脚本，以及 `Tools/` 下的 Tkinter 本地化编辑器与中英双语示例。另附示例场景、波次与地图。
 - **API 与网络** GameJolt API（认证、奖杯、会话、数据存储、分数与排行榜）、基于 discord-rpc 的 Discord Rich Presence、用于多人联机实验的 `sock.lua`、Windows 专用工具（窗口操作、截图、系统对话框）。
-- **引擎升级** 你写的东西全在一个 `Game/` 文件夹里，换新版本引擎时复制覆盖即可，不用做合并。
+- **引擎升级** 游玩相关内容全部位于 `Game/` 文件夹里，换新版本引擎时复制覆盖即可。
 
 ### 引擎升级
 
-引擎侧的文件是 `main.lua`、`conf.lua`、`Scripts/`、`Resources/`、根目录下的 `Localization/` 与 `conf_pure.lua`，以及根目录 `Maps/` 里的示例地图，一般不需要改。放进 `Game/` 的内容会被优先读取，更深的改动通过 `Game/Hacks/` 或 `Game/Overrides.lua` 处理，不用动引擎文件。
+引擎侧的文件是 `main.lua`、`conf.lua`、`Scripts/`、`Resources/`、根目录下的 `Localization/` 与 `conf_pure.lua`，以及根目录 `Maps/` 里的示例地图，一般无需修改。放进 `Game/` 的内容会被优先读取，更深的改动通过 `Game/Hacks/` 或 `Game/Overrides.lua` 处理，无需修改引擎文件。
 
-`Game/` 装着整个游戏：`Animations/`、`Attacks/`、`Encounter/`、`Hacks/`、`Localization/`、`Logics/`、`Maps/`、`Resources/`、`Scenes/`、`Souls/`、`Waves/`，以及 `Overrides.lua` 与 `conf_pure.lua`。
+`Game/` 为整个游戏：`Animations/`、`Attacks/`、`Encounter/`、`Hacks/`、`Localization/`、`Logics/`、`Maps/`、`Resources/`、`Scenes/`、`Souls/`、`Waves/`，以及 `Overrides.lua` 与 `conf_pure.lua`。
 
-升级就三步：
+升级引擎只需三步：
 
 1. 下载新版本引擎。
-2. 把你的 `Game/` 文件夹复制到新副本里，覆盖同名文件夹。
+2. 将你的 `Game/` 文件夹复制到新副本里，覆盖同名文件夹。
 3. 运行。
 
-灵魂、动画、波次、遭遇、地图、贴图、音乐、文本和 hack 全都在这个文件夹里，没有要 diff 的文件，也不用重新挂一遍覆盖。
-
-> 前提是改动都留在 Game 侧。直接改过上面列出的文件属于引擎改动，不会被带走。
+> 前提是改动都留在 Game 侧。直接修改上面列出的文件属于引擎改动。
 
 ### 文档
 
@@ -131,7 +127,7 @@ Libraries this template uses:
 - **在线：** https://anskiyyrenew.github.io/SoulEngine-Documentation/
 - **离线：** 用浏览器打开 `Documentation/index.html`（英文）或 `Documentation/zh_CN/index.html`（简体中文），不需要起服务或联网。
 
-> `Documentation/` 是离线构建的产物副本，不要手改。源在文档仓库里，文档更新后重新导出、整目录替换即可。
+> `Documentation/` 是离线构建的产物副本。源在文档仓库里，欢迎修改提出PR。
 
 ### 快速开始
 
