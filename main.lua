@@ -116,6 +116,15 @@ Hack.Load()
 local frameTime = 1 / Global.GetVariable("FPS")
 local startTime = SE.timer.getTime()
 
+-- Fixed simulation step used while UseRealTime(dt) is on: gameplay advances in
+-- 1/60 s ticks whatever the render rate is, so hard-coded per-frame values like
+-- "x = x + 2" keep their authored 60 fps speed. Real frame time is accumulated
+-- into whole ticks; MAX_TICKS caps catch-up after a stall and the leftover time
+-- is dropped so the game slows down instead of spiralling.
+local FIXED_STEP = 1 / 60
+local MAX_TICKS = 5
+local accumulator = 0
+
 local scene_
 Scenes.switchTo(Global.GetVariable("FirstRoom"))
 
@@ -245,24 +254,40 @@ function love.load()
     end
 end
 
+-- One step of gameplay simulation: input polling, frame-based helpers (Tween,
+-- Sprites, Camera), the typers and the active scene. Inputs live here so edge
+-- states are read once per step; calling them per rendered frame would let two
+-- ticks in one frame both see the same just-pressed state. Typers also belong
+-- here because they read confirm / cancel edge states to advance and skip.
+local function simTick(step)
+    Joystick.Update()
+    Controller.Update()
+    Keyboard.Update()
+    VirtualKeyboard.Update()
+    Tween.Update(step)
+    Sprites.Update(step)
+    Typers.Update(step)
+    scene_ = Scenes.current
+    if (scene_.update and not scene_.pausing) then scene_.update(step) end
+    Camera:Update(step)
+end
+
 -- Per-frame update. A long stall (loading, window drag, breakpoint) is clamped
 -- so sprites cannot tunnel through walls or skip collision checks.
+-- UseRealTime(dt) picks the clock source. On: gameplay runs on fixed 1/60 s
+-- ticks fed from an accumulator, so 30, 60 or 240 rendered frames per second all
+-- play at the same speed. Off: each rendered frame is one simulation step and
+-- the speed follows the frame rate as before. Wall-clock systems (audio, border,
+-- memory guard, dev tools, network) always receive the real frame time.
 function love.update(dt)
     dt = math.min(dt, 1 / 20)
 
     Scenes.flushPendingSwitch()
 
-    -- Global systems first (border, input, tweens, sprites, audio, dev tools);
-    -- the scene and the camera come after.
+    -- Wall-clock systems first: they receive the real frame delta in both modes
+    -- and read no input state.
     Border.Update(dt)
     Guard.Update(dt)
-    Joystick.Update()
-    Controller.Update()
-    Keyboard.Update()
-    VirtualKeyboard.Update()
-    Tween.Update(dt)
-    Sprites.Update(dt)
-    Typers.Update(dt)
     Audio.Update(dt)
     if (Debugger and Debugger.Update) then Debugger.Update(dt) end
     if (DevTool and DevTool.Update) then DevTool.Update(dt) end
@@ -270,9 +295,21 @@ function love.update(dt)
     Gamejolt.update(dt)
     Discord.update(dt)
 
+    if (Sprites.IsRealTime()) then
+        accumulator = accumulator + dt
+        local ticks = 0
+        while (accumulator >= FIXED_STEP and ticks < MAX_TICKS) do
+            Scenes.flushPendingSwitch()
+            simTick(FIXED_STEP)
+            accumulator = accumulator - FIXED_STEP
+            ticks = ticks + 1
+        end
+        if (ticks == MAX_TICKS) then accumulator = 0 end
+    else
+        accumulator = 0
+        simTick(dt)
+    end
     scene_ = Scenes.current
-    if (scene_.update and not scene_.pausing) then scene_.update(dt) end
-    Camera:Update(dt)
 
     -- Software frame limiter: sleep the remaining budget, then spin until the
     -- frame time is spent, so the FPS setting wins over the monitor refresh rate.

@@ -15,9 +15,12 @@ Global.SetVariable("EnableFriskDance", false)
 Global.SetVariable("Language", "en")
 Global.SetVariable("Language", "zh_CN")
 
--- Timing: true makes souls integrate wall-clock time, so frame stutter does not
--- slow them down. The key literally contains "(dt)" - keep it verbatim.
-Global.SetVariable("UseRealTime(dt)", false)
+-- Timing: true locks gameplay to fixed 1/60 s ticks fed by an accumulator in
+-- main.lua, so 30/60/240 rendered fps all play at the same speed and per-frame
+-- values like "x = x + 2" keep their 60 fps pace without any edit; false runs
+-- one simulation step per rendered frame, so speed follows the frame rate.
+-- The key literally contains "(dt)" - keep it verbatim.
+Global.SetVariable("UseRealTime(dt)", true)
 
 -- Rendering: ScreenShaders is a list of shaders run over the canvas every frame
 -- (empty means none); FPS caps the software frame limiter in main.lua.
