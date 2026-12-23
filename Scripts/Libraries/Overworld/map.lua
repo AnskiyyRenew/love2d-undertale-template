@@ -767,6 +767,9 @@ function map.Update(dt)
     end
 
     world.Update(dt)
+    if (char.UpdateSequence) then
+        char.UpdateSequence(dt)
+    end
     char.Update(dt)
     pushable.Update(dt, char)
 
@@ -796,6 +799,7 @@ end
 function map.Destroy()
     pushable.Destroy()
     resetObjects(map.objects)
+    world.ClearContacts()
     for _, t in pairs(map.debug_objects) do
         for i = #t, 1, -1 do
             t[i] = nil

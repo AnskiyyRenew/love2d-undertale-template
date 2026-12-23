@@ -102,6 +102,50 @@ local function _playSound(name)
     end
 end
 
+---Visible length of a 2D bone: body plus both cap heights.
+---@param bone table
+---@return number
+local function _totalLength(bone)
+    local head = bone._head
+    local tail = bone._tail
+    return math.abs(bone.length or 0)
+        + ((head and head.height) or 0)
+        + ((tail and tail.height) or 0)
+end
+
+---Body-centre offset from the anchor along the bone (toward the head).
+---0 = head tip, 1 = tail tip; handles unequal cap heights too.
+---@param bone table
+---@return number
+local function _pivotAlong(bone)
+    local length = math.abs(bone.length or 0)
+    local head_h = (bone._head and bone._head.height) or 0
+    local tail_h = (bone._tail and bone._tail.height) or 0
+    local total = length + head_h + tail_h
+    return (bone.ypivot or 0.5) * total - (length * 0.5 + head_h)
+end
+
+---Anchor-to-body-centre offset and composite AABB half extents.
+---@param bone table
+---@return number
+---@return number
+---@return number
+---@return number
+local function _boneLayout(bone)
+    local rad = math.rad(bone.rotation or 0)
+    local s, c = math.sin(rad), math.cos(rad)
+    local width = bone.width or 10
+    local offL = _pivotAlong(bone)
+    local offS = ((bone.xpivot or 0.5) - 0.5) * width
+    local half_l = _totalLength(bone) * 0.5
+    local half_w = width * 0.5
+    local dx = offL * s + offS * c
+    local dy = -offL * c + offS * s
+    local half_x = math.abs(half_l * s) + math.abs(half_w * c)
+    local half_y = math.abs(half_l * c) + math.abs(half_w * s)
+    return dx, dy, half_x, half_y
+end
+
 function bones.New2D(whose, length, position, angle, velocity)
     local bone = {}
 
@@ -221,33 +265,26 @@ function bones.New2D(whose, length, position, angle, velocity)
         if self._tail then self._tail:SetStencils(stencils) end
     end
 
---- Pivot-aware edge offset: the anchor sits `offL` from the bone's centre
---- along its length (toward the head = positive) and is re-centred so the
---- bone stays flush against the arena edge. These To* helpers assume a
---- straight (0/90 deg) bone, so only ypivot matters here.
----@param bone table
-    local function _pivotAlong(bone)
-        return (bone.ypivot - 0.5) * bone.length
-    end
-
+--- Stick the bone flush against an arena edge using the composite AABB
+--- (body plus both caps), honouring the current rotation and both pivots.
     function bone:ToDown(arena)
-        local offL = _pivotAlong(self)
-        self.y = arena.y + arena.height / 2 - (self.length + 12) / 2 + offL
+        local _, dy, _, half_y = _boneLayout(self)
+        self.y = arena.y + arena.height / 2 - half_y - dy
     end
 
     function bone:ToUp(arena)
-        local offL = _pivotAlong(self)
-        self.y = arena.y - arena.height / 2 + (self.length + 12) / 2 + offL
+        local _, dy, _, half_y = _boneLayout(self)
+        self.y = arena.y - arena.height / 2 + half_y - dy
     end
 
     function bone:ToLeft(arena)
-        local offL = _pivotAlong(self)
-        self.x = arena.x - arena.width / 2 + (self.length + 12) / 2 + offL
+        local dx, _, half_x = _boneLayout(self)
+        self.x = arena.x - arena.width / 2 + half_x - dx
     end
 
     function bone:ToRight(arena)
-        local offL = _pivotAlong(self)
-        self.x = arena.x + arena.width / 2 - (self.length + 12) / 2 + offL
+        local dx, _, half_x = _boneLayout(self)
+        self.x = arena.x + arena.width / 2 - half_x - dx
     end
 
     function bone:SetMode(mode, color)
@@ -1007,22 +1044,12 @@ function bones.Update(dt)
             body.isBullet = b.isBullet
             tail.isBullet = b.isBullet
 
-            body.yscale = b.length
+            local abs_length = math.abs(b.length)
+            body.yscale = abs_length
 
             local rad = math.rad(b.rotation)
             local s, c = math.sin(rad), math.cos(rad)
-            local width = b.width or 10
-            local offL = (b.ypivot - 0.5) * b.length
-            local offS = (b.xpivot - 0.5) * width
-
-            local total = b.length + (b._head.height or 0) + (b._tail.height or 0)
-            local half_l = total * 0.5
-            local half_w = (b.width or 10) * 0.5
-            local half_x = math.abs(half_l * s) + math.abs(half_w * c)
-            local half_y = math.abs(half_l * c) + math.abs(half_w * s)
-
-            local dx = offL * s + offS * c
-            local dy = -offL * c + offS * s
+            local dx, dy, half_x, half_y = _boneLayout(b)
 
             local ax, ay = b.x, b.y
             if (Sprites.pixel_snap) then
@@ -1034,7 +1061,6 @@ function bones.Update(dt)
             local by = ay + dy
 
             body:MoveTo(bx, by)
-            local abs_length = math.abs(b.length)
             head:MoveTo(
                 bx + abs_length / 2 * s,
                 by - abs_length / 2 * c

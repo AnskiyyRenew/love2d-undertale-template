@@ -18,6 +18,22 @@ local function skip_tag(text, index)
     return close + 1
 end
 
+--- A Latin word begins at `index` when the previous byte is absent, whitespace,
+--- a closed `[tag]`, or a trailing multi-byte byte (so Latin after CJK starts a
+--- word).
+---@param text string
+---@param index number
+---@return boolean
+local function is_word_start(text, index)
+    if (index <= 1) then return true end
+
+    local prev = text:sub(index - 1, index - 1)
+    local value = string.byte(prev)
+    if (not value or value > 127) then return true end
+    if (prev == " " or prev == "\n" or prev == "\t" or prev == "]") then return true end
+    return false
+end
+
 ---@class Typers.ETextModule
 ---@field insts table Instance list owned by the module.
 local typers = {
@@ -567,6 +583,10 @@ function typers.New(text, position, layer, size, mode)
     typer.mode = mode or "manual"
     typer.pending_next = false
     typer.bubble = nil
+    typer.paused = false
+    typer._paused_advance = false
+    typer._onCompleteList = {}
+    typer._complete_fired = false
 
     function typer:ShowBubble(dir, pos)
         if (not typer.bubble) then
@@ -628,6 +648,45 @@ function typers.New(text, position, layer, size, mode)
         typer.time = 0
         typer.waittime = 0
         typer.pending_next = false
+        typer.paused = false
+        typer._paused_advance = false
+        typer._complete_fired = false
+    end
+
+--- Pause typing, skipping and advancing; the current line stays on screen.
+---@return table self
+    function typer:Pause()
+        typer.paused = true
+        typer.skip.skipping = false
+        return typer
+    end
+
+--- Resume a paused typewriter. A confirm pressed while the current line was
+--- already fully typed advances that line on resume.
+---@return table self
+    function typer:Resume()
+        if (not typer.paused) then return typer end
+        typer.paused = false
+        if (typer._paused_advance) then
+            typer._paused_advance = false
+            typer.pending_next = true
+        end
+        return typer
+    end
+
+---@return boolean
+    function typer:IsPaused()
+        return typer.paused == true
+    end
+
+--- Register a callback fired once when the typewriter finishes or is destroyed.
+---@param fn function
+---@return table self
+    function typer:OnComplete(fn)
+        if (type(fn) == "function") then
+            table.insert(typer._onCompleteList, fn)
+        end
+        return typer
     end
 
 --- Pixel width of the widest line typed out so far, ignoring `typer.x`.
@@ -774,8 +833,19 @@ function typers.New(text, position, layer, size, mode)
             end
         end
 
-        if (typer._onComplete and type(typer._onComplete) == "function") then
-            typer._onComplete()
+        if (not typer._complete_fired) then
+            typer._complete_fired = true
+            if (typer._onComplete and type(typer._onComplete) == "function") then
+                typer._onComplete()
+            end
+            local callbacks = typer._onCompleteList
+            typer._onCompleteList = {}
+            for i = 1, #callbacks do
+                local ok, err = pcall(callbacks[i])
+                if (not ok) then
+                    print("[EText] completion callback error: " .. tostring(err))
+                end
+            end
         end
     end
 
@@ -784,6 +854,16 @@ function typers.New(text, position, layer, size, mode)
     end
 
     function typer:Update(dt)
+        if (typer.paused) then
+            local idx = typer.sentence_index
+            if (idx <= #typer.texts) then
+                local sentence = typer.texts[idx]
+                if (Controller.GetState("confirm") == 1 and typer.counter > #sentence) then
+                    typer._paused_advance = true
+                end
+            end
+            return
+        end
         typer.time = typer.time + dt
 
         if (typer.mode ~= "none" and Controller.GetState("cancel") == 1 and typer.skip.canskip and typer.sentence_index <= #typer.texts) then
@@ -839,7 +919,7 @@ function typers.New(text, position, layer, size, mode)
                         typer.effect = {}
 
                     elseif (temp_char == " " or temp_char == "\n" or temp_char == "\t") then
-                        local is_star_padding_space = typer.has_star_prefix and counter == 2 and temp_char == " "
+                        local is_star_padding_space = typer.has_star_prefix and typer.letter_count <= 1 and temp_char == " "
                         counter = counter + 1
                         local row = wrap.line_height(typer, getFont)
                         local indent = wrap.hanging_indent(typer, getFont)
@@ -883,12 +963,25 @@ function typers.New(text, position, layer, size, mode)
                         char_length = charlen(byte)
                         char = sentence:sub(counter, counter + char_length - 1)
 
-                        if (typer.auto_wrap) then
+                        local at_star_prefix = typer.has_star_prefix and typer.letter_count <= 1
+                        if (typer.auto_wrap and not at_star_prefix) then
                             local max_width = (typer.size and typer.size[1]) or 640
                             local indent = wrap.hanging_indent(typer, getFont)
-                            if (max_width > 0 and typer.pos.offset[1] > indent and typer.pos.offset[1] + wrap.advance(typer, char, getFont) > max_width) then
-                                typer.pos.offset[1] = indent
-                                typer.pos.offset[2] = typer.pos.offset[2] + wrap.line_height(typer, getFont)
+                            local row = wrap.line_height(typer, getFont)
+                            local wrapped = false
+                            if (max_width > 0 and typer.pos.offset[1] > indent) then
+                                if (not wrap.is_wide(char) and is_word_start(sentence, counter)) then
+                                    local word_width = wrap.word_width(typer, sentence, counter, getFont, STOPS, skip_tag)
+                                    if (word_width > 0 and typer.pos.offset[1] + word_width > max_width) then
+                                        typer.pos.offset[1] = indent
+                                        typer.pos.offset[2] = typer.pos.offset[2] + row
+                                        wrapped = true
+                                    end
+                                end
+                                if (not wrapped and typer.pos.offset[1] + wrap.advance(typer, char, getFont) > max_width) then
+                                    typer.pos.offset[1] = indent
+                                    typer.pos.offset[2] = typer.pos.offset[2] + row
+                                end
                             end
                         end
 

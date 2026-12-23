@@ -1,6 +1,8 @@
 --- Pushable overworld walls: a grid block the player can shove one cell at a time
 --- and scripts can slide, with push-only barriers that stop nothing else.
 ---@class PushableModule
+local path = (...):match("(.-)[^%.]+$")
+local playerChar = require(path .. "char")
 local pushable = {}
 
 pushable.CATEGORY_BARRIER = 2
@@ -212,8 +214,9 @@ local function begin_cell(entry, state, dir, cells_left, from_walk)
     local to_y = entry.y + dy * state.step
     if (rect_blocked(entry, to_x, to_y)) then return false end
     local speed = state.speed
-    if (from_walk and state.repeat_push and speed > PLAYER_SPEED) then
-        speed = PLAYER_SPEED
+    local speed_cap = playerChar.walk_speed or PLAYER_SPEED
+    if (from_walk and state.repeat_push and speed > speed_cap) then
+        speed = speed_cap
     end
     state.slide = {
         dir = dir,
@@ -297,19 +300,25 @@ touching_face = function (entry, player_body, dir, eps)
     local left, right = bx - hw, bx + hw
     local top, bottom = by - hh, by + hh
     local px, py = player_body:getX(), player_body:getY()
+    local half_w, half_h = PLAYER_HALF_W, PLAYER_HALF_H
+    local l, t, r, b = playerChar.GetBox(0, 0)
+    if (l and t and r and b) then
+        half_w = (r - l) * 0.5
+        half_h = (b - t) * 0.5
+    end
 
     if (dir == "right") then
-        return math.abs((px + PLAYER_HALF_W) - left) <= eps
-            and (py + PLAYER_HALF_H) > top and (py - PLAYER_HALF_H) < bottom
+        return math.abs((px + half_w) - left) <= eps
+            and (py + half_h) > top and (py - half_h) < bottom
     elseif (dir == "left") then
-        return math.abs((px - PLAYER_HALF_W) - right) <= eps
-            and (py + PLAYER_HALF_H) > top and (py - PLAYER_HALF_H) < bottom
+        return math.abs((px - half_w) - right) <= eps
+            and (py + half_h) > top and (py - half_h) < bottom
     elseif (dir == "down") then
-        return math.abs((py + PLAYER_HALF_H) - top) <= eps
-            and (px + PLAYER_HALF_W) > left and (px - PLAYER_HALF_W) < right
+        return math.abs((py + half_h) - top) <= eps
+            and (px + half_w) > left and (px - half_w) < right
     end
-    return math.abs((py - PLAYER_HALF_H) - bottom) <= eps
-        and (px + PLAYER_HALF_W) > left and (px - PLAYER_HALF_W) < right
+    return math.abs((py - half_h) - bottom) <= eps
+        and (px + half_w) > left and (px - half_w) < right
 end
 
 --- Handle one walk-in push attempt in one direction.

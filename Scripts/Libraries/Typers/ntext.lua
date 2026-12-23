@@ -17,6 +17,22 @@ local function skip_marker(text, index)
     return nil
 end
 
+--- A Latin word begins at `index` when the previous byte is absent, whitespace,
+--- a marker, or a trailing multi-byte byte (so Latin after CJK starts a word).
+---@param text string
+---@param index number
+---@return boolean
+local function is_word_start(text, index)
+    if (index <= 1) then return true end
+
+    local prev = text:sub(index - 1, index - 1)
+    local value = string.byte(prev)
+    if (not value or value > 127) then return true end
+    if (prev == " " or prev == "\n" or prev == "\t") then return true end
+    if (prev == "&" or prev == "^") then return true end
+    return false
+end
+
 ---@class Typers.NTextModule
 ---@field insts table Instance list owned by the module.
 local typers = {
@@ -665,7 +681,7 @@ function typers.New(text, position, layer, size, opts, mode)
                         typer.scale = 1
                         typer.effect = {}
                     elseif (temp_char == " " or temp_char == "\n" or temp_char == "\t") then
-                        local is_star_padding_space = typer.has_star_prefix and counter == 2 and temp_char == " "
+                        local is_star_padding_space = typer.has_star_prefix and typer.letter_count <= 1 and temp_char == " "
                         counter = counter + 1
                         local row = wrap.line_height(typer, getFont)
                         local indent = wrap.hanging_indent(typer, getFont)
@@ -709,12 +725,25 @@ function typers.New(text, position, layer, size, opts, mode)
                         char_length = charlen(byte)
                         char = sentence:sub(counter, counter + char_length - 1)
 
-                        if (typer.auto_wrap) then
+                        local at_star_prefix = typer.has_star_prefix and typer.letter_count <= 1
+                        if (typer.auto_wrap and not at_star_prefix) then
                             local max_width = (typer.size and typer.size[1]) or 640
                             local indent = wrap.hanging_indent(typer, getFont)
-                            if (max_width > 0 and typer.pos.offset[1] > indent and typer.pos.offset[1] + wrap.advance(typer, char, getFont) > max_width) then
-                                typer.pos.offset[1] = indent
-                                typer.pos.offset[2] = typer.pos.offset[2] + wrap.line_height(typer, getFont)
+                            local row = wrap.line_height(typer, getFont)
+                            local wrapped = false
+                            if (max_width > 0 and typer.pos.offset[1] > indent) then
+                                if (not wrap.is_wide(char) and is_word_start(sentence, counter)) then
+                                    local word_width = wrap.word_width(typer, sentence, counter, getFont, STOPS, skip_marker)
+                                    if (word_width > 0 and typer.pos.offset[1] + word_width > max_width) then
+                                        typer.pos.offset[1] = indent
+                                        typer.pos.offset[2] = typer.pos.offset[2] + row
+                                        wrapped = true
+                                    end
+                                end
+                                if (not wrapped and typer.pos.offset[1] + wrap.advance(typer, char, getFont) > max_width) then
+                                    typer.pos.offset[1] = indent
+                                    typer.pos.offset[2] = typer.pos.offset[2] + row
+                                end
                             end
                         end
 

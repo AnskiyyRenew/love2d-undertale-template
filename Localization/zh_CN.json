@@ -71,6 +71,11 @@
   "VirtualKeyboard.export_failed": "导出失败",
   "VirtualKeyboard.import_failed": "导入失败",
   "VirtualKeyboard.failed": "操作失败",
+  "VirtualKeyboard.done": "完成",
+  "VirtualKeyboard.edit_hint": "拖动按键调整位置，点“完成”结束",
+  "VirtualKeyboard.delete_confirm_hint": "再点一次要删除的控件",
+  "VirtualKeyboard.reset_confirm": "确定重置布局？",
+  "VirtualKeyboard.reset_done": "已重置布局",
 
   "DevMode.Title": "开发者模式",
   "DevMode.Root.Game": "Game/Waves  游戏",

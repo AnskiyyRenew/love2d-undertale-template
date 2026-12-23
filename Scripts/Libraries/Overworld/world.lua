@@ -8,6 +8,63 @@ world.interactions = {
     touching = {},
 }
 
+world.contacts = {}
+
+--- Store a contact count keyed by the non-player fixture so one fixture pair
+--- maps to the runtime object its user data carries.
+---@param fixtureA love.Fixture
+---@param fixtureB love.Fixture
+---@param dataA table
+---@param dataB table
+---@return love.Fixture|nil other
+---@return table|nil other_data
+local function playerOther(fixtureA, fixtureB, dataA, dataB)
+    if (dataA.type == "oworld.char") then
+        return fixtureB, dataB
+    end
+    if (dataB.type == "oworld.char") then
+        return fixtureA, dataA
+    end
+    return nil, nil
+end
+
+---@param fixtureA love.Fixture
+---@param fixtureB love.Fixture
+---@param dataA table
+---@param dataB table
+local function trackBegin(fixtureA, fixtureB, dataA, dataB)
+    local other, other_data = playerOther(fixtureA, fixtureB, dataA, dataB)
+    if (not other) then return end
+
+    local entry = world.contacts[other]
+    if (entry) then
+        entry.count = entry.count + 1
+    else
+        world.contacts[other] = {fixture = other, data = other_data or {}, count = 1}
+    end
+end
+
+---@param fixtureA love.Fixture
+---@param fixtureB love.Fixture
+---@param dataA table
+---@param dataB table
+local function trackEnd(fixtureA, fixtureB, dataA, dataB)
+    local other = playerOther(fixtureA, fixtureB, dataA, dataB)
+    if (not other) then return end
+
+    local entry = world.contacts[other]
+    if (not entry) then return end
+    entry.count = entry.count - 1
+    if (entry.count <= 0) then
+        world.contacts[other] = nil
+    end
+end
+
+--- Drop every tracked player contact.
+function world.ClearContacts()
+    world.contacts = {}
+end
+
 --- Check whether one side of a contact is the player ("oworld.char") and the
 --- other side is the given object type.
 ---@param dataA table
@@ -86,6 +143,7 @@ local function beginContact(a, b)
     local fixtureA, fixtureB = a, b
     local dataA = fixtureA:getUserData() or {}
     local dataB = fixtureB:getUserData() or {}
+    trackBegin(fixtureA, fixtureB, dataA, dataB)
 
     local interactionTypes = {"warp", "chest", "sign", "save", "trigger"}
     for _, objType in ipairs(interactionTypes) do
@@ -103,6 +161,7 @@ local function endContact(a, b)
     if (not a or not b) then return end
     local dataA = a:getUserData() or {}
     local dataB = b:getUserData() or {}
+    trackEnd(a, b, dataA, dataB)
 
     local clearTypes = {"warp", "chest", "sign", "save", "trigger"}
     for _, objType in ipairs(clearTypes) do
@@ -115,6 +174,7 @@ end
 
 ---Create the physics world and register the collision callbacks.
 function world.Init()
+    world.contacts = {}
     if (world.physics_world and not world.physics_world:isDestroyed()) then
         return
     end
@@ -145,6 +205,7 @@ function world.Destroy()
         world.physics_world:destroy()
     end
     world.physics_world = nil
+    world.contacts = {}
 
     world.interactions = {
         can_interact = false,

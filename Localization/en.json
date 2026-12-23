@@ -74,6 +74,11 @@
   "VirtualKeyboard.export_failed": "Export failed",
   "VirtualKeyboard.import_failed": "Import failed",
   "VirtualKeyboard.failed": "Failed",
+  "VirtualKeyboard.done": "Done",
+  "VirtualKeyboard.edit_hint": "Drag controls to move. Tap DONE to finish.",
+  "VirtualKeyboard.delete_confirm_hint": "Tap it again to delete",
+  "VirtualKeyboard.reset_confirm": "Reset layout?",
+  "VirtualKeyboard.reset_done": "Layout reset",
 
   "DevMode.Title": "DEV MODE",
   "DevMode.Root.Game": "Game/Waves   game",

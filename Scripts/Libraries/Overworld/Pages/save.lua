@@ -31,7 +31,7 @@ function page.Show()
     choosing = 1
     saved = false
     just_on_dialog = true
-    Char.controlling = false
+    Char.Lock("save")
     page._active = true
     local _x, _y = GetRelativePos(320, 200)
     block:UpdatePos(_x, _y)
@@ -64,7 +64,7 @@ function page.Hide()
     block.white.color = {1, 1, 1}
     heart.alpha = 0
     Overworld.JustOnDialog()
-    Char.controlling = true
+    Char.Unlock("save")
 
     for i = #elements, 1, -1
     do

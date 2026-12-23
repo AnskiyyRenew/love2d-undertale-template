@@ -921,6 +921,8 @@
         
   
   
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 10.12h-6.78l2.74-2.82c-2.73-2.7-7.15-2.8-9.88-.1a6.887 6.887 0 0 0 0 9.8c2.73 2.7 7.15 2.7 9.88 0 1.36-1.35 2.04-2.92 2.04-4.9h2c0 1.98-.88 4.55-2.64 6.29-3.51 3.48-9.21 3.48-12.72 0-3.5-3.47-3.53-9.11-.02-12.58a8.987 8.987 0 0 1 12.65 0L21 3zM12.5 8v4.25l3.5 2.08-.72 1.21L11 13V8z"/></svg>
+  
   <span class="md-ellipsis">
     
   
@@ -1833,6 +1835,8 @@
         
   
   
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 10.12h-6.78l2.74-2.82c-2.73-2.7-7.15-2.8-9.88-.1a6.887 6.887 0 0 0 0 9.8c2.73 2.7 7.15 2.7 9.88 0 1.36-1.35 2.04-2.92 2.04-4.9h2c0 1.98-.88 4.55-2.64 6.29-3.51 3.48-9.21 3.48-12.72 0-3.5-3.47-3.53-9.11-.02-12.58a8.987 8.987 0 0 1 12.65 0L21 3zM12.5 8v4.25l3.5 2.08-.72 1.21L11 13V8z"/></svg>
+  
   <span class="md-ellipsis">
     
   
@@ -2024,6 +2028,8 @@
         
   
   
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 10.12h-6.78l2.74-2.82c-2.73-2.7-7.15-2.8-9.88-.1a6.887 6.887 0 0 0 0 9.8c2.73 2.7 7.15 2.7 9.88 0 1.36-1.35 2.04-2.92 2.04-4.9h2c0 1.98-.88 4.55-2.64 6.29-3.51 3.48-9.21 3.48-12.72 0-3.5-3.47-3.53-9.11-.02-12.58a8.987 8.987 0 0 1 12.65 0L21 3zM12.5 8v4.25l3.5 2.08-.72 1.21L11 13V8z"/></svg>
+  
   <span class="md-ellipsis">
     
   
@@ -2052,6 +2058,8 @@
         
   
   
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 10.12h-6.78l2.74-2.82c-2.73-2.7-7.15-2.8-9.88-.1a6.887 6.887 0 0 0 0 9.8c2.73 2.7 7.15 2.7 9.88 0 1.36-1.35 2.04-2.92 2.04-4.9h2c0 1.98-.88 4.55-2.64 6.29-3.51 3.48-9.21 3.48-12.72 0-3.5-3.47-3.53-9.11-.02-12.58a8.987 8.987 0 0 1 12.65 0L21 3zM12.5 8v4.25l3.5 2.08-.72 1.21L11 13V8z"/></svg>
+  
   <span class="md-ellipsis">
     
   
@@ -2079,6 +2087,8 @@
       <a href="060_shop.html" class="md-nav__link">
         
   
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 10.12h-6.78l2.74-2.82c-2.73-2.7-7.15-2.8-9.88-.1a6.887 6.887 0 0 0 0 9.8c2.73 2.7 7.15 2.7 9.88 0 1.36-1.35 2.04-2.92 2.04-4.9h2c0 1.98-.88 4.55-2.64 6.29-3.51 3.48-9.21 3.48-12.72 0-3.5-3.47-3.53-9.11-.02-12.58a8.987 8.987 0 0 1 12.65 0L21 3zM12.5 8v4.25l3.5 2.08-.72 1.21L11 13V8z"/></svg>
   
   <span class="md-ellipsis">
     
@@ -3291,6 +3301,7 @@
 <li><code>obj_type</code> is normally written in <strong>singular</strong> (<code>"warp"</code> / <code>"mark"</code> / <code>"chest"</code>), internally concatenated into <code>objects["warps"]</code> for lookup. The plural key (<code>"warps"</code>) is also accepted.</li>
 </ul>
 </li>
+<li>To only test "am I touching this object right now" without going through the interaction flow, use <code>Char.IsTouching(obj)</code> / <code>Char.GetTouching(type)</code>; see <a href="020_char.html">Character</a>.</li>
 </ul>
 </div>
 <div class="admonition warning">
@@ -3401,20 +3412,38 @@ In cases where hitting any one counts (e.g. "entered a certain room"), always us
 </ul>
 </div>
 <p>Both sides share one box and one set of text offsets: only the box moves, the text keeps its offset from the box and is therefore never mirrored.</p>
-<p>The returned <code>dialog</code> has two fields: <code>block</code> (the white-bordered black-filled box) and <code>text</code> (the typewriter object).</p>
-<p>The engine destroys the box and unlocks the player by default after the text finishes. To do something more, override <code>text._onComplete</code>:</p>
-<div class="highlight"><pre><span></span><code><span class="kd">local</span><span class="w"> </span><span class="nv">dialog</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Overworld</span><span class="p">.</span><span class="nf">dialogNew</span><span class="p">({</span><span class="s2">&quot;* 你捡起了一块石头。&quot;</span><span class="p">})</span>
+<p>The returned <code>dialog</code> has the fields <code>block</code> (the white-bordered black-filled box) and <code>text</code> (the typewriter object), plus these methods:</p>
+<div class="admonition example">
+<p class="admonition-title">Dialog methods</p>
+<ul>
+<li><code>dialog:PauseTypewriter()</code> pauses the typewriter: the current line stays visible while typing, skipping and confirm-advancing freeze; a confirm pressed while paused on a fully typed line is remembered and advances that line after resuming.</li>
+<li><code>dialog:ResumeTypewriter()</code> resumes the typewriter.</li>
+<li><code>dialog:OnComplete(fn)</code> stacks a completion callback (receives the <code>dialog</code> itself), fired once in registration order when the dialog finishes normally or is closed with <code>Close()</code>; returns the <code>dialog</code>. Registering on an already closed dialog invokes <code>fn</code> immediately.</li>
+<li><code>dialog:Close()</code> closes the dialog immediately, running cleanup and completion callbacks.</li>
+<li><code>dialog:IsOpen()</code> whether the dialog is still open.</li>
+<li><code>dialog.text</code> is still the underlying <code>Typers.EText</code>, so <code>Pause()</code> / <code>Resume()</code> / <code>OnComplete(fn)</code> are available on it directly.</li>
+</ul>
+</div>
+<p>When the dialog finishes the engine destroys the box and releases only the <code>dialog</code> lock it owns:</p>
+<div class="highlight"><pre><span></span><code><span class="kd">local</span><span class="w"> </span><span class="nv">dialog</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Overworld</span><span class="p">.</span><span class="nf">dialogNew</span><span class="p">({</span><span class="s2">&quot;* You pick up a rock.&quot;</span><span class="p">})</span>
+<span class="nv">dialog</span><span class="p">:</span><span class="nf">OnComplete</span><span class="p">(</span><span class="kr">function</span><span class="w"> </span><span class="p">()</span>
+<span class="w">    </span><span class="c1">-- follow-up logic; the box is gone and the dialog lock is released here</span>
+<span class="kr">end</span><span class="p">)</span>
 
-<span class="nv">dialog</span><span class="p">.</span><span class="py">text</span><span class="p">.</span><span class="py">_onComplete</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kr">function</span><span class="w"> </span><span class="p">()</span>
-<span class="w">    </span><span class="nv">dialog</span><span class="p">.</span><span class="py">block</span><span class="p">:</span><span class="nf">Destroy</span><span class="p">()</span>
-<span class="w">    </span><span class="nv">Char</span><span class="p">.</span><span class="py">controlling</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
-<span class="w">    </span><span class="c1">-- your own follow-up logic</span>
-<span class="kr">end</span>
+<span class="c1">-- freeze the typewriter while a sequence plays</span>
+<span class="nv">dialog</span><span class="p">:</span><span class="nf">PauseTypewriter</span><span class="p">()</span>
+<span class="nv">Char</span><span class="p">.</span><span class="nf">Play</span><span class="p">({</span>
+<span class="w">    </span><span class="nv">Char</span><span class="p">.</span><span class="nf">WalkTo</span><span class="p">(</span><span class="mi">520</span><span class="p">,</span><span class="w"> </span><span class="mi">140</span><span class="p">),</span>
+<span class="w">    </span><span class="nv">Char</span><span class="p">.</span><span class="nf">Do</span><span class="p">(</span><span class="kr">function</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="nv">Audio</span><span class="p">.</span><span class="nf">PlaySound</span><span class="p">(</span><span class="s2">&quot;snd_knock.wav&quot;</span><span class="p">)</span><span class="w"> </span><span class="kr">end</span><span class="p">),</span>
+<span class="p">}):</span><span class="nf">OnDone</span><span class="p">(</span><span class="kr">function</span><span class="w"> </span><span class="p">()</span>
+<span class="w">    </span><span class="nv">dialog</span><span class="p">:</span><span class="nf">ResumeTypewriter</span><span class="p">()</span>
+<span class="kr">end</span><span class="p">)</span>
 </code></pre></div>
+<p>The old single-slot <code>dialog.text._onComplete</code> field is still compatible, but overriding it requires calling the original callback yourself; new code should use <code>dialog:OnComplete</code>. For the typer-level pause and completion callbacks on <code>Typers.EText</code>, see <a href="../020_basic/030_typers.html">Typers</a>.</p>
 <div class="admonition note">
 <p class="admonition-title">Calling <code>dialogNew</code> inside a cutscene</p>
-<p><code>Overworld.dialogNew</code> checks only <code>Char.controlling</code>, not <code>Char.cutscene</code>, so it can be called while <code>Char.cutscene</code> is <code>true</code>.<br>
-When the text finishes the engine restores only <code>Char.controlling</code> to <code>true</code>; <code>Char.cutscene</code> stays set, so the player remains locked until the scene clears it.</p>
+<p><code>Overworld.dialogNew</code> does not check <code>Char.cutscene</code>, so it can be called while <code>Char.cutscene</code> is <code>true</code>.<br>
+It also opens while only the <code>sequence</code> lock is held (for example inside a <code>Char.Do</code> callback), but returns <code>nil</code> when a <code>dialog</code> or <code>transition</code> lock is already held. Finishing a dialog releases only its own <code>dialog</code> lock: the player stays locked while other locks remain.</p>
 </div>
 <p><img alt="OW-04" src="../img/040_overworld/ow_04_dialog.png" /></p>
 <hr />
@@ -3422,18 +3451,27 @@ When the text finishes the engine restores only <code>Char.controlling</code> to
 <div class="admonition example">
 <p class="admonition-title">Scene-switching methods</p>
 <ul>
-<li><code>Overworld.ChangeScene(scene, mark, direction)</code> fades out and switches to another scene.<ul>
+<li><code>Overworld.ChangeScene(scene, mark, direction, opts)</code> fades out and switches to another scene; returns <code>true</code> on success and <code>false</code> with a warning when a lock blocks it.<ul>
 <li><code>scene</code> the target scene name, e.g. <code>"Overworld.scene_ruins"</code>.</li>
 <li><code>mark</code> which spawn point of the target map to land on, default <code>1</code>.</li>
 <li><code>direction</code> facing after landing. When given it wins; when omitted the target mark's Tiled <code>direction</code> is used, and <code>"down"</code> only if neither exists.</li>
+<li><code>opts</code> optional table; passing a table as the third argument also treats it as <code>opts</code>. <code>opts.carry</code> is a one-shot handoff table, see below.</li>
 </ul>
 </li>
 </ul>
 </div>
-<p>It immediately locks the player and begins fading out, and only actually switches the scene once the black overlay is fully dark. At the same time it writes <code>DATA.room</code> / <code>marker</code> / <code>direction</code> into the save.</p>
+<p>The call first checks the player state: it proceeds with no locks, and also with only the <code>sequence</code> lock held (i.e. called from a sequence step); any other lock rejects it. It then takes the <code>transition</code> lock, clears the active sequence, begins fading out, and only actually switches the scene once the black overlay is fully dark. At the same time it writes <code>DATA.room</code> / <code>marker</code> / <code>direction</code> into the save.</p>
 <div class="admonition tip">
-<p class="admonition-title">Use DATA to pass data across maps</p>
-<p><code>DATA</code> is global when switching scenes and won't be lost; state to carry over (story progress, dropped items, etc.) is written directly into <code>DATA</code> or <code>FLAG</code>.</p>
+<p class="admonition-title">Passing data across maps: persistent state in DATA, one-shot handoff in carry</p>
+<p>State that should persist with the save belongs in <code>DATA</code> or <code>FLAG</code>; a value used once by the next scene goes through <code>carry</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="nv">Overworld</span><span class="p">.</span><span class="nf">ChangeScene</span><span class="p">(</span><span class="s2">&quot;Overworld.scene_hall&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;up&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nv">carry</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">note</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">},</span>
+<span class="p">})</span>
+
+<span class="c1">-- target scene</span>
+<span class="kd">local</span><span class="w"> </span><span class="nv">note</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Overworld</span><span class="p">.</span><span class="nf">TakeCarry</span><span class="p">(</span><span class="s2">&quot;note&quot;</span><span class="p">)</span><span class="w">  </span><span class="c1">-- reads true and removes the key</span>
+</code></pre></div>
+<p><code>carry</code> is never written to the save: each key is consumed by one read, the next <code>ChangeScene</code> replaces the whole table, and an <code>Overworld.Clear()</code> that does not come from a scene switch drops it.</p>
 </div>
 <hr />
 <h2 id="a-complete-scene-script">A Complete Scene Script<a class="headerlink" href="#a-complete-scene-script" title="Permanent link">&para;</a></h2>

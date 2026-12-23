@@ -36,7 +36,7 @@ function page.Show(chest)
     right_max = #CHEST[chest]
     total_sect = math.max(1, left_max)
     current_chest = chest
-    Char.controlling = false
+    Char.Lock("chest")
     page._active = true
 
     local _x, _y = GetRelativePos(50, 97)
@@ -107,7 +107,7 @@ function page.Hide()
     heart.alpha = 0
     line.alpha = 0
     Overworld.JustOnDialog()
-    Char.controlling = true
+    Char.Unlock("chest")
 
     for i = #elements, 1, -1
     do

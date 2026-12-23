@@ -80,12 +80,12 @@ end
 --- (listens via the sprite's own Step callback).
 ---@param path string
 local function show_sprite(path)
-    Char.controlling = false
+    Char.Lock("item")
     local spr = Sprites.CreateSprite(path, "GUI")
     spr.Step = function(self)
         if (Controller.GetState("cancel") == 1) then
             self:Destroy()
-            Char.controlling = true
+            Char.Unlock("item")
         end
     end
     return spr

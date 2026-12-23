@@ -227,21 +227,30 @@ local function removeBubble(bubble)
     bubble.corner_dr:Remove()
 end
 
---- Width of the word queued from `from` onward, in pen pixels. Stops at the
---- first break character or at the first item that is not a letter, so a wait,
---- a speed change or a sentence break keeps its own place in the queue.
+--- Width of the next break unit queued from `from` onward, in pen pixels. A
+--- Latin word stays whole, a multi-byte glyph is one unit on its own, and the
+--- walk stops at the first break character or at the first item that is not a
+--- letter, so a wait, a speed change or a sentence break keeps its own place in
+--- the queue.
 ---@param typer table
 ---@param from number
 ---@return number
 local function queued_word_width(typer, from)
     local total = 0
+    local started = false
 
     for i = from, #typer.queue do
         local item = typer.queue[i]
         if (item.type ~= "letter") then break end
         if (item.char == " " or item.char == "\n" or item.char == "\t") then break end
 
+        if (wrap.is_wide(item.char)) then
+            if (started) then break end
+            return total + wrap.advance(typer, item.char, getFont, getFont(item.font, item.fontsize))
+        end
+
         total = total + wrap.advance(typer, item.char, getFont, getFont(item.font, item.fontsize))
+        started = true
     end
 
     return total
@@ -335,6 +344,9 @@ function typers.New(fn, position, layer, size, mode)
     typer.fontsize = 27
     typer.font = "determination_mono.ttf"
     typer.auto_wrap = false
+    typer._star_padding_active = false
+    typer._last_letter_char = nil
+    typer._last_letter_wide = false
 
     typer.skip = {
         canskip = true,
@@ -578,6 +590,9 @@ function typers.New(fn, position, layer, size, mode)
             relative = {0, 0}
         }
         typer.effect = {}
+        typer._star_padding_active = false
+        typer._last_letter_char = nil
+        typer._last_letter_wide = false
 
         typer.waiting_for_confirm = false
     end
@@ -695,6 +710,9 @@ function typers.New(fn, position, layer, size, mode)
                 typer.interval = typer.dint
                 typer.time = 0
                 typer.waittime = 0
+                typer._star_padding_active = false
+                typer._last_letter_char = nil
+                typer._last_letter_wide = false
 
                 if (typer.queue_index > #typer.queue) then
                     typer:Destroy()
@@ -737,9 +755,10 @@ function typers.New(fn, position, layer, size, mode)
                         elseif (char == "\t") then
                             typer.pos.offset[1] = typer.pos.offset[1] + space_font:getWidth("    ")
                         else
+                            local is_star_padding_space = typer._star_padding_active and char == " "
                             local max_width = (typer.size and typer.size[1]) or 640
                             local word_width = 0
-                            if (typer.auto_wrap and max_width > 0) then
+                            if (typer.auto_wrap and not is_star_padding_space and max_width > 0) then
                                 word_width = queued_word_width(typer, typer.queue_index + 1)
                             end
 
@@ -750,6 +769,9 @@ function typers.New(fn, position, layer, size, mode)
                                 typer.pos.offset[1] = typer.pos.offset[1] + space_font:getWidth(" ")
                             end
                         end
+                        typer._last_letter_char = char
+                        typer._last_letter_wide = false
+                        if (char == "\n") then typer._star_padding_active = false end
                         typer.queue_index = typer.queue_index + 1
 
                     else
@@ -759,12 +781,27 @@ function typers.New(fn, position, layer, size, mode)
 
                         local letter_font = getFont(item.font, item.fontsize)
 
-                        if (typer.auto_wrap) then
+                        if (typer.auto_wrap and not typer._star_padding_active) then
                             local max_width = (typer.size and typer.size[1]) or 640
-                            local advance = wrap.advance(typer, char, getFont, letter_font)
-                            if (max_width > 0 and typer.pos.offset[1] > 0 and typer.pos.offset[1] + advance > max_width) then
-                                typer.pos.offset[1] = 0
-                                typer.pos.offset[2] = typer.pos.offset[2] + row
+                            local wrapped = false
+                            if (max_width > 0 and typer.pos.offset[1] > 0) then
+                                local prev = typer._last_letter_char
+                                local at_word_start = prev == nil or prev == " " or prev == "\n" or prev == "\t" or typer._last_letter_wide
+                                if (not wrap.is_wide(char) and at_word_start) then
+                                    local word_width = queued_word_width(typer, typer.queue_index)
+                                    if (word_width > 0 and typer.pos.offset[1] + word_width > max_width) then
+                                        typer.pos.offset[1] = 0
+                                        typer.pos.offset[2] = typer.pos.offset[2] + row
+                                        wrapped = true
+                                    end
+                                end
+                                if (not wrapped) then
+                                    local advance = wrap.advance(typer, char, getFont, letter_font)
+                                    if (typer.pos.offset[1] + advance > max_width) then
+                                        typer.pos.offset[1] = 0
+                                        typer.pos.offset[2] = typer.pos.offset[2] + row
+                                    end
+                                end
                             end
                         end
 
@@ -796,6 +833,9 @@ function typers.New(fn, position, layer, size, mode)
 
                         typer.pos.offset[1] = typer.pos.offset[1] + typer.letters[new_index].width * (typer.scale or 1)
                         typer.letter_count = typer.letter_count + 1
+                        typer._last_letter_char = char
+                        typer._last_letter_wide = wrap.is_wide(char)
+                        typer._star_padding_active = (typer.letter_count == 1 and char == "*")
 
                         if (typer.portrait and typer.portrait.active and typer.portrait.image) then
                             local panim = typer.portrait.image.animation

@@ -150,11 +150,12 @@ local overworld = {
     inst = {},
     interacts = {},
     ui_prefer = "auto",
-    ui_threshold = 320,
+    ui_threshold = 240,
 
     _enc = {
         _type = "default",
         _init = false,
+        _spawned = false,
         time = 0,
 
         _scene = "",
@@ -650,9 +651,37 @@ function overworld.FindObject(obj_type, id, extra_key)
     return nil
 end
 
+--- Check whether a dialog may open under the current player locks. A running
+--- `"sequence"` lock alone does not block a dialog so a scripted cutscene can
+--- open one from inside a sequence step.
+---@return boolean
+local function canOpenDialog()
+    if (Char.IsLocked("dialog") or Char.IsLocked("transition")) then return false end
+    if (Char.controlling) then return true end
+    local locks = Char.GetLocks()
+    if (#locks == 0) then return false end
+    for i = 1, #locks do
+        if (locks[i] ~= "sequence") then return false end
+    end
+    return true
+end
+
+--- Check whether a scene change is allowed right now. The transition lock is
+--- the only lock that blocks it; a scripted sequence may switch scenes itself.
+---@return boolean
+local function canChangeScene()
+    if (Char.controlling) then return true end
+    local locks = Char.GetLocks()
+    if (#locks == 0) then return false end
+    for i = 1, #locks do
+        if (locks[i] ~= "sequence") then return false end
+    end
+    return true
+end
+
 function overworld.dialogNew(texts, position)
-    if (not Char.controlling) then return end
-    Char.controlling = false
+    if (not canOpenDialog()) then return end
+    Char.Lock("dialog")
     if (Char.collision.body) then
         Char.collision.body:setLinearVelocity(0, 0)
     end
@@ -666,29 +695,89 @@ function overworld.dialogNew(texts, position)
 
     local _x, _y = GetRelativePos(320, y)
     local dialog = {
-        block = SpawnBlock(_x, _y, 590, 140, 5)
+        block = SpawnBlock(_x, _y, 590, 140, 5),
+        _open = true,
+        _callbacks = {},
     }
     dialog.block.white.color = Global.GetVariable("MainColor")
     local _text = Typers.EText.New(texts, {GetRelativePos(50, y - 55)}, "GUI")
     _text._onComplete = function ()
-        Char.controlling = true
+        if (not dialog._open) then return end
+        dialog._open = false
         dialog.block:Destroy()
+        Char.Unlock("dialog")
         dialog_just_closed = true
         dialog_lock_pending = true
+        local callbacks = dialog._callbacks
+        dialog._callbacks = {}
+        for i = 1, #callbacks do
+            local ok, err = pcall(callbacks[i], dialog)
+            if (not ok) then
+                print("[Overworld] ERROR: dialog callback failed: " .. tostring(err))
+            end
+        end
     end
     dialog.text = _text
+
+    --- Pause typewriter input and typing while the current line stays visible.
+    ---@return table self
+    function dialog:PauseTypewriter()
+        _text:Pause()
+        return dialog
+    end
+
+    --- Resume the typewriter after `PauseTypewriter`.
+    ---@return table self
+    function dialog:ResumeTypewriter()
+        _text:Resume()
+        return dialog
+    end
+
+    --- Register a callback fired once when the dialog finishes or is closed.
+    ---@param fn function
+    ---@return table self
+    function dialog:OnComplete(fn)
+        if (type(fn) ~= "function") then return dialog end
+        if (dialog._open) then
+            table.insert(dialog._callbacks, fn)
+        else
+            local ok, err = pcall(fn, dialog)
+            if (not ok) then
+                print("[Overworld] ERROR: dialog callback failed: " .. tostring(err))
+            end
+        end
+        return dialog
+    end
+
+    --- Close the dialog immediately; its completion callbacks still run once.
+    ---@return table self
+    function dialog:Close()
+        if (not dialog._open) then return dialog end
+        _text:Destroy()
+        return dialog
+    end
+
+    --- Whether the dialog is still open.
+    ---@return boolean
+    function dialog:IsOpen()
+        return dialog._open == true
+    end
 
     return dialog
 end
 
-function overworld.ChangeScene(scene, mark, direction)
-    if (not Char.controlling) then
+function overworld.ChangeScene(scene, mark, direction, opts)
+    if (type(direction) == "table" and opts == nil) then
+        opts = direction
+        direction = nil
+    end
+    if (not canChangeScene()) then
         print("[Overworld] WARNING: ChangeScene('" .. tostring(scene) ..
             "') ignored while the player is not controllable.")
         return false
     end
-    Char.controlling = false
 
+    Char.Lock("transition")
     overworld._leaving = true
     overworld.target_scene = scene
 
@@ -697,6 +786,24 @@ function overworld.ChangeScene(scene, mark, direction)
     DATA.direction = direction
     DATA.savedpos = false
     Global.SetVariable("OVERWORLD_NOBODYCAME", false)
+    Global.SetVariable("OVERWORLD_CARRY", (opts and opts.carry) or nil)
+    if (Char.ClearSequences) then
+        Char.ClearSequences()
+    end
+    return true
+end
+
+--- Take one transient value handed over by the previous `ChangeScene` call.
+--- Each key is returned once and then removed.
+---@param name string
+---@return any
+function overworld.TakeCarry(name)
+    if (type(name) ~= "string" or name == "") then return nil end
+    local carry = Global.GetVariable("OVERWORLD_CARRY")
+    if (type(carry) ~= "table") then return nil end
+    local value = carry[name]
+    carry[name] = nil
+    return value
 end
 
 function overworld.SaveInteract(texts, location, position, direction)
@@ -705,12 +812,9 @@ function overworld.SaveInteract(texts, location, position, direction)
     local dialog = overworld.dialogNew(texts)
     if (not dialog) then return end
 
-    dialog.text._onComplete = function ()
-        dialog.block:Destroy()
-        dialog_just_closed = true
-        dialog_lock_pending = true
+    dialog:OnComplete(function ()
         Save.Show()
-    end
+    end)
 
     DATA.room = Scenes.name_current
     DATA.room_name = (location or "Unknown place")
@@ -746,16 +850,24 @@ function overworld.SetBattleScene(scene, game)
     Global.SetVariable("OVERWORLD_ENCOUNTER_BATTLE", {scene, game})
 end
 
+--- Start an encounter sequence on the overworld and lock the player.
+---@param type string|nil Sequence name: "default" pops the exclamation mark then flashes, "direct" starts from the flashing phase.
 function overworld.Encounter(type)
-    Char.controlling = false
-    overworld._enc._init = true
-    overworld._enc._type = (type or "default")
-    overworld._enc.time = 0
-
-    if (overworld._enc._type ~= "default") then
-        print("[Overworld] WARNING: encounter type '" .. tostring(overworld._enc._type) ..
-            "' has no built-in sequence; only 'default' is implemented.")
+    local seq = (type or "default")
+    if (seq ~= "default" and seq ~= "direct") then
+        print("[Overworld] WARNING: encounter type '" .. tostring(seq) ..
+            "' has no built-in sequence; only 'default' and 'direct' are implemented.")
+        return
     end
+
+    Char.Lock("encounter")
+    if (Char.ClearSequences) then
+        Char.ClearSequences()
+    end
+    overworld._enc._init = true
+    overworld._enc._type = seq
+    overworld._enc._spawned = false
+    overworld._enc.time = (seq == "direct") and 59 or 0
 
     if (overworld._enc._sprites) then
         for i = #overworld._enc._sprites, 1, -1 do
@@ -765,7 +877,9 @@ function overworld.Encounter(type)
         overworld._enc._sprites = nil
     end
 
-    Audio.PlaySound("snd_encounter.wav")
+    if (seq == "default") then
+        Audio.PlaySound("snd_encounter.wav")
+    end
 end
 
 function overworld.Update(dt)
@@ -784,13 +898,17 @@ function overworld.Update(dt)
     Step.Update()
 
     if (overworld._enc._init) then
-        if (overworld._enc._type == "default") then
-            if (overworld._enc.time == 0) then
-                local exc = Sprites.CreateSprite("Overworld/spr_exc.png", "GUI")
-                exc:MoveTo(Char.currentSprite.x, Char.currentSprite.y - 40)
-                exc:Scale(2, 2)
-                if (DATA.player.lv >= 10) then
-                    exc:Set("Overworld/spr_exc_f.png")
+        if (overworld._enc._type == "default" or overworld._enc._type == "direct") then
+            if (not overworld._enc._spawned) then
+                overworld._enc._spawned = true
+                local exc = nil
+                if (overworld._enc._type == "default") then
+                    exc = Sprites.CreateSprite("Overworld/spr_exc.png", "GUI")
+                    exc:MoveTo(Char.currentSprite.x, Char.currentSprite.y - 40)
+                    exc:Scale(2, 2)
+                    if (DATA.player.lv >= 10) then
+                        exc:Set("Overworld/spr_exc_f.png")
+                    end
                 end
 
                 local blink_out = Sprites.CreateSprite("px.png", "TOP")
@@ -802,15 +920,20 @@ function overworld.Update(dt)
                 local heart = Sprites.CreateSprite("Soul Library Sprites/spr_default_heart.png", "TOP")
                 heart.alpha = 0
                 heart.color = {1, 0, 0}
-                overworld._enc._sprites = {exc, blink_out, heart}
+                overworld._enc._sprites = {}
+                if (exc) then table.insert(overworld._enc._sprites, exc) end
+                table.insert(overworld._enc._sprites, blink_out)
+                table.insert(overworld._enc._sprites, heart)
                 heart.Step = function (self)
                     local time = overworld._enc.time
                     if (time >= 60 and time % 5 == 0 and time <= 90) then
-                        exc.alpha = 0
+                        if (exc) then exc.alpha = 0 end
                         blink_out.alpha = 1 - blink_out.alpha
                         heart.alpha = 1 - heart.alpha
                         heart:MoveTo(Char.currentSprite:GetPosition())
-                        Audio.PlaySound("snd_tong.wav")
+                        if (blink_out.alpha == 1) then
+                            Audio.PlaySound("snd_tong.wav")
+                        end
                     end
                     if (time == 90) then
                         Audio.PlaySound("snd_encounter_fall.wav")
@@ -911,6 +1034,10 @@ end
 function overworld.Clear()
     Map.Destroy()
     Camera:unBounds()
+
+    if (not overworld._leaving) then
+        Global.SetVariable("OVERWORLD_CARRY", nil)
+    end
 
     ClearModuleTree("Scripts.Libraries.Overworld")
 

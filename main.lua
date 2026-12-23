@@ -477,30 +477,35 @@ function love.mousemoved(x, y, dx, dy, istouch)
     if (Debugger and Debugger.MouseMoved) then
         if (Debugger.MouseMoved(x, y)) then return end
     end
-    VirtualKeyboard.MouseMoved(x, y)
-    if (scene_.mousemoved and not scene_.pausing) then scene_.mousemoved(x, y, dx, dy, istouch) end
+    local consumed = VirtualKeyboard.MouseMoved(x, y)
+    if (not consumed and scene_.mousemoved and not scene_.pausing) then
+        scene_.mousemoved(x, y, dx, dy, istouch)
+    end
 end
 
 function love.touchpressed(id, x, y, dx, dy, pressure)
-    Keyboard.TouchPressed(id, x, y)
     local consumed = VirtualKeyboard.TouchPressed(id, x, y)
-    if (not consumed and scene_.touchpressed and not scene_.pausing) then
+    if (consumed) then return end
+    Keyboard.TouchPressed(id, x, y)
+    if (scene_.touchpressed and not scene_.pausing) then
         scene_.touchpressed(id, x, y, dx, dy, pressure)
     end
 end
 
 function love.touchmoved(id, x, y, dx, dy, pressure)
+    local consumed = VirtualKeyboard.TouchMoved(id, x, y)
+    if (consumed) then return end
     Keyboard.TouchMoved(id, x, y)
-    VirtualKeyboard.TouchMoved(id, x, y)
     if (scene_.touchmoved and not scene_.pausing) then
         scene_.touchmoved(id, x, y, dx, dy, pressure)
     end
 end
 
 function love.touchreleased(id, x, y, dx, dy, pressure)
-    Keyboard.TouchReleased(id, x, y)
     local consumed = VirtualKeyboard.TouchReleased(id, x, y)
-    if (not consumed and scene_.touchreleased and not scene_.pausing) then
+    if (consumed) then return end
+    Keyboard.TouchReleased(id, x, y)
+    if (scene_.touchreleased and not scene_.pausing) then
         scene_.touchreleased(id, x, y, dx, dy, pressure)
     end
 end

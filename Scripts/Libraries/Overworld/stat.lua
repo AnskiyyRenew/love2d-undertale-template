@@ -54,7 +54,7 @@ function stat.Update(dt)
     if (Char.controlling and not Char.cutscene) then
         if (Controller.GetState("menu") == 1 and not stat._created) then
             stat._created = true
-            Char.controlling = false
+            Char.Lock("stat")
             if (Char.collision.body) then
                 Char.collision.body:setLinearVelocity(0, 0)
             end
@@ -303,7 +303,7 @@ end
 function stat.Destroy()
     stat._created = false
     stat._page = "idle"
-    Char.controlling = true
+    Char.Unlock("stat")
     heart.alpha = 0
 
     for i = #temp_elements, 1, -1

@@ -1,5 +1,6 @@
 --- InstText: draws the whole text instantly, no typing animation. Splits ASCII and
 local render = require("Scripts.Libraries.Typers.render")
+local wrap = require("Scripts.Libraries.Typers.wrap")
 
 ---@class Typers.InstTextModule
 ---@field insts table Instance list owned by the module.
@@ -176,12 +177,16 @@ function typers.New(text, position, layer, size)
 
         typer.letters = {}
         typer.lines = {}
+        typer.has_star_prefix = (typer.text:sub(1, 1) == "*")
         local offset_x = 0
         local offset_y = 0
         local relative_x = 0
         local relative_y = 0
         local line_start = 1
         local i = 1
+        local prev_was_wide = false
+        local star_padding_open = typer.has_star_prefix
+        local row_height = getFont(typer.bondfont.engfont.font, typer.bondfont.engfont.size):getHeight()
 
 --- Close the line being built and move the pen down one row.
         local function endLine()
@@ -191,37 +196,41 @@ function typers.New(text, position, layer, size)
             end
             line_start = #typer.letters + 1
             offset_x = 0
-            offset_y = offset_y + getFont(typer.bondfont.engfont.font, typer.bondfont.engfont.size):getHeight()
+            offset_y = offset_y + row_height
         end
 
 --- Box width in pixels; 0 (or auto_wrap off) means "never wrap".
----@return boolean
+---@return number
         local function wrapWidth()
             if (not typer.auto_wrap) then return 0 end
             return (typer.size and typer.size[1]) or 640
         end
 
---- Width of the word starting at `from`, up to the next break
---- opportunity, so a word moves whole to the next line.
+--- Width of the next break unit starting at `from`: a Latin word stays whole,
+--- a multi-byte glyph is one unit on its own.
+---@param from number
 ---@return number
-        local function wordWidth(from)
+        local function unitWidth(from)
             local total = 0
             local j = from
+            local started = false
             while (j <= #typer.text) do
                 local b = typer.text:sub(j, j)
                 local l = charlen(b)
                 local c = typer.text:sub(j, j + l - 1)
                 if (c == " " or c == "\n" or c == "\t") then break end
 
-                local font
-                if (l == 1) then
-                    if (typer.bondfont) then typer.bondfont.engfunc() end
-                    font = getFont(typer.bondfont.engfont.font, typer.bondfont.engfont.size)
-                else
+                if (l > 1) then
+                    if (started) then break end
                     if (typer.bondfont) then typer.bondfont.non_engfunc() end
-                    font = getFont(typer.bondfont.non_engfont.font, typer.bondfont.non_engfont.size)
+                    local font = getFont(typer.bondfont.non_engfont.font, typer.bondfont.non_engfont.size)
+                    return total + font:getWidth(c) * typer.scale + 4
                 end
+
+                if (typer.bondfont) then typer.bondfont.engfunc() end
+                local font = getFont(typer.bondfont.engfont.font, typer.bondfont.engfont.size)
                 total = total + font:getWidth(c) * typer.scale
+                started = true
                 j = j + l
             end
             return total
@@ -232,13 +241,29 @@ function typers.New(text, position, layer, size)
             local len = charlen(byte)
             local char = typer.text:sub(i, i + len - 1)
             local max_width = wrapWidth()
+            local is_star_padding = star_padding_open and char == " "
+            local at_star_prefix = star_padding_open
+            if (star_padding_open and char ~= " " and not (i == 1 and char == "*")) then
+                star_padding_open = false
+            end
+
+            local space_wrap = false
+            if (max_width > 0 and typer.auto_wrap and char == " " and not is_star_padding and offset_x > 0) then
+                local space_font = getFont(typer.bondfont.engfont.font, typer.bondfont.engfont.size)
+                local space_w = space_font:getWidth(" ")
+                local word_w = unitWidth(i + 1)
+                if (word_w > 0 and offset_x + space_w + word_w > max_width) then
+                    space_wrap = true
+                end
+            end
 
             if (char == "\n") then
                 endLine()
+                prev_was_wide = false
                 i = i + 1
-            elseif (max_width > 0 and char == " " and offset_x > 0
-                    and offset_x + wordWidth(i + 1) > max_width) then
+            elseif (space_wrap) then
                 endLine()
+                prev_was_wide = false
                 i = i + 1
             elseif (len == 1) then
                 if (typer.bondfont) then
@@ -247,8 +272,16 @@ function typers.New(text, position, layer, size)
                 local font = getFont(typer.bondfont.engfont.font, typer.bondfont.engfont.size)
                 relative_y = 0
                 local w = font:getWidth(char) * typer.scale
-                if (max_width > 0 and offset_x > 0 and offset_x + w > max_width) then
-                    endLine()
+                if (typer.auto_wrap and not at_star_prefix and char ~= " " and max_width > 0 and offset_x > 0) then
+                    if (prev_was_wide) then
+                        local word_w = unitWidth(i)
+                        if (word_w > 0 and offset_x + word_w > max_width) then
+                            endLine()
+                        end
+                    end
+                    if (offset_x > 0 and offset_x + w > max_width) then
+                        endLine()
+                    end
                 end
                 table.insert(typer.letters, {
                     char = char,
@@ -265,6 +298,7 @@ function typers.New(text, position, layer, size)
                     line_width = 0,
                 })
                 offset_x = offset_x + w
+                prev_was_wide = false
                 i = i + 1
             else
                 if (typer.bondfont) then
@@ -274,7 +308,7 @@ function typers.New(text, position, layer, size)
                 relative_x = 0
                 relative_y = 4
                 local w = font:getWidth(char) * typer.scale
-                if (max_width > 0 and offset_x > 0 and offset_x + 2 + w > max_width) then
+                if (typer.auto_wrap and not at_star_prefix and max_width > 0 and offset_x > 0 and offset_x + w + 4 > max_width) then
                     endLine()
                 end
                 offset_x = offset_x + 2
@@ -293,6 +327,7 @@ function typers.New(text, position, layer, size)
                     line_width = 0,
                 })
                 offset_x = offset_x + w + 2
+                prev_was_wide = true
                 i = i + len
             end
         end
